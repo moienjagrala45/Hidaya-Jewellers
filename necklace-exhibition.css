@@ -966,3 +966,29 @@
   text-transform: none !important;
   letter-spacing: 0.01em !important;
 }
+
+/* ==========================================================================
+   ?v=172: Classic Bodoni Moda & Cormorant Garamond luxury jewellery fonts
+   ========================================================================== */
+.nx-topbar__title,
+.nx-title-text {
+  font-family: "Bodoni Moda", "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+}
+
+.nx-card__label,
+.nx-tag-label,
+.nx-tag-value,
+.nx-note-tag p,
+.nx-btn,
+.nx-counter {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  text-transform: none !important;
+}
+
+.nx-card__label { font-size: 1.12rem !important; font-weight: 600 !important; }
+.nx-tag-label { font-size: 0.82rem !important; font-weight: 600 !important; letter-spacing: 0.06em !important; }
+.nx-tag-value { font-size: 1.12rem !important; font-weight: 600 !important; }
+.nx-note-tag p { font-size: 1.1rem !important; font-weight: 500 !important; }

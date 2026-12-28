@@ -14397,3 +14397,169 @@ h4,
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   ?v=172: Slim Gold Rate Strip + Classic GOLD Nav Bar (no arrows) +
+   Rose-Gold Dropdown Panels with GOLD text (no right-side media) +
+   Classic Bodoni Moda & Cormorant Garamond mixed-case luxury typography
+   ========================================================================== */
+
+body,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.strip-chapter__title,
+.cine-panel__title,
+.footer-heading,
+.hx-cat-modal-title,
+.hx-modal__title,
+.hero-card__title,
+.hx-card-title {
+  font-family: "Bodoni Moda", "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+}
+
+/* Ultra-slim Top Gold Rate Strip (just a compact awareness bar) */
+#hx-gold-rate-bar.hx-gold-bar {
+  padding: 0.22rem clamp(0.8rem, 2.5vw, 2rem) !important;
+  min-height: 28px !important;
+  background: linear-gradient(90deg, #6A332E 0%, #83423C 50%, #6A332E 100%) !important;
+  border-bottom: 1px solid rgba(244, 213, 148, 0.35) !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  min-height: 22px !important;
+  gap: 0.85rem !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  color: #F6DC9E !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  color: #F6DC9E !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__sep {
+  height: 11px !important;
+}
+
+/* Classic GOLD Navigation Bar (non-sticky, sits cleanly below slim rate bar) */
+.site-header,
+.site-header.site-header--static,
+.site-header.is-scrolled {
+  position: relative !important;
+  top: auto !important;
+  background: linear-gradient(90deg, #EED6A1 0%, #F7E8C2 50%, #EED6A1 100%) !important;
+  border-bottom: 1px solid rgba(138, 72, 65, 0.28) !important;
+}
+
+.site-header__inner.site-header__inner--topnav {
+  min-height: 66px !important;
+  padding: 0.35rem clamp(0.85rem, 2.4vw, 2.2rem) !important;
+  gap: clamp(0.5rem, 1.4vw, 1.4rem) !important;
+}
+
+.site-header__inner--topnav #header-logo-img.brand-logo-img--header {
+  height: clamp(46px, 4.2vw, 56px) !important;
+}
+
+/* Clean jewellery category tag bars — NO caret/dropdown arrows */
+.hx-topnav {
+  gap: clamp(0.35rem, 1.35vw, 1.2rem) !important;
+  flex-wrap: nowrap !important;
+}
+
+.hx-topnav__trigger {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.06rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: #5C2B26 !important;
+  padding: 0.45rem 0.3rem !important;
+}
+
+.hx-topnav__trigger::after {
+  background: linear-gradient(90deg, #7A3B35, #5C2B26) !important;
+}
+
+.hx-topnav__item:hover .hx-topnav__trigger,
+.hx-topnav__item.is-open .hx-topnav__trigger {
+  color: #3E1A16 !important;
+}
+
+/* Compact ROSE-GOLD Dropdown Panel with Luminous GOLD Text (no media on right!) */
+.hx-mega-dd.hx-mega-dd--rosegold {
+  width: min(92vw, 31rem) !important;
+  padding: 1rem 1.25rem !important;
+  border-radius: 12px !important;
+  background: linear-gradient(155deg, #98554E 0%, #7C403A 56%, #64302B 100%) !important;
+  border: 1px solid rgba(246, 220, 158, 0.48) !important;
+  box-shadow: 0 22px 54px rgba(48, 18, 15, 0.32) !important;
+}
+
+.hx-mega-dd__grid.hx-mega-dd__grid--simple {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0.25rem 0.9rem !important;
+}
+
+.hx-mega-dd--rosegold .hx-mega-dd__link {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: #F6DC9E !important;
+  padding: 0.48rem 0.65rem !important;
+  border-radius: 7px !important;
+}
+
+.hx-mega-dd--rosegold .hx-mega-dd__link:hover {
+  background: rgba(246, 220, 158, 0.14) !important;
+  color: #FFF4CE !important;
+  transform: translateX(3px);
+}
+
+#hx-appt-open.hx-hdr-appt {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  padding: 0.5rem 1.08rem !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #9B5750 0%, #763B35 100%) !important;
+  color: #F6DC9E !important;
+}
+
+@media (max-width: 900px) {
+  .hx-topnav__trigger {
+    font-size: 0.94rem !important;
+    padding: 0.35rem 0.12rem !important;
+  }
+  .hx-mega-dd.hx-mega-dd--rosegold {
+    width: calc(100vw - 1.4rem) !important;
+  }
+}
