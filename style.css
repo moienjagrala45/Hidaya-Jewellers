@@ -15639,3 +15639,28 @@ h4,
   font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
   font-style: italic !important;
 }
+
+/* ?v=185: Keep all upcoming chapter headings on ONE single line + crisp footer fonts */
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title {
+  white-space: nowrap !important;
+  font-size: clamp(1.25rem, 3.1vw, 2.75rem) !important;
+  line-height: 1.2 !important;
+}
+
+#site-footer .footer-col__title,
+#site-footer .footer-links a,
+#site-footer .footer-link-btn,
+#site-footer .footer-brand__note {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  white-space: nowrap;
+}
+
+#site-footer .footer-brand__note {
+  white-space: normal !important;
+}
