@@ -3245,11 +3245,46 @@
     custom: "Custom Designs",
   };
 
+  const CAT_SUBTITLES = {
+    necklaces: "Refined collars and graceful chains shaped to illuminate every neckline.",
+    earrings: "From luminous everyday studs to poised ceremonial drops.",
+    rings: "Sculpted silhouettes balanced for daily comfort and special occasions.",
+    bracelets: "Fluid rose-gold and classic gold links made to move effortlessly with you.",
+    bangles: "Timeless circular forms crafted to be worn solo or stacked in harmony.",
+    pendants: "Delicate focal pieces that catch soft natural light every day.",
+    bridal: "Statement bridal sets celebrating weddings, rituals, and lasting heirlooms.",
+    sets: "Thoughtfully coordinated ensembles for festive and formal evenings.",
+    "nose-pins": "Subtle luminous accents designed with delicate poise.",
+    gold: "Warm, radiant gold jewellery for every day and every celebration.",
+    diamond: "Brilliant designs that capture and return light with quiet elegance.",
+    gifting: "Meaningful keepsakes prepared for the people you cherish most.",
+    custom: "Share your vision with our specialists for bespoke jewellery creations.",
+  };
+
+  const OCCASION_MAP = {
+    necklaces: "Festive & Classic",
+    earrings: "Daily & Occasion",
+    rings: "Everyday Elegance",
+    bracelets: "Daily & Festive",
+    bangles: "Everyday & Traditional",
+    pendants: "Daily Wear",
+    bridal: "Bridal & Wedding",
+    sets: "Ceremonial & Festive",
+    "nose-pins": "Daily Wear",
+    gold: "Classic Gold",
+    diamond: "Luminous Finish",
+    gifting: "Thoughtful Keepsake",
+    custom: "Bespoke Enquiry",
+  };
+
   const setup = () => {
     const modal = document.getElementById("hx-cat-modal");
+    const aboutPage = document.getElementById("hx-about-page");
+    const aboutClose = document.getElementById("hx-about-close");
     const modalBack = document.getElementById("hx-cat-modal-backdrop");
     const modalClose = document.getElementById("hx-cat-modal-close");
     const heading = document.getElementById("hx-cat-heading");
+    const subtitle = document.getElementById("hx-cat-subtitle");
     const grid = document.getElementById("hx-cat-grid");
     const tabsWrap = document.getElementById("hx-cat-tabs");
     const lb = document.getElementById("hx-cat-lightbox");
@@ -3273,20 +3308,34 @@
 
     const closeLb = () => {
       lb.hidden = true;
+      if (modal.hidden && (!aboutPage || aboutPage.hidden)) document.body.style.overflow = "";
+    };
+
+    const closeAbout = () => {
+      if (!aboutPage) return;
+      aboutPage.hidden = true;
       if (modal.hidden) document.body.style.overflow = "";
+      if (window.location.hash === "#about") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
     };
 
     const closeModal = () => {
       lb.hidden = true;
       modal.hidden = true;
-      document.body.style.overflow = "";
+      if (!aboutPage || aboutPage.hidden) document.body.style.overflow = "";
+      if (window.location.hash.startsWith("#collection/")) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
     };
 
     const renderCategory = (slug) => {
       const list = CATALOGUE_MANIFEST[slug];
       if (!list) return;
       activeList = list;
-      if (heading) heading.textContent = CAT_LABELS[slug] || slug;
+      const label = CAT_LABELS[slug] || slug;
+      if (heading) heading.textContent = label;
+      if (subtitle) subtitle.textContent = CAT_SUBTITLES[slug] || "Curated creations shaped in warm gold and muted rose gold.";
 
       tabsWrap.querySelectorAll("[data-cat-tab]").forEach((btn) => {
         const on = btn.getAttribute("data-cat-tab") === slug;
@@ -3295,34 +3344,108 @@
       });
 
       grid.innerHTML = "";
+      const occ = OCCASION_MAP[slug] || "Curated Collection";
       list.forEach((src, i) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "hx-cat-card";
-        card.setAttribute("aria-label", `View ${slug.replace("-", " ")} photograph`);
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = `Hidaya Jewellers ${slug.replace("-", " ")}`;
-        img.loading = "lazy";
-        img.decoding = "async";
-        card.appendChild(img);
-        card.addEventListener("click", () => showLb(i));
+        const card = document.createElement("article");
+        card.className = "hx-col-card";
+        card.innerHTML = `
+          <button type="button" class="hx-col-card__media" aria-label="View ${label} design ${i + 1}">
+            <img src="${src}" alt="Hidaya Jewellers ${label} design ${i + 1}" loading="lazy" decoding="async">
+          </button>
+          <div class="hx-col-card__info">
+            <span class="hx-col-card__tag">${occ}</span>
+            <h3 class="hx-col-card__title">${label} Study ${i + 1}</h3>
+            <button type="button" class="hx-col-card__cta">Book Viewing</button>
+          </div>
+        `;
+        card.querySelector(".hx-col-card__media").addEventListener("click", () => showLb(i));
+        card.querySelector(".hx-col-card__cta").addEventListener("click", () => {
+          closeModal();
+          const appt = document.getElementById("hx-appt-modal");
+          if (appt) appt.hidden = false;
+        });
         grid.appendChild(card);
       });
     };
 
     window.hxOpenCatalogueCategory = (slug) => {
       if (!CATALOGUE_MANIFEST[slug]) return;
+      if (aboutPage) aboutPage.hidden = true;
       const mega = document.getElementById("hx-mega-menu");
       if (mega) mega.hidden = true;
       const heroModal = document.getElementById("hx-gallery-modal");
       if (heroModal) heroModal.hidden = true;
       renderCategory(slug);
       modal.hidden = false;
-      const dlg = modal.querySelector(".hx-cat-modal-dialog");
-      if (dlg) dlg.scrollTop = 0;
+      modal.scrollTop = 0;
       document.body.style.overflow = "hidden";
+      if (window.location.hash !== `#collection/${slug}`) {
+        history.pushState({ hxView: slug }, "", `#collection/${slug}`);
+      }
     };
+
+    window.hxOpenAboutPage = () => {
+      if (!aboutPage) return;
+      lb.hidden = true;
+      modal.hidden = true;
+      aboutPage.hidden = false;
+      aboutPage.scrollTop = 0;
+      document.body.style.overflow = "hidden";
+      if (window.location.hash !== "#about") {
+        history.pushState({ hxView: "about" }, "", "#about");
+      }
+    };
+
+    if (aboutClose) aboutClose.addEventListener("click", closeAbout);
+    document.querySelectorAll("[data-hx-open-about]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        window.hxOpenAboutPage();
+      });
+    });
+    document.querySelectorAll("[data-hx-about-explore]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.hxOpenCatalogueCategory(btn.getAttribute("data-hx-about-explore") || "bracelets");
+      });
+    });
+    document.querySelectorAll("[data-hx-col-appt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeModal();
+        closeAbout();
+        const appt = document.getElementById("hx-appt-modal");
+        if (appt) appt.hidden = false;
+      });
+    });
+    document.querySelectorAll("[data-hx-footer-cat]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const slug = btn.getAttribute("data-hx-footer-cat");
+        if (slug === "necklaces" && typeof window.hxOpenNecklaceExhibition === "function") {
+          window.hxOpenNecklaceExhibition();
+        } else if (slug) {
+          window.hxOpenCatalogueCategory(slug);
+        }
+      });
+    });
+
+    // Support direct URL hash navigation & browser back/forward buttons
+    const syncFromHash = () => {
+      const h = window.location.hash || "";
+      if (h === "#about") {
+        window.hxOpenAboutPage();
+      } else if (h.startsWith("#collection/")) {
+        const slug = h.replace("#collection/", "").trim();
+        if (CATALOGUE_MANIFEST[slug]) window.hxOpenCatalogueCategory(slug);
+      } else {
+        if (!modal.hidden) modal.hidden = true;
+        if (aboutPage && !aboutPage.hidden) aboutPage.hidden = true;
+        if (lb.hidden) document.body.style.overflow = "";
+      }
+    };
+    window.addEventListener("popstate", syncFromHash);
+    if (window.location.hash === "#about" || window.location.hash.startsWith("#collection/")) {
+      syncFromHash();
+    }
 
     tabsWrap.querySelectorAll("[data-cat-tab]").forEach((btn) => {
       btn.addEventListener("click", () => renderCategory(btn.getAttribute("data-cat-tab")));

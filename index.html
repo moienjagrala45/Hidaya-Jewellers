@@ -13,10 +13,10 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=180">
-  <link rel="stylesheet" href="necklace-exhibition.css?v=180">
-  <script src="script.js?v=180" defer></script>
-  <script src="necklace-exhibition.js?v=180" defer></script>
+  <link rel="stylesheet" href="style.css?v=181">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=181">
+  <script src="script.js?v=181" defer></script>
+  <script src="necklace-exhibition.js?v=181" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -1156,30 +1156,120 @@
        Opens cleanly over the page when clicking any category in the menu bar
        (home page stays clean with zero inline collection grid).
        ====================================================================== -->
-  <div class="hx-cat-modal" id="hx-cat-modal" role="dialog" aria-modal="true" aria-labelledby="hx-cat-heading" hidden>
-    <div class="hx-cat-modal-backdrop" id="hx-cat-modal-backdrop"></div>
-    <div class="hx-cat-modal-dialog">
-      <button type="button" class="hx-cat-modal-close" id="hx-cat-modal-close" aria-label="Close collection">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-      </button>
-
-      <div class="hx-cat-head">
-        <span class="hx-cat-eyebrow">Hidaya Jewellers</span>
-        <h2 class="hx-cat-heading" id="hx-cat-heading">Necklaces</h2>
+  <!-- Full-Screen Dedicated Collection Page (#hx-cat-modal, ?v=181) -->
+  <div class="hx-cat-modal hx-col-page" id="hx-cat-modal" role="region" aria-labelledby="hx-cat-heading" hidden>
+    <div class="hx-cat-modal-backdrop" id="hx-cat-modal-backdrop" hidden></div>
+    <div class="hx-cat-modal-dialog hx-col-page__wrap">
+      <div class="hx-col-page__topbar">
+        <button type="button" class="hx-col-page__back" id="hx-cat-modal-close" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+          <span>Back to Home</span>
+        </button>
+        <span class="hx-col-page__brand">Hidaya Jewellers</span>
+        <button type="button" class="hx-col-page__appt" data-hx-col-appt>Book an Appointment</button>
       </div>
 
-      <div class="hx-cat-tabs" id="hx-cat-tabs" role="tablist" aria-label="Jewellery categories">
-        <button type="button" class="hx-cat-tab is-active" role="tab" aria-selected="true" data-cat-tab="necklaces">Necklaces</button>
+      <section class="hx-col-page__hero">
+        <span class="hx-col-page__eyebrow">Curated Collection</span>
+        <h2 class="hx-cat-heading hx-col-page__title" id="hx-cat-heading">Bracelets</h2>
+        <p class="hx-col-page__subtitle" id="hx-cat-subtitle">Refined pieces shaped in warm gold and muted rose gold to accompany every moment.</p>
+        <span class="hx-col-page__rule" aria-hidden="true"></span>
+      </section>
+
+      <div class="hx-cat-tabs hx-col-page__tabs" id="hx-cat-tabs" role="tablist" aria-label="Jewellery categories">
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="gold">Gold</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="diamond">Diamond</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="necklaces">Necklaces</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="rings">Rings</button>
         <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="earrings">Earrings</button>
-        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="bracelets">Bracelets</button>
         <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="bangles">Bangles</button>
+        <button type="button" class="hx-cat-tab is-active" role="tab" aria-selected="true" data-cat-tab="bracelets">Bracelets</button>
         <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="pendants">Pendants</button>
         <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="bridal">Bridal</button>
         <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="sets">Sets</button>
-        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="nose-pins">Nose Pins</button>
       </div>
 
-      <div class="hx-cat-grid" id="hx-cat-grid" aria-live="polite"></div>
+      <div class="hx-col-page__body">
+        <div class="hx-cat-grid hx-col-page__grid" id="hx-cat-grid" aria-live="polite"></div>
+
+        <section class="hx-col-page__assure" aria-label="Hidaya Jewellers service">
+          <div class="hx-col-page__assure-item">
+            <h4>Personalised Styling</h4>
+            <p>One-on-one guidance to pair pieces effortlessly for daily wear or celebrations.</p>
+          </div>
+          <div class="hx-col-page__assure-item">
+            <h4>Showroom Viewing</h4>
+            <p>Reserve a quiet private appointment to inspect finishes and detailing in person.</p>
+          </div>
+          <div class="hx-col-page__assure-item">
+            <h4>Bespoke Enquiries</h4>
+            <p>Speak with our team about coordinated bridal sets, gifting, and custom sizing.</p>
+          </div>
+          <div class="hx-col-page__assure-item">
+            <h4>About Our Craft</h4>
+            <p>Discover the care behind every Hidaya silhouette.</p>
+            <button type="button" class="hx-col-page__text-btn" data-hx-open-about>Read Our Story →</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Dedicated About Us Page (#hx-about-page, ?v=181) -->
+  <div class="hx-col-page hx-about-page" id="hx-about-page" role="region" aria-labelledby="hx-about-heading" hidden>
+    <div class="hx-col-page__wrap">
+      <div class="hx-col-page__topbar">
+        <button type="button" class="hx-col-page__back" id="hx-about-close" aria-label="Back to home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+          <span>Back to Home</span>
+        </button>
+        <span class="hx-col-page__brand">Hidaya Jewellers</span>
+        <button type="button" class="hx-col-page__appt" data-hx-col-appt>Book an Appointment</button>
+      </div>
+
+      <section class="hx-col-page__hero">
+        <span class="hx-col-page__eyebrow">About Us</span>
+        <h2 class="hx-col-page__title" id="hx-about-heading">Where Beauty Meets Craftsmanship</h2>
+        <p class="hx-col-page__subtitle">Timeless gold, muted rose gold, and luminous diamond creations designed to celebrate your most precious moments.</p>
+        <span class="hx-col-page__rule" aria-hidden="true"></span>
+      </section>
+
+      <div class="hx-col-page__body">
+        <div class="hx-about-split">
+          <div class="hx-about-split__media">
+            <img src="assets/images/store-boutique.jpg" alt="Hidaya Jewellers Showroom" loading="lazy">
+            <img src="assets/images/story-craftsmanship-detail.jpg" alt="Fine Jewellery Craftsmanship" loading="lazy">
+          </div>
+          <div class="hx-about-split__copy">
+            <h3>Our Story</h3>
+            <p>Born from a love for warmth, quiet grace, and enduring craft, Hidaya Jewellers shapes classic gold and muted rose gold into pieces meant to be worn, remembered, and passed along.</p>
+            <p>Every silhouette is thoughtfully balanced to catch natural light — understated enough for every day, timeless enough for weddings, festivals, and cherished gifting.</p>
+            <div class="hx-about-ctas">
+              <button type="button" class="hx-col-page__cta" data-hx-col-appt>Book a Private Viewing</button>
+              <button type="button" class="hx-col-page__cta hx-col-page__cta--ghost" data-hx-about-explore="bracelets">Explore Collections</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="hx-col-page__assure" aria-label="Why choose Hidaya Jewellers">
+          <div class="hx-col-page__assure-item">
+            <h4>Elegant Designs</h4>
+            <p>Timeless styles made to flatter naturally and stay memorable through every season.</p>
+          </div>
+          <div class="hx-col-page__assure-item">
+            <h4>Attention to Detail</h4>
+            <p>Every curve, clasp, finish, and setting is considered with calm precision.</p>
+          </div>
+          <div class="hx-col-page__assure-item">
+            <h4>Personalised Assistance</h4>
+            <p>Warm, unhurried guidance to help you discover the piece that feels unmistakably yours.</p>
+          </div>
+          <div class="hx-col-page__assure-item">
+            <h4>Memorable Experiences</h4>
+            <p>A welcoming showroom visit crafted to make every occasion feel genuinely special.</p>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 
@@ -1244,46 +1334,41 @@
           <p class="footer-social-feedback" id="footer-feedback" aria-live="polite" hidden></p>
         </div>
 
-        <!-- Column 2: Quick Links (Hero & Main Menu) -->
+        <!-- Column 2: Quick Links (Synced with Nav Bars & Pages) -->
         <div class="footer-col">
           <h3 class="footer-col__title">Quick Links</h3>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
-            <li><button type="button" class="footer-link-btn" data-hx-nav="necklaces">Gold</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-nav="necklaces">Rose Gold</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-info="silver">Silver</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-nav="rings">Diamond</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-nav="necklaces">Bridal Collection</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="gold">Gold</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="diamond">Diamond</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bridal">Bridal</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="sets">Sets</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-open-about>About Us</button></li>
           </ul>
         </div>
 
-        <!-- Column 3: Collections (Matching Hero & Menu Categories) -->
+        <!-- Column 3: Collections (Exact Nav Bar Order) -->
         <div class="footer-col">
           <h3 class="footer-col__title">Collections</h3>
           <ul class="footer-links">
-            <li><a href="#row-necklaces">Necklaces</a></li>
-            <li><a href="#exp-earrings">Earrings</a></li>
-            <li><a href="#exp-rings">Rings</a></li>
-            <li><a href="#exp-bracelets">Bracelets</a></li>
-            <li><a href="#exp-bracelets">Bangles</a></li>
-            <li><button type="button" class="footer-link-btn" data-hx-info="pendants">Pendants</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-info="chains">Chains</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-info="sets">Sets</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="necklaces">Necklaces</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="rings">Rings</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="earrings">Earrings</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bangles">Bangles</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bracelets">Bracelets</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="pendants">Pendants</button></li>
           </ul>
         </div>
 
-        <!-- Column 4: Customer Support (Matching Menu MORE Groups) -->
+        <!-- Column 4: Customer Support -->
         <div class="footer-col">
           <h3 class="footer-col__title">Customer Support</h3>
           <ul class="footer-links">
             <li><button type="button" class="footer-link-btn" data-hx-switch="hx-store-modal">Store Locator</button></li>
             <li><button type="button" class="footer-link-btn" data-hx-switch="hx-appt-modal">Book an Appointment</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-wa-modal">WhatsApp Enquiry</button></li>
             <li><button type="button" class="footer-link-btn" data-hx-info="care">Jewellery Care Guide</button></li>
             <li><button type="button" class="footer-link-btn" data-hx-info="size">Size Guide</button></li>
             <li><button type="button" class="footer-link-btn" data-hx-info="faq">Frequently Asked Questions</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-info="shipping">Shipping &amp; Delivery</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-info="returns">Returns &amp; Exchange</button></li>
             <li><button type="button" class="footer-link-btn" data-hx-info="contact">Contact Us</button></li>
           </ul>
         </div>

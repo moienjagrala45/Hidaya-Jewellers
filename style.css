@@ -15192,3 +15192,411 @@ h4,
   font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
   font-style: italic !important;
 }
+
+/* ==========================================================================
+   ?v=181: Full-Screen Dedicated Collection & About Us Pages
+   Rich mixture of muted metallic Rose Gold & warm Classic Gold — edge-to-edge
+   page experience (never a floating popup in the middle of the screen!)
+   ========================================================================== */
+.hx-col-page,
+#hx-cat-modal.hx-col-page {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9000 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: linear-gradient(180deg, #FFF8EB 0%, #F4E4C4 52%, #E8CFA0 100%) !important;
+  color: #4A2420 !important;
+}
+
+.hx-col-page[hidden],
+#hx-cat-modal.hx-col-page[hidden] {
+  display: none !important;
+}
+
+.hx-col-page__wrap,
+#hx-cat-modal .hx-cat-modal-dialog.hx-col-page__wrap {
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Slim Sticky Top Bar inside each dedicated page */
+.hx-col-page__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0.72rem clamp(1rem, 3.2vw, 2.8rem);
+  background: linear-gradient(90deg, #F6E6BF 0%, #FBF1D6 50%, #F6E6BF 100%);
+  border-bottom: 1px solid rgba(138, 72, 65, 0.28);
+  box-shadow: 0 6px 20px rgba(72, 34, 28, 0.08);
+}
+
+.hx-col-page__back {
+  justify-self: start;
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 72, 65, 0.4);
+  background: rgba(255, 252, 245, 0.85);
+  color: #5C2B26;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.hx-col-page__back:hover {
+  background: #7F423C;
+  color: #FBE6AE;
+  transform: translateX(-2px);
+}
+
+.hx-col-page__back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hx-col-page__brand {
+  justify-self: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #6B322C;
+  letter-spacing: 0.03em;
+}
+
+.hx-col-page__appt {
+  justify-self: end;
+  appearance: none;
+  cursor: pointer;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 220, 158, 0.6);
+  background: linear-gradient(135deg, #9B5750 0%, #763B35 100%);
+  color: #F8DF9F;
+  font-size: 0.88rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Rose-Gold & Classic-Gold Banner Hero */
+.hx-col-page__hero {
+  width: 100%;
+  padding: clamp(2.4rem, 6vh, 4.2rem) clamp(1.2rem, 4vw, 3.2rem) clamp(2rem, 4.5vh, 3rem);
+  text-align: center;
+  background: radial-gradient(ellipse 80% 90% at 50% 25%, #A66058 0%, #7E413B 54%, #5C2B27 100%);
+  border-bottom: 2px solid rgba(246, 220, 158, 0.55);
+  color: #FBE6AE;
+}
+
+.hx-col-page__eyebrow {
+  display: inline-block;
+  font-size: 0.86rem;
+  letter-spacing: 0.14em;
+  color: #F6DC9E;
+  opacity: 0.92;
+  margin-bottom: 0.45rem;
+}
+
+.hx-col-page__title,
+#hx-cat-heading.hx-col-page__title {
+  margin: 0 auto 0.6rem !important;
+  font-size: clamp(2.3rem, 5vw, 3.8rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+  color: #FCE8B3 !important;
+  text-shadow: 0 4px 20px rgba(42, 16, 13, 0.35);
+}
+
+.hx-col-page__subtitle {
+  margin: 0 auto;
+  max-width: 40rem;
+  font-size: clamp(0.98rem, 1.5vw, 1.16rem);
+  line-height: 1.55;
+  color: #F8ECCF;
+}
+
+.hx-col-page__rule {
+  display: block;
+  width: 96px;
+  height: 2px;
+  margin: 1.2rem auto 0;
+  background: linear-gradient(90deg, transparent, #F6DC9E, transparent);
+}
+
+/* Category Switch Strip */
+.hx-col-page__tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  padding: 1.15rem clamp(1rem, 3vw, 2.5rem) !important;
+  background: linear-gradient(90deg, rgba(255, 248, 232, 0.92), rgba(244, 226, 186, 0.92), rgba(255, 248, 232, 0.92)) !important;
+  border-bottom: 1px solid rgba(152, 83, 75, 0.2) !important;
+}
+
+.hx-col-page__tabs .hx-cat-tab {
+  padding: 0.48rem 1.15rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(152, 83, 75, 0.36) !important;
+  background: rgba(255, 253, 248, 0.92) !important;
+  color: #5C2B26 !important;
+  font-size: 0.95rem !important;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.hx-col-page__tabs .hx-cat-tab.is-active,
+.hx-col-page__tabs .hx-cat-tab:hover {
+  background: linear-gradient(135deg, #9B5750 0%, #763B35 100%) !important;
+  border-color: rgba(246, 220, 158, 0.65) !important;
+  color: #FBE6AE !important;
+  box-shadow: 0 8px 20px rgba(78, 36, 30, 0.22);
+}
+
+/* Main Page Body */
+.hx-col-page__body {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(1.8rem, 4vw, 3.2rem) clamp(1rem, 3.2vw, 2.6rem) clamp(3rem, 6vw, 4.5rem);
+  box-sizing: border-box;
+}
+
+.hx-col-page__grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
+  gap: clamp(1.2rem, 2.5vw, 2rem) !important;
+}
+
+/* Luxury Framed Product Card — ZERO ugly white top/bottom bars! */
+.hx-col-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #9A564F 0%, #7C403A 56%, #64302B 100%);
+  border: 1px solid rgba(246, 220, 158, 0.56);
+  box-shadow: 0 20px 44px rgba(78, 36, 30, 0.2);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
+}
+
+.hx-col-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(62, 26, 22, 0.3);
+}
+
+.hx-col-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: #4E2622;
+}
+
+.hx-col-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-col-card:hover .hx-col-card__media img {
+  transform: scale(1.06);
+}
+
+.hx-col-card__info {
+  padding: 1rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: #FBE6AE;
+}
+
+.hx-col-card__tag {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #F3D28B;
+  opacity: 0.92;
+}
+
+.hx-col-card__title {
+  margin: 0;
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: #FFF4D2;
+}
+
+.hx-col-card__cta {
+  margin-top: 0.55rem;
+  align-self: flex-start;
+  appearance: none;
+  cursor: pointer;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 220, 158, 0.65);
+  background: linear-gradient(135deg, #F6DC9E 0%, #DFB766 100%);
+  color: #4A2420;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.hx-col-card__cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* Assurance Strip */
+.hx-col-page__assure {
+  margin-top: clamp(2.4rem, 5vw, 3.8rem);
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(132, 68, 62, 0.96) 0%, rgba(92, 43, 39, 0.98) 100%);
+  border: 1px solid rgba(246, 220, 158, 0.48);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.8rem);
+  color: #FBE6AE;
+}
+
+.hx-col-page__assure-item h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  color: #FCE8B3;
+}
+
+.hx-col-page__assure-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #F5E5C4;
+}
+
+.hx-col-page__text-btn {
+  margin-top: 0.6rem;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #FCE8B3;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* About Us Split Section */
+.hx-about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 3.6vw, 3.2rem);
+  align-items: center;
+}
+
+.hx-about-split__media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.hx-about-split__media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(152, 83, 75, 0.35);
+  box-shadow: 0 18px 40px rgba(72, 34, 28, 0.18);
+}
+
+.hx-about-split__copy h3 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  color: #6B322C;
+}
+
+.hx-about-split__copy p {
+  margin: 0 0 1rem;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: #4A2825;
+}
+
+.hx-about-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.hx-col-page__cta {
+  appearance: none;
+  cursor: pointer;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 220, 158, 0.6);
+  background: linear-gradient(135deg, #9B5750 0%, #763B35 100%);
+  color: #FBE6AE;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.hx-col-page__cta--ghost {
+  background: rgba(255, 252, 245, 0.85);
+  border-color: rgba(138, 72, 65, 0.45);
+  color: #5C2B26;
+}
+
+@media (max-width: 900px) {
+  .hx-col-page__assure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hx-about-split {
+    grid-template-columns: 1fr;
+  }
+  .hx-col-page__topbar {
+    grid-template-columns: auto 1fr auto;
+    gap: 0.5rem;
+  }
+  .hx-col-page__brand {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hx-col-page__assure {
+    grid-template-columns: 1fr;
+  }
+}
