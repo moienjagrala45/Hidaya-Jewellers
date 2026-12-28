@@ -14000,13 +14000,7 @@ h4,
   -webkit-backdrop-filter: none !important;
 }
 
-/* Hero sits cleanly right beneath header in normal document flow */
-#home.hero-liquid-stage {
-  position: relative !important;
-  top: 0 !important;
-  height: calc(100svh - var(--header-height)) !important;
-  min-height: 30rem !important;
-}
+/* Hero untouched — preserve exact original sticky/height structure */
 
 /* Gold Rate Bar sits cleanly at the very top above the nav bar */
 #hx-gold-rate-bar.hx-gold-bar {
@@ -14811,19 +14805,21 @@ body {
   padding-block: 0.35rem !important;
 }
 
-/* Remove any white gap between Nav Bar and Hero */
-main,
-#home.hero-liquid-stage {
+/* Hero restored to exact original uncropped layout */
+main {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
 
-#home.hero-liquid-stage {
+#home.hero-liquid-stage,
+#hx-hero-quad {
   position: relative !important;
-  top: 0 !important;
-  z-index: 1 !important;
-  height: calc(100svh - 100px) !important;
-  min-height: 30rem !important;
+  top: auto !important;
+  height: auto !important;
+  min-height: max(36rem, calc(100svh - 100px)) !important;
+  padding-block: clamp(1.6rem, 3.2vh, 2.8rem) clamp(2.2rem, 4vh, 3.5rem) !important;
+  margin-top: 0 !important;
+  overflow: visible !important;
 }
 
 /* Solid, razor-sharp vertical Rose-Gold dropdown panel directly below item */
@@ -14850,13 +14846,13 @@ main,
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-family: "Alex Brush", "Allura", cursive !important;
-  font-size: 1.55rem !important;
-  font-weight: 400 !important;
-  line-height: 1.2 !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.08rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
   color: #FBE6AE !important;
-  padding: 0.38rem 1.05rem !important;
-  letter-spacing: 0.015em !important;
+  padding: 0.48rem 1.05rem !important;
+  letter-spacing: 0.02em !important;
   text-transform: capitalize !important;
 }
 
@@ -14865,7 +14861,7 @@ main,
   color: #FFF7DE !important;
 }
 
-/* Stylish Hidaya-inspired Cursive Typography (capital first letter + flowing lowercase) */
+/* Balanced Classic Luxury Typography (clean serif, capital + lowercase — easy on eyes) */
 h1,
 h2,
 h3,
@@ -14875,22 +14871,22 @@ h3,
 .hx-cat-modal-title,
 .hx-modal__title,
 .footer-heading {
-  font-family: "Alex Brush", "Allura", cursive !important;
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
+  font-weight: 500 !important;
   letter-spacing: 0.015em !important;
   text-transform: none !important;
-  line-height: 1.18 !important;
+  line-height: 1.22 !important;
 }
 
 .hx-topnav__trigger {
-  font-family: "Alex Brush", "Allura", cursive !important;
-  font-size: 1.68rem !important;
-  font-weight: 400 !important;
-  line-height: 1.05 !important;
-  letter-spacing: 0.01em !important;
-  color: #6B322C !important;
-  padding: 0.35rem 0.25rem !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.025em !important;
+  color: #5C2B26 !important;
+  padding: 0.4rem 0.28rem !important;
   text-transform: capitalize !important;
 }
 
@@ -14921,6 +14917,6 @@ span {
     padding: 0.22rem 0.65rem !important;
   }
   .hx-topnav__trigger {
-    font-size: 1.32rem !important;
+    font-size: 1rem !important;
   }
 }
