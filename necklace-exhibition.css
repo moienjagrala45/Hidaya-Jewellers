@@ -911,10 +911,58 @@
 
 .nx-note-tag p {
   margin: 0 !important;
-  font-family: "DM Sans", sans-serif !important;
+  font-family: "Plus Jakarta Sans", "DM Sans", sans-serif !important;
   font-size: 0.92rem !important;
   font-weight: 400 !important;
   letter-spacing: 0.005em !important;
   color: #4B2B28 !important;
   line-height: 1.55 !important;
+}
+
+/* ==========================================================================
+   ?v=171: Remove bending sheet canvas + Playfair Display & Plus Jakarta Sans
+   mixed-case luxury typography
+   ========================================================================== */
+.nx-panels-canvas {
+  display: none !important;
+}
+
+.nx-topbar__title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+}
+
+.nx-card__label {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: 1.02rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+.nx-title-text {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.7rem, 2.6vw, 2.25rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+.nx-tag-label {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: none !important;
+}
+
+.nx-tag-value,
+.nx-btn,
+.nx-counter {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
 }

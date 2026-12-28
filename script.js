@@ -3472,3 +3472,124 @@
     loadRate();
   }
 })();
+
+// ==========================================================================
+// ?v=171: Horizontal Mega-Dropdown Navigation Controller
+// Hover on desktop, click toggle on touch/desktop, Escape/outside-click close
+// ==========================================================================
+(function initTopNavDropdowns() {
+  const setup = () => {
+    const nav = document.getElementById("hx-topnav");
+    if (!nav) return;
+    const items = Array.from(nav.querySelectorAll("[data-hx-dd]"));
+    let closeTimer = 0;
+
+    const closeAll = (except) => {
+      items.forEach((it) => {
+        if (it === except) return;
+        it.classList.remove("is-open");
+        const trig = it.querySelector(".hx-topnav__trigger");
+        if (trig) trig.setAttribute("aria-expanded", "false");
+      });
+    };
+
+    const openItem = (it) => {
+      clearTimeout(closeTimer);
+      closeAll(it);
+      it.classList.add("is-open");
+      const trig = it.querySelector(".hx-topnav__trigger");
+      if (trig) trig.setAttribute("aria-expanded", "true");
+    };
+
+    const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    items.forEach((it) => {
+      const trig = it.querySelector(".hx-topnav__trigger");
+      if (trig) {
+        trig.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (it.classList.contains("is-open")) {
+            closeAll();
+          } else {
+            openItem(it);
+          }
+        });
+      }
+
+      it.addEventListener("mouseenter", () => {
+        if (canHover()) openItem(it);
+      });
+      it.addEventListener("mouseleave", () => {
+        if (canHover()) {
+          closeTimer = setTimeout(() => closeAll(), 160);
+        }
+      });
+    });
+
+    // Wire actions inside mega dropdown panels
+    nav.querySelectorAll("[data-hx-open-necklaces]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAll();
+        if (typeof window.hxOpenNecklaceExhibition === "function") {
+          window.hxOpenNecklaceExhibition();
+        } else if (typeof window.hxOpenCatalogueCategory === "function") {
+          window.hxOpenCatalogueCategory("necklaces");
+        }
+      });
+    });
+
+    nav.querySelectorAll("[data-hx-open-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slug = btn.getAttribute("data-hx-open-cat");
+        closeAll();
+        if (slug && typeof window.hxOpenCatalogueCategory === "function") {
+          window.hxOpenCatalogueCategory(slug);
+        }
+      });
+    });
+
+    nav.querySelectorAll("[data-hx-nav]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-hx-nav");
+        closeAll();
+        const el = document.getElementById(`row-${target}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    nav.querySelectorAll("[data-hx-open-appt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAll();
+        const appt = document.getElementById("hx-appt-modal");
+        if (appt) appt.hidden = false;
+      });
+    });
+
+    nav.querySelectorAll("[data-hx-open-store]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAll();
+        const store = document.getElementById("hx-store-modal");
+        if (store) store.hidden = false;
+      });
+    });
+
+    nav.querySelectorAll("[data-hx-info]").forEach((btn) => {
+      btn.addEventListener("click", () => closeAll());
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!nav.contains(e.target)) closeAll();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll();
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setup);
+  } else {
+    setup();
+  }
+})();

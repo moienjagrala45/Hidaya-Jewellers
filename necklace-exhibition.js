@@ -745,41 +745,17 @@
       savedOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       isOpen = true;
-      marqueePaused = true; // Do NOT move designs until the 5s bend reveal finishes!
-      root.classList.add("is-pre-reveal");
+      marqueePaused = false;
+      root.classList.remove("is-pre-reveal");
       root.hidden = false;
       showGallery();
       requestAnimationFrame(() => root.classList.add("is-visible"));
 
-      const track = document.getElementById("nx-marquee-track");
-      const THREE = await loadThree();
+      const panelsCanvas = document.getElementById("nx-panels-canvas");
+      if (panelsCanvas) panelsCanvas.classList.add("is-done");
       panelCleanup();
-
-      const beginDesigns = () => {
-        if (!isOpen) return;
-        root.classList.remove("is-pre-reveal");
-        marqueePaused = false;
-        startMarquee(track);
-      };
-
-      if (!THREE || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        beginDesigns();
-        return;
-      }
-
-      panelCleanup = playBottomBendReveal(
-        THREE,
-        document.getElementById("nx-panels-canvas"),
-        (phase) => {
-          if (phase === "reveal-bg") {
-            // Reveal designs silently underneath as the curved sheet curls upward
-            root.classList.remove("is-pre-reveal");
-          } else {
-            // Start continuous left-to-right motion ONLY after the 5s bend completes!
-            beginDesigns();
-          }
-        }
-      );
+      const track = document.getElementById("nx-marquee-track");
+      startMarquee(track);
     };
 
     window.hxOpenNecklaceExhibition = openExhibition;

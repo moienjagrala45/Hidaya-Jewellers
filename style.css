@@ -13947,3 +13947,453 @@ html {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   ?v=171: Non-sticky Header (Gold Rate Bar ABOVE Nav Bar) + Screenshot-
+   inspired Category Mega-Dropdowns + Playfair Display / Plus Jakarta Sans
+   mixed-case luxury typography across the entire website
+   ========================================================================== */
+
+/* Global Luxury Mixed-Case Typography (capital + lowercase) */
+body,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.strip-chapter__title,
+.cine-panel__title,
+.footer-heading,
+.hx-cat-modal-title,
+.hx-modal__title,
+.hero-card__title,
+.hx-card-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+/* Non-sticky Header: Gold Rate Bar ABOVE Nav Bar, scrolls away naturally */
+.site-header,
+.site-header.site-header--static,
+.site-header.is-scrolled {
+  position: relative !important;
+  top: auto !important;
+  inset-block-start: auto !important;
+  z-index: 400 !important;
+  min-height: 0 !important;
+  background: #FFFDF9 !important;
+  border-bottom: 1px solid rgba(152, 83, 75, 0.2) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Hero sits cleanly right beneath header in normal document flow */
+#home.hero-liquid-stage {
+  position: relative !important;
+  top: 0 !important;
+  height: calc(100svh - var(--header-height)) !important;
+  min-height: 30rem !important;
+}
+
+/* Gold Rate Bar sits cleanly at the very top above the nav bar */
+#hx-gold-rate-bar.hx-gold-bar {
+  position: relative !important;
+  width: 100% !important;
+  background: linear-gradient(90deg, #6E3631 0%, #86453F 50%, #6E3631 100%) !important;
+  border-bottom: 1px solid rgba(244, 213, 148, 0.34) !important;
+  padding: 0.42rem clamp(0.9rem, 3vw, 2.4rem) !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  color: #F6DC9E !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  color: #F6DC9E !important;
+}
+
+/* Main Nav Row: Logo (left) · Category Links (center) · Appointment (right) */
+.site-header__inner.site-header__inner--topnav {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr auto !important;
+  align-items: center !important;
+  gap: clamp(0.8rem, 2.2vw, 2rem) !important;
+  min-height: 76px !important;
+  padding: 0.5rem clamp(1rem, 3.2vw, 2.8rem) !important;
+  max-width: 1440px !important;
+  margin-inline: auto !important;
+  overflow: visible !important;
+}
+
+.site-header__inner--topnav #header-logo-img.brand-logo-img--header {
+  height: clamp(50px, 4.6vw, 62px) !important;
+  width: auto !important;
+}
+
+/* Horizontal Primary Navigation */
+.hx-topnav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(0.4rem, 1.8vw, 1.75rem) !important;
+  position: static !important;
+}
+
+.hx-topnav__item {
+  position: static !important;
+}
+
+.hx-topnav__trigger {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.65rem 0.25rem;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.94rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.005em !important;
+  text-transform: none !important;
+  color: #3B2320 !important;
+  white-space: nowrap;
+  position: relative;
+  transition: color 180ms ease;
+}
+
+.hx-topnav__trigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #9B5750, #D9B05E);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-topnav__item:hover .hx-topnav__trigger,
+.hx-topnav__item.is-open .hx-topnav__trigger {
+  color: #8E4A42 !important;
+}
+
+.hx-topnav__item:hover .hx-topnav__trigger::after,
+.hx-topnav__item.is-open .hx-topnav__trigger::after {
+  transform: scaleX(1);
+}
+
+.hx-topnav__caret {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+  transition: transform 220ms ease;
+}
+
+.hx-topnav__item.is-open .hx-topnav__caret {
+  transform: rotate(180deg);
+}
+
+/* White/Ivory Mega-Dropdown Panel (matching reference screenshot layout) */
+.hx-mega-dd {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  width: min(92vw, 56rem);
+  background: #FFFFFF;
+  border: 1px solid rgba(152, 83, 75, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 28px 70px rgba(48, 24, 20, 0.18), 0 4px 16px rgba(48, 24, 20, 0.06);
+  padding: 1.35rem 1.6rem 1.05rem;
+  z-index: 600;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 200ms ease;
+}
+
+.hx-topnav__item.is-open .hx-mega-dd {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.hx-mega-dd__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(152, 83, 75, 0.12);
+}
+
+.hx-mega-dd__eyebrow {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: #6B3C36 !important;
+}
+
+.hx-mega-dd__all {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: #8E4A42 !important;
+  text-transform: none !important;
+}
+
+.hx-mega-dd__all:hover {
+  color: #5C2B26 !important;
+}
+
+.hx-mega-dd__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.hx-mega-dd__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.25rem;
+}
+
+.hx-mega-dd__link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  padding: 0.56rem 0.65rem;
+  border-radius: 8px;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: #36201D !important;
+  text-transform: none !important;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.hx-mega-dd__link:hover {
+  background: #FAF2EA;
+  color: #8E4A42 !important;
+  transform: translateX(2px);
+}
+
+.hx-mega-dd__link--box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid rgba(152, 83, 75, 0.25);
+  background: #FFFBF6;
+  color: #7D3F38 !important;
+  font-weight: 600 !important;
+}
+
+.hx-mega-dd__link--box:hover {
+  border-color: #9B5750;
+  background: #F6EAE0;
+}
+
+/* Right Featured Showcase Card inside Dropdown */
+.hx-mega-dd__feature {
+  background: #FCF7F1;
+  border: 1px solid rgba(152, 83, 75, 0.14);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hx-mega-dd__feat-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.hx-mega-dd__feat-imgs img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.hx-mega-dd__feat-tag {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.64rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: #9C5A53 !important;
+}
+
+.hx-mega-dd__feat-title {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  color: #3B201D !important;
+}
+
+.hx-mega-dd__feat-desc {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.78rem !important;
+  line-height: 1.45 !important;
+  color: #6B4945 !important;
+}
+
+.hx-mega-dd__feat-cta {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.25rem 0 0;
+  cursor: pointer;
+  align-self: flex-start;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.79rem !important;
+  font-weight: 600 !important;
+  color: #8E4A42 !important;
+}
+
+.hx-mega-dd__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(152, 83, 75, 0.12);
+}
+
+.hx-mega-dd__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #6D4E4A;
+}
+
+.hx-mega-dd__foot-cta {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  color: #8E4A42 !important;
+}
+
+/* Book an Appointment button in refined mixed case */
+#hx-appt-open.hx-hdr-appt {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  padding: 0.62rem 1.28rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #A96459 0%, #83453E 56%, #6B352F 100%) !important;
+  color: #F8DF9F !important;
+  border: 1px solid rgba(244, 213, 148, 0.45) !important;
+  white-space: nowrap !important;
+}
+
+/* Mobile Responsive for new Top Nav */
+@media (max-width: 900px) {
+  .site-header__inner.site-header__inner--topnav {
+    grid-template-columns: auto 1fr !important;
+    grid-template-areas:
+      "logo appt"
+      "nav  nav" !important;
+    gap: 0.35rem 0.6rem !important;
+    padding: 0.45rem 0.8rem 0.35rem !important;
+    min-height: 0 !important;
+  }
+
+  .site-header__inner--topnav .brand-link { grid-area: logo; }
+  .site-header__inner--topnav .hx-hdr-actions { grid-area: appt; justify-self: end; }
+  .site-header__inner--topnav .hx-topnav {
+    grid-area: nav;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.85rem !important;
+    padding-bottom: 0.15rem;
+  }
+  .site-header__inner--topnav .hx-topnav::-webkit-scrollbar { display: none; }
+
+  #hx-appt-open.hx-hdr-appt {
+    font-size: 0.72rem !important;
+    padding: 0.48rem 0.85rem !important;
+  }
+
+  .hx-topnav__trigger {
+    font-size: 0.8rem !important;
+    padding: 0.4rem 0.1rem !important;
+  }
+
+  .hx-mega-dd {
+    width: calc(100vw - 1.2rem) !important;
+    padding: 1rem !important;
+    max-height: 75vh;
+    overflow-y: auto;
+  }
+
+  .hx-mega-dd__body {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .hx-mega-dd__feature {
+    display: none !important;
+  }
+}
