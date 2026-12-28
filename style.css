@@ -15140,3 +15140,55 @@ body {
   position: relative !important;
   z-index: 6 !important;
 }
+
+/* ==========================================================================
+   ?v=180: Flush left-corner Today's Gold Rate + unified Playfair Display
+   italic typography across the entire website
+   ========================================================================== */
+#hx-gold-rate-bar.hx-gold-bar.hx-gold-bar--standalone {
+  padding: 0 !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 clamp(0.75rem, 2vw, 1.8rem) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  justify-self: start !important;
+}
+
+/* Unified Playfair Display italic across ALL text on the site */
+body,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span,
+h1,
+h2,
+h3,
+h4,
+.footer-heading,
+.footer-links a,
+.strip-chapter__title,
+.cine-panel__title,
+.hx-cat-modal-title,
+.hx-modal__title,
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+}
