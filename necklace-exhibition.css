@@ -1010,11 +1010,11 @@
   font-family: "Philosopher", "Cormorant Garamond", Georgia, serif !important;
 }
 
-/* ?v=175: Balanced classic luxury Playfair Display + Cormorant Garamond fonts */
+/* ?v=176: Stylish Playfair Display italic luxury titles */
 .nx-topbar__title,
 .nx-title-text {
   font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
-  font-style: normal !important;
+  font-style: italic !important;
   font-weight: 500 !important;
   letter-spacing: 0.015em !important;
   font-size: clamp(1.75rem, 2.7vw, 2.25rem) !important;

@@ -14920,3 +14920,92 @@ span {
     font-size: 1rem !important;
   }
 }
+
+/* ==========================================================================
+   ?v=176: FIX REAL HERO (#home.hx-cinema-hero) — zero top offset, zero bottom
+   clipping, all 4 tilted cards framed cleanly + stylish Playfair italic &
+   Cormorant Garamond italic mixed-case luxury typography
+   ========================================================================== */
+:root {
+  --header-height: 100px !important;
+}
+
+@media (min-width: 901px) {
+  #home.hx-cinema-hero {
+    position: relative !important;
+    top: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: calc(100svh - 100px) !important;
+    min-height: 32rem !important;
+    padding: clamp(0.9rem, 2.2vh, 1.8rem) clamp(1rem, 3vw, 2.8rem) clamp(1rem, 2.4vh, 2rem) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  #home.hx-cinema-hero .hx-panels {
+    width: 100% !important;
+    max-width: 1400px !important;
+    height: min(66svh, calc(100svh - 155px), 34rem) !important;
+    margin: 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #home.hx-cinema-hero .hx-panel {
+    height: 100% !important;
+  }
+}
+
+/* Stylish yet crisp luxury jewellery fonts (capital + lowercase, italic grace) */
+#home.hx-cinema-hero .hx-panel__title {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  font-size: clamp(1.9rem, 2.9vw, 3rem) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+}
+
+h1,
+h2,
+h3,
+.strip-chapter__title,
+.cine-panel__title,
+.hx-cat-modal-title,
+.hx-modal__title,
+.footer-heading {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+}
+
+.hx-topnav__trigger {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 1.06rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  color: #5C2B26 !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 1.02rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+}
+
+#hx-appt-open.hx-hdr-appt {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-size: 0.94rem !important;
+  font-weight: 500 !important;
+}
