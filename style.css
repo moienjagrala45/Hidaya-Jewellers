@@ -15009,3 +15009,96 @@ h3,
   font-size: 0.94rem !important;
   font-weight: 500 !important;
 }
+
+/* ==========================================================================
+   ?v=177: Zero horizontal overflow, pin logo flush left, keep 18K & Book
+   Appointment visible, and lock all 4 hero cards into a clean 4-column grid
+   ========================================================================== */
+html,
+body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+#hx-gold-rate-bar.hx-gold-bar.hx-gold-bar--standalone,
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem) !important;
+  padding-inline: clamp(0.75rem, 2vw, 1.8rem) !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__rates {
+  display: flex !important;
+  align-items: center !important;
+  gap: clamp(0.45rem, 1.2vw, 1.15rem) !important;
+  white-space: nowrap !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__spacer {
+  display: none !important;
+}
+
+.site-header__inner.site-header__inner--topnav {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
+  padding: 0.35rem clamp(0.75rem, 2vw, 1.8rem) !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: clamp(0.5rem, 1.4vw, 1.6rem) !important;
+}
+
+.site-header__inner--topnav .brand-link {
+  justify-self: start !important;
+  margin: 0 !important;
+}
+
+.site-header__inner--topnav .hx-topnav {
+  justify-self: center !important;
+  gap: clamp(0.65rem, 1.9vw, 2.2rem) !important;
+  min-width: 0 !important;
+}
+
+.site-header__inner--topnav .hx-hdr-actions {
+  justify-self: end !important;
+  margin: 0 !important;
+}
+
+@media (min-width: 721px) {
+  #home.hx-cinema-hero {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: clamp(0.9rem, 2.2vh, 1.8rem) clamp(0.9rem, 2.4vw, 2.4rem) clamp(1.1rem, 2.5vh, 2rem) !important;
+  }
+
+  #home.hx-cinema-hero .hx-panels {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: clamp(0.65rem, 1.4vw, 1.35rem) !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    height: min(62svh, calc(100svh - 150px), 33rem) !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+  }
+
+  #home.hx-cinema-hero .hx-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    flex: none !important;
+    box-sizing: border-box !important;
+  }
+}
