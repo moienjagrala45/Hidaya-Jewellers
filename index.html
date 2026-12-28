@@ -13,10 +13,10 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=181">
-  <link rel="stylesheet" href="necklace-exhibition.css?v=181">
-  <script src="script.js?v=181" defer></script>
-  <script src="necklace-exhibition.js?v=181" defer></script>
+  <link rel="stylesheet" href="style.css?v=182">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=182">
+  <script src="script.js?v=182" defer></script>
+  <script src="necklace-exhibition.js?v=182" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -1156,7 +1156,7 @@
        Opens cleanly over the page when clicking any category in the menu bar
        (home page stays clean with zero inline collection grid).
        ====================================================================== -->
-  <!-- Full-Screen Dedicated Collection Page (#hx-cat-modal, ?v=181) -->
+  <!-- Full-Screen Dedicated Collection Page (#hx-cat-modal, ?v=182 — collections only) -->
   <div class="hx-cat-modal hx-col-page" id="hx-cat-modal" role="region" aria-labelledby="hx-cat-heading" hidden>
     <div class="hx-cat-modal-backdrop" id="hx-cat-modal-backdrop" hidden></div>
     <div class="hx-cat-modal-dialog hx-col-page__wrap">
@@ -1165,14 +1165,12 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
           <span>Back to Home</span>
         </button>
-        <span class="hx-col-page__brand">Hidaya Jewellers</span>
+        <span class="hx-col-page__brand" aria-hidden="true"></span>
         <button type="button" class="hx-col-page__appt" data-hx-col-appt>Book an Appointment</button>
       </div>
 
       <section class="hx-col-page__hero">
-        <span class="hx-col-page__eyebrow">Curated Collection</span>
         <h2 class="hx-cat-heading hx-col-page__title" id="hx-cat-heading">Bracelets</h2>
-        <p class="hx-col-page__subtitle" id="hx-cat-subtitle">Refined pieces shaped in warm gold and muted rose gold to accompany every moment.</p>
         <span class="hx-col-page__rule" aria-hidden="true"></span>
       </section>
 
@@ -1191,26 +1189,6 @@
 
       <div class="hx-col-page__body">
         <div class="hx-cat-grid hx-col-page__grid" id="hx-cat-grid" aria-live="polite"></div>
-
-        <section class="hx-col-page__assure" aria-label="Hidaya Jewellers service">
-          <div class="hx-col-page__assure-item">
-            <h4>Personalised Styling</h4>
-            <p>One-on-one guidance to pair pieces effortlessly for daily wear or celebrations.</p>
-          </div>
-          <div class="hx-col-page__assure-item">
-            <h4>Showroom Viewing</h4>
-            <p>Reserve a quiet private appointment to inspect finishes and detailing in person.</p>
-          </div>
-          <div class="hx-col-page__assure-item">
-            <h4>Bespoke Enquiries</h4>
-            <p>Speak with our team about coordinated bridal sets, gifting, and custom sizing.</p>
-          </div>
-          <div class="hx-col-page__assure-item">
-            <h4>About Our Craft</h4>
-            <p>Discover the care behind every Hidaya silhouette.</p>
-            <button type="button" class="hx-col-page__text-btn" data-hx-open-about>Read Our Story →</button>
-          </div>
-        </section>
       </div>
     </div>
   </div>

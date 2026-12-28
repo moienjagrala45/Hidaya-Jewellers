@@ -3344,26 +3344,15 @@
       });
 
       grid.innerHTML = "";
-      const occ = OCCASION_MAP[slug] || "Curated Collection";
       list.forEach((src, i) => {
         const card = document.createElement("article");
-        card.className = "hx-col-card";
+        card.className = "hx-col-card hx-col-card--pure";
         card.innerHTML = `
           <button type="button" class="hx-col-card__media" aria-label="View ${label} design ${i + 1}">
             <img src="${src}" alt="Hidaya Jewellers ${label} design ${i + 1}" loading="lazy" decoding="async">
           </button>
-          <div class="hx-col-card__info">
-            <span class="hx-col-card__tag">${occ}</span>
-            <h3 class="hx-col-card__title">${label} Study ${i + 1}</h3>
-            <button type="button" class="hx-col-card__cta">Book Viewing</button>
-          </div>
         `;
         card.querySelector(".hx-col-card__media").addEventListener("click", () => showLb(i));
-        card.querySelector(".hx-col-card__cta").addEventListener("click", () => {
-          closeModal();
-          const appt = document.getElementById("hx-appt-modal");
-          if (appt) appt.hidden = false;
-        });
         grid.appendChild(card);
       });
     };

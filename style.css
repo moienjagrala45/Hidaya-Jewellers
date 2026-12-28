@@ -15600,3 +15600,18 @@ h4,
     grid-template-columns: 1fr;
   }
 }
+
+/* ?v=182: Pure photo-only collection cards — zero text overlay/captions */
+.hx-col-card.hx-col-card--pure {
+  padding: 0.45rem !important;
+  border-radius: 18px !important;
+}
+
+.hx-col-card.hx-col-card--pure .hx-col-card__media {
+  border-radius: 13px !important;
+  aspect-ratio: 4 / 3 !important;
+}
+
+.hx-col-page__hero {
+  padding: clamp(1.7rem, 4vh, 2.7rem) clamp(1.2rem, 4vw, 3.2rem) clamp(1.5rem, 3.4vh, 2.2rem) !important;
+}
