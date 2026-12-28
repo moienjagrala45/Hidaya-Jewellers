@@ -15613,5 +15613,5 @@ h4,
 }
 
 .hx-col-page__hero {
-  padding: clamp(1.7rem, 4vh, 2.7rem) clamp(1.2rem, 4vw, 3.2rem) clamp(1.5rem, 3.4vh, 2.2rem) !important;
+  display: none !important;
 }
