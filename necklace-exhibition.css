@@ -992,3 +992,20 @@
 .nx-tag-label { font-size: 0.82rem !important; font-weight: 600 !important; letter-spacing: 0.06em !important; }
 .nx-tag-value { font-size: 1.12rem !important; font-weight: 600 !important; }
 .nx-note-tag p { font-size: 1.1rem !important; font-weight: 500 !important; }
+
+/* ?v=173: Playfair Display italic + Philosopher stylish jewellery fonts */
+.nx-topbar__title,
+.nx-title-text {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+}
+
+.nx-card__label,
+.nx-tag-label,
+.nx-tag-value,
+.nx-note-tag p,
+.nx-btn,
+.nx-counter {
+  font-family: "Philosopher", "Cormorant Garamond", Georgia, serif !important;
+}

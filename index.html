@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=172">
-  <link rel="stylesheet" href="necklace-exhibition.css?v=172">
-  <script src="script.js?v=172" defer></script>
-  <script src="necklace-exhibition.js?v=172" defer></script>
+  <link rel="stylesheet" href="style.css?v=173">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=173">
+  <script src="script.js?v=173" defer></script>
+  <script src="necklace-exhibition.js?v=173" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -138,129 +138,54 @@
       <nav class="hx-topnav" id="hx-topnav" aria-label="Primary jewellery categories">
         <div class="hx-topnav__item" data-hx-dd>
           <button type="button" class="hx-topnav__trigger" aria-expanded="false">Gold</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="gold">All Gold Jewellery</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Necklaces</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Earrings</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Rings</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Bangles</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bracelets">Bracelets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="pendants">Pendants</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Sets</button>
-            </div>
+          <div class="hx-mega-dd hx-mega-dd--rosegold hx-mega-dd--vertical" role="menu">
+            <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Necklaces</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Rings</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Bangles</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Sets</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bridal">Bridal</button>
           </div>
         </div>
 
         <div class="hx-topnav__item" data-hx-dd>
           <button type="button" class="hx-topnav__trigger" aria-expanded="false">Diamond</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="diamond">All Diamond Jewellery</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="pendants">Diamond Pendants</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Diamond Earrings</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Diamond Rings</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Diamond Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="gifting">Gifting Pieces</button>
-            </div>
+          <div class="hx-mega-dd hx-mega-dd--rosegold hx-mega-dd--vertical" role="menu">
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="pendants">Pendants</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Earrings</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Rings</button>
           </div>
         </div>
 
         <div class="hx-topnav__item" data-hx-dd>
           <button type="button" class="hx-topnav__trigger" aria-expanded="false">Necklaces</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Women</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Men</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Daily Wear</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Antique</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Traditional Gold Necklace</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Necklace Sets</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="hx-topnav__item" data-hx-dd>
-          <button type="button" class="hx-topnav__trigger" aria-expanded="false">Earrings</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Women</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Men</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Daily Wear</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Antique</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Studs &amp; Drops</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Diamond Earrings</button>
-            </div>
+          <div class="hx-mega-dd hx-mega-dd--rosegold hx-mega-dd--vertical" role="menu">
+            <button type="button" class="hx-mega-dd__link" data-hx-open-necklaces>Traditional</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bridal">Bridal</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Sets</button>
           </div>
         </div>
 
         <div class="hx-topnav__item" data-hx-dd>
           <button type="button" class="hx-topnav__trigger" aria-expanded="false">Rings</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Women</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Men</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Daily Wear</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Antique</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Engagement Rings</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Couple Rings</button>
-            </div>
+          <div class="hx-mega-dd hx-mega-dd--rosegold hx-mega-dd--vertical" role="menu">
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Everyday</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="rings">Classic</button>
+          </div>
+        </div>
+
+        <div class="hx-topnav__item" data-hx-dd>
+          <button type="button" class="hx-topnav__trigger" aria-expanded="false">Earrings</button>
+          <div class="hx-mega-dd hx-mega-dd--rosegold hx-mega-dd--vertical" role="menu">
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Drops</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Studs</button>
           </div>
         </div>
 
         <div class="hx-topnav__item" data-hx-dd>
           <button type="button" class="hx-topnav__trigger" aria-expanded="false">Bangles</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Women</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Men</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Daily Wear</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Antique</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Elegant Gold Bangles</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bracelets">Bracelets</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="hx-topnav__item" data-hx-dd>
-          <button type="button" class="hx-topnav__trigger" aria-expanded="false">Pendants</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="pendants">Women</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="pendants">Men</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="pendants">Daily Wear</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="pendants">Diamond Pendant</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Pendant Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="gifting">Gifting Pieces</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="hx-topnav__item" data-hx-dd>
-          <button type="button" class="hx-topnav__trigger" aria-expanded="false">Bridal</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bridal">Bridal Jewellery</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bridal">Bridal Necklace Set</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Complete Bridal Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="earrings">Bridal Earrings</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Bridal Bangles</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="custom">Custom Designs</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="hx-topnav__item" data-hx-dd>
-          <button type="button" class="hx-topnav__trigger" aria-expanded="false">Sets</button>
-          <div class="hx-mega-dd hx-mega-dd--rosegold" role="menu">
-            <div class="hx-mega-dd__grid hx-mega-dd__grid--simple">
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">All Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Necklace Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Pendant Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="sets">Diamond Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bridal">Bridal Sets</button>
-              <button type="button" class="hx-mega-dd__link" data-hx-open-cat="custom">Custom Designs</button>
-            </div>
+          <div class="hx-mega-dd hx-mega-dd--rosegold hx-mega-dd--vertical" role="menu">
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bangles">Everyday</button>
+            <button type="button" class="hx-mega-dd__link" data-hx-open-cat="bracelets">Bracelets</button>
           </div>
         </div>
       </nav>

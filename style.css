@@ -14563,3 +14563,180 @@ h4,
     width: calc(100vw - 1.4rem) !important;
   }
 }
+
+/* ==========================================================================
+   ?v=173: Distinct slim Gold Rate bar (obsidian/espresso + ivory), clean
+   gold nav bar with 6 items, vertical rose-gold dropdowns with gold text,
+   and stylish Playfair Display + Philosopher mixed-case luxury typography
+   ========================================================================== */
+body,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span {
+  font-family: "Philosopher", "Cormorant Garamond", Georgia, serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.strip-chapter__title,
+.cine-panel__title,
+.footer-heading,
+.hx-cat-modal-title,
+.hx-modal__title,
+.hero-card__title,
+.hx-card-title {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+}
+
+/* Ultra-slim, visually distinct top Gold Rate bar (deep espresso + warm ivory) */
+#hx-gold-rate-bar.hx-gold-bar {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  padding: 0 clamp(0.9rem, 2.8vw, 2.2rem) !important;
+  display: flex !important;
+  align-items: center !important;
+  background: #281B19 !important;
+  border-bottom: 1px solid rgba(255, 240, 214, 0.14) !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  height: 30px !important;
+  min-height: 30px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title {
+  font-family: "Philosopher", Georgia, serif !important;
+  font-size: 0.76rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  color: #EBD8C3 !important;
+  line-height: 1 !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-family: "Philosopher", Georgia, serif !important;
+  font-size: 0.78rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  color: #F7EFE5 !important;
+  line-height: 1 !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__sep {
+  height: 10px !important;
+  opacity: 0.35 !important;
+}
+
+/* Warm classic GOLD nav bar clearly distinct below the dark rate strip */
+.site-header,
+.site-header.site-header--static,
+.site-header.is-scrolled {
+  position: relative !important;
+  top: auto !important;
+  background: linear-gradient(90deg, #EED6A0 0%, #F7E9C4 50%, #EED6A0 100%) !important;
+  border-bottom: 1px solid rgba(118, 59, 53, 0.25) !important;
+}
+
+/* 6 clean nav items spaced harmoniously */
+.hx-topnav {
+  gap: clamp(1rem, 2.8vw, 2.8rem) !important;
+  position: relative !important;
+}
+
+.hx-topnav__item {
+  position: relative !important;
+}
+
+.hx-topnav__trigger {
+  font-family: "Philosopher", Georgia, serif !important;
+  font-size: 1.06rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.025em !important;
+  color: #5C2B26 !important;
+  padding: 0.5rem 0.2rem !important;
+}
+
+/* Pure vertical rose-gold dropdown directly beneath each nav item */
+.hx-mega-dd.hx-mega-dd--rosegold.hx-mega-dd--vertical {
+  top: calc(100% + 0.5rem) !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(6px) !important;
+  width: auto !important;
+  min-width: 11.2rem !important;
+  padding: 0.55rem 0.45rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.12rem !important;
+  border-radius: 10px !important;
+  background: linear-gradient(155deg, #98554E 0%, #7C403A 56%, #64302B 100%) !important;
+  border: 1px solid rgba(246, 220, 158, 0.5) !important;
+  box-shadow: 0 18px 42px rgba(48, 18, 15, 0.34) !important;
+}
+
+.hx-topnav__item.is-open .hx-mega-dd.hx-mega-dd--vertical {
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+  font-family: "Philosopher", Georgia, serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  color: #F6DC9E !important;
+  padding: 0.48rem 0.95rem !important;
+  border-radius: 6px !important;
+  white-space: nowrap !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link:hover {
+  background: rgba(246, 220, 158, 0.15) !important;
+  color: #FFF5D2 !important;
+  transform: translateX(2px);
+}
+
+#hx-appt-open.hx-hdr-appt {
+  font-family: "Philosopher", Georgia, serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+}
+
+@media (max-width: 900px) {
+  #hx-gold-rate-bar.hx-gold-bar {
+    height: auto !important;
+    min-height: 26px !important;
+    max-height: none !important;
+    padding: 0.22rem 0.65rem !important;
+  }
+  .hx-topnav {
+    gap: 1.05rem !important;
+    overflow: visible !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+  .hx-mega-dd.hx-mega-dd--rosegold.hx-mega-dd--vertical {
+    min-width: 9.5rem !important;
+  }
+}
