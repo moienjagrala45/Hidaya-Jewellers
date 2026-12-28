@@ -1009,3 +1009,22 @@
 .nx-counter {
   font-family: "Philosopher", "Cormorant Garamond", Georgia, serif !important;
 }
+
+/* ?v=174: Alex Brush Hidaya-style cursive titles + Cormorant Garamond body */
+.nx-topbar__title,
+.nx-title-text {
+  font-family: "Alex Brush", "Allura", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em !important;
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem) !important;
+}
+
+.nx-card__label,
+.nx-tag-label,
+.nx-tag-value,
+.nx-note-tag p,
+.nx-btn,
+.nx-counter {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+}

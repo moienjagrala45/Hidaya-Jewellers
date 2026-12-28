@@ -14740,3 +14740,187 @@ h4,
     min-width: 9.5rem !important;
   }
 }
+
+/* ==========================================================================
+   ?v=174: Clean 3-layer stack (1. Rose-gold slim Gold Rate bar, 2. Gold Nav
+   Bar, 3. Hero with zero gap/top line) + Solid opaque dropdowns + Stylish
+   Hidaya-style cursive fonts (Alex Brush + Cormorant Garamond, Title Case)
+   ========================================================================== */
+
+/* Zero top margin/padding/seam above Gold Rate Bar */
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 1. Standalone slim muted ROSE-GOLD Gold Rate bar */
+#hx-gold-rate-bar.hx-gold-bar.hx-gold-bar--standalone {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 clamp(0.9rem, 2.8vw, 2.2rem) !important;
+  background: linear-gradient(90deg, #8E4A44 0%, #A9645B 50%, #8E4A44 100%) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(248, 225, 166, 0.35) !important;
+  z-index: 410 !important;
+  box-shadow: none !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  height: 32px !important;
+  min-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: #FBE6AE !important;
+}
+
+/* 2. Warm classic GOLD Nav Bar flush beneath Gold Rate bar (ZERO white gap!) */
+.site-header,
+.site-header.site-header--static,
+.site-header.is-scrolled {
+  position: relative !important;
+  top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-top: 0 !important;
+  background: linear-gradient(90deg, #EED6A0 0%, #F7E9C4 50%, #EED6A0 100%) !important;
+  border-bottom: 1px solid rgba(138, 72, 65, 0.28) !important;
+  z-index: 500 !important;
+  overflow: visible !important;
+}
+
+.site-header__inner.site-header__inner--topnav {
+  margin-block: 0 !important;
+  min-height: 68px !important;
+  padding-block: 0.35rem !important;
+}
+
+/* Remove any white gap between Nav Bar and Hero */
+main,
+#home.hero-liquid-stage {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+#home.hero-liquid-stage {
+  position: relative !important;
+  top: 0 !important;
+  z-index: 1 !important;
+  height: calc(100svh - 100px) !important;
+  min-height: 30rem !important;
+}
+
+/* Solid, razor-sharp vertical Rose-Gold dropdown panel directly below item */
+.hx-mega-dd.hx-mega-dd--rosegold.hx-mega-dd--vertical {
+  top: 100% !important;
+  margin-top: 0.35rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 999 !important;
+  background: #8B4943 !important;
+  background-image: linear-gradient(160deg, #9B564F 0%, #83423C 55%, #6B332E 100%) !important;
+  border: 1px solid rgba(248, 225, 166, 0.6) !important;
+  box-shadow: 0 18px 44px rgba(42, 16, 13, 0.42) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 160ms ease, visibility 160ms ease !important;
+}
+
+.hx-topnav__item.is-open .hx-mega-dd.hx-mega-dd--rosegold.hx-mega-dd--vertical {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  font-family: "Alex Brush", "Allura", cursive !important;
+  font-size: 1.55rem !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  color: #FBE6AE !important;
+  padding: 0.38rem 1.05rem !important;
+  letter-spacing: 0.015em !important;
+  text-transform: capitalize !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link:hover {
+  background: rgba(251, 230, 174, 0.16) !important;
+  color: #FFF7DE !important;
+}
+
+/* Stylish Hidaya-inspired Cursive Typography (capital first letter + flowing lowercase) */
+h1,
+h2,
+h3,
+.strip-chapter__title,
+.cine-panel__title,
+.hero-card__title,
+.hx-cat-modal-title,
+.hx-modal__title,
+.footer-heading {
+  font-family: "Alex Brush", "Allura", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+  line-height: 1.18 !important;
+}
+
+.hx-topnav__trigger {
+  font-family: "Alex Brush", "Allura", cursive !important;
+  font-size: 1.68rem !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.01em !important;
+  color: #6B322C !important;
+  padding: 0.35rem 0.25rem !important;
+  text-transform: capitalize !important;
+}
+
+#hx-appt-open.hx-hdr-appt {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+}
+
+body,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+@media (max-width: 900px) {
+  #hx-gold-rate-bar.hx-gold-bar.hx-gold-bar--standalone {
+    height: auto !important;
+    min-height: 28px !important;
+    max-height: none !important;
+    padding: 0.22rem 0.65rem !important;
+  }
+  .hx-topnav__trigger {
+    font-size: 1.32rem !important;
+  }
+}

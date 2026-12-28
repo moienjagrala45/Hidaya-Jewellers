@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Philosopher:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=173">
-  <link rel="stylesheet" href="necklace-exhibition.css?v=173">
-  <script src="script.js?v=173" defer></script>
-  <script src="necklace-exhibition.js?v=173" defer></script>
+  <link rel="stylesheet" href="style.css?v=174">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=174">
+  <script src="script.js?v=174" defer></script>
+  <script src="necklace-exhibition.js?v=174" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -102,34 +102,35 @@
        - Clean horizontal category nav with screenshot-inspired dropdown panels
        - No search bar, no hamburger menu icon
        ======================================================================== -->
-  <header class="site-header site-header--static" id="site-header">
-    <!-- 1. Full-Width Daily Gold Rate Bar (ABOVE the nav bar) -->
-    <div class="hx-gold-bar" id="hx-gold-rate-bar" role="region" aria-label="Today's Gold Rate">
-      <div class="hx-gold-bar__inner">
-        <span class="hx-gold-bar__title">Today's Gold Rate</span>
+  <!-- 1. Standalone Top Gold Rate Bar (ABOVE <header>, zero top line, sleek rose-gold) -->
+  <div class="hx-gold-bar hx-gold-bar--standalone" id="hx-gold-rate-bar" role="region" aria-label="Today's Gold Rate">
+    <div class="hx-gold-bar__inner">
+      <span class="hx-gold-bar__title">Today's Gold Rate</span>
 
-        <div class="hx-gold-bar__rates" id="hx-gold-rates" aria-live="polite">
-          <span class="hx-gold-bar__item">
-            <span class="hx-gold-bar__karat">24K -</span>
-            <span class="hx-gold-bar__val" id="hx-rate-24k">&mdash;</span>
-          </span>
-          <span class="hx-gold-bar__sep" aria-hidden="true"></span>
-          <span class="hx-gold-bar__item">
-            <span class="hx-gold-bar__karat">22K -</span>
-            <span class="hx-gold-bar__val" id="hx-rate-22k">&mdash;</span>
-          </span>
-          <span class="hx-gold-bar__sep" aria-hidden="true"></span>
-          <span class="hx-gold-bar__item">
-            <span class="hx-gold-bar__karat">18K -</span>
-            <span class="hx-gold-bar__val" id="hx-rate-18k">&mdash;</span>
-          </span>
-        </div>
-
-        <span class="hx-gold-bar__spacer" aria-hidden="true"></span>
+      <div class="hx-gold-bar__rates" id="hx-gold-rates" aria-live="polite">
+        <span class="hx-gold-bar__item">
+          <span class="hx-gold-bar__karat">24K -</span>
+          <span class="hx-gold-bar__val" id="hx-rate-24k">&mdash;</span>
+        </span>
+        <span class="hx-gold-bar__sep" aria-hidden="true"></span>
+        <span class="hx-gold-bar__item">
+          <span class="hx-gold-bar__karat">22K -</span>
+          <span class="hx-gold-bar__val" id="hx-rate-22k">&mdash;</span>
+        </span>
+        <span class="hx-gold-bar__sep" aria-hidden="true"></span>
+        <span class="hx-gold-bar__item">
+          <span class="hx-gold-bar__karat">18K -</span>
+          <span class="hx-gold-bar__val" id="hx-rate-18k">&mdash;</span>
+        </span>
       </div>
-    </div>
 
-    <!-- 2. Main Nav Bar: Logo (left) · Category Dropdowns (center) · Book Appointment (right) -->
+      <span class="hx-gold-bar__spacer" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- 2. Standalone Gold Navigation Bar (non-sticky, sits flush below Gold Rate Bar) -->
+  <header class="site-header site-header--static" id="site-header">
+    <!-- Main Nav Row: Logo (left) · 6 Category Links (center) · Appointment (right) -->
     <div class="site-header__inner site-header__inner--lux site-header__inner--topnav">
       <a href="#home" class="brand-link brand-link--logo-only" aria-label="Hidaya Jewellers — Home">
         <img class="brand-logo-img brand-logo-img--header" id="header-logo-img" src="assets/images/hidaya-logo-rosegold.png?v=140" alt="Hidaya Jewellers" decoding="async">
