@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hidaya Jewellers — Fine rose gold, signature gold, and luminous diamond creations.">
+  <title>Hidaya Jewellers — Fine Rose Gold &amp; Signature Gold</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css?v=170">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=170">
+  <script src="script.js?v=170" defer></script>
+  <script src="necklace-exhibition.js?v=170" defer></script>
+</head>
+<body>
+  <!-- ========================================================================
+       CONTINUOUS JUMPING DIAMOND DOTS -> COMPLETE HIDAYA LOGO (#brand-cinema, ?v=104)
+       Cursive "Hidaya" appears first (without its 3 diamond dots) -> 3 metallic
+       rose-gold diamond dots drop continuously onto H, arc smoothly in overlap,
+       and paste precisely onto i, middle a, and final a -> "JEWELLERS" reveals
+       below -> butterfly H emblem forms above to complete the authentic logo.
+       ======================================================================== -->
+  <div class="brand-cinema hx-cursive-stage" id="brand-cinema" aria-hidden="true">
+    <div class="hx-c-bg" id="hx-c-bg"></div>
+
+    <div class="hx-c-wrap" id="hx-c-wrap">
+      <div class="hx-c-halo" id="hx-c-halo"></div>
+
+      <div class="hx-c-art" id="hx-c-art">
+        <!-- Layer 1 (REVEALED LAST): Original butterfly H emblem (0% .. 54.3%) -->
+        <img
+          src="assets/images/hidaya-logo-rosegold.png?v=140"
+          alt=""
+          class="hx-c-layer hx-c-emblem"
+          id="hx-c-emblem"
+          decoding="async"
+          fetchpriority="high"
+        >
+
+        <!-- Layer 2 (VISIBLE FIRST): 100% dot-free cursive Hidaya artwork (zero stray dot pixels!) -->
+        <div class="hx-c-hidaya-mask hx-c-hidaya-body" id="hx-c-hidaya-mask">
+          <img
+            src="assets/images/hidaya-logo-nodots.png?v=140"
+            alt="Hidaya Jewellers"
+            class="hx-c-layer hx-c-hidaya"
+            decoding="async"
+            fetchpriority="high"
+          >
+        </div>
+
+        <!-- Original 3 diamond dots layer (revealed only when full logo unifies) -->
+        <img
+          src="assets/images/hidaya-logo-rosegold.png?v=140"
+          alt=""
+          class="hx-c-layer hx-c-hidaya-final"
+          decoding="async"
+        >
+
+        <!-- 3 subtle champagne glow pulses triggered exactly when each diamond lands -->
+        <span class="hx-c-dot hx-c-dot--1" id="hx-c-dot-1" aria-hidden="true"></span>
+        <span class="hx-c-dot hx-c-dot--2" id="hx-c-dot-2" aria-hidden="true"></span>
+        <span class="hx-c-dot hx-c-dot--3" id="hx-c-dot-3" aria-hidden="true"></span>
+
+        <!-- 3 physical rose-gold diamond dots that drop on H & hop continuously onto i, a, a -->
+        <span class="hx-jdot" id="hx-jdot-0" aria-hidden="true"></span>
+        <span class="hx-jdot" id="hx-jdot-1" aria-hidden="true"></span>
+        <span class="hx-jdot" id="hx-jdot-2" aria-hidden="true"></span>
+
+        <!-- Layer 3 (REVEALED BEFORE EMBLEM): Original JEWELLERS wordmark (83% .. 100%) -->
+        <div class="hx-c-jewellers-mask" id="hx-c-jewellers-mask">
+          <img
+            src="assets/images/hidaya-logo-rosegold.png?v=140"
+            alt=""
+            class="hx-c-layer hx-c-jewellers"
+            decoding="async"
+          >
+        </div>
+
+        <!-- Soft radial collision flare right where Hidaya + JEWELLERS forge the emblem -->
+        <span class="hx-c-forge-flare" id="hx-c-forge-flare" aria-hidden="true"></span>
+
+        <!-- Fine diagonal metallic light sweep across completed logo -->
+        <span class="hx-c-sheen" id="hx-c-sheen" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- Controlled radial champagne light expansion transitioning into the 4 hero panels -->
+    <div class="hx-c-radial" id="hx-c-radial" aria-hidden="true"></div>
+  </div>
+
+  <a href="#home" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================================
+       HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <div class="site-header__inner site-header__inner--lux">
+      <!-- 1. Original Hidaya Jewellers logo -->
+      <a href="#home" class="brand-link brand-link--logo-only" aria-label="Hidaya Jewellers — Home">
+        <img class="brand-logo-img brand-logo-img--header" id="header-logo-img" src="assets/images/hidaya-logo-rosegold.png?v=140" alt="Hidaya Jewellers" decoding="async">
+      </a>
+
+      <!-- 2. Central search bar -->
+      <form class="hx-hdr-search" id="hx-hdr-search" role="search">
+        <svg class="hx-hdr-search__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="M16 16l4.5 4.5"></path>
+        </svg>
+        <input
+          type="search"
+          id="hx-hdr-search-input"
+          class="hx-hdr-search__input"
+          placeholder="Search jewellery..."
+          autocomplete="off"
+          aria-label="Search jewellery"
+        >
+        <div class="hx-hdr-search__results" id="hx-hdr-search-results" hidden></div>
+      </form>
+
+      <!-- 3. Book an Appointment · 4. Menu -->
+      <div class="hx-hdr-actions">
+        <button type="button" class="hx-hdr-appt" id="hx-appt-open">Book an Appointment</button>
+
+        <button type="button" class="hx-hdr-icon hx-hdr-menu-btn" id="hx-menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="hx-mega-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Full-Width Daily Gold Rate Bar (refined luxury layout, ?v=153) -->
+    <div class="hx-gold-bar" id="hx-gold-rate-bar" role="region" aria-label="Today's Gold Rate">
+      <div class="hx-gold-bar__inner">
+        <span class="hx-gold-bar__title">Today's Gold Rate</span>
+
+        <div class="hx-gold-bar__rates" id="hx-gold-rates" aria-live="polite">
+          <span class="hx-gold-bar__item">
+            <span class="hx-gold-bar__karat">24K -</span>
+            <span class="hx-gold-bar__val" id="hx-rate-24k">&mdash;</span>
+          </span>
+          <span class="hx-gold-bar__sep" aria-hidden="true"></span>
+          <span class="hx-gold-bar__item">
+            <span class="hx-gold-bar__karat">22K -</span>
+            <span class="hx-gold-bar__val" id="hx-rate-22k">&mdash;</span>
+          </span>
+          <span class="hx-gold-bar__sep" aria-hidden="true"></span>
+          <span class="hx-gold-bar__item">
+            <span class="hx-gold-bar__karat">18K -</span>
+            <span class="hx-gold-bar__val" id="hx-rate-18k">&mdash;</span>
+          </span>
+        </div>
+
+        <span class="hx-gold-bar__spacer" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <!-- Search Bar Panel -->
+    <div class="header-search" id="header-search-panel" hidden>
+      <div class="container header-search__inner">
+        <form class="header-search__form" id="header-search-form" role="search">
+          <label for="header-search-input" class="visually-hidden">Search Hidaya Jewellers</label>
+          <svg class="icon-svg header-search__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="M16 16l4.5 4.5"></path>
+          </svg>
+          <input
+            type="search"
+            id="header-search-input"
+            class="header-search__input"
+            placeholder="Search necklaces, earrings, rings, bangles, bracelets, bridal, pendants, chains..."
+            autocomplete="off"
+          >
+          <button type="submit" class="header-search__submit">Search</button>
+          <button type="button" class="icon-btn header-panel__close" aria-label="Close search" data-panel-close>
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path>
+            </svg>
+          </button>
+        </form>
+        <p class="header-search__feedback" id="header-search-feedback" aria-live="polite" hidden></p>
+      </div>
+    </div>
+
+    <!-- Wishlist & Bag Quick Panels -->
+    <div class="header-popover-wrap">
+      <div class="container header-popover-container">
+        <div class="header-popover header-popover--rose" id="header-wishlist-panel" role="region" aria-label="Wishlist" hidden>
+          <div class="header-popover__head">
+            <span class="header-popover__title">Wishlist</span>
+            <button type="button" class="icon-btn header-panel__close" aria-label="Close wishlist" data-panel-close>
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
+            </button>
+          </div>
+          <div id="wishlist-panel-body">
+            <p class="header-popover__empty">Your wishlist is currently empty.</p>
+          </div>
+        </div>
+
+        <div class="header-popover header-popover--gold" id="header-bag-panel" role="region" aria-label="Shopping bag" hidden>
+          <div class="header-popover__head">
+            <span class="header-popover__title">Shopping Bag</span>
+            <button type="button" class="icon-btn header-panel__close" aria-label="Close shopping bag" data-panel-close>
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
+            </button>
+          </div>
+          <div id="bag-panel-body">
+            <p class="header-popover__empty">Your shopping bag is currently empty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav__inner">
+        <ul class="mobile-nav__list">
+          <li><a href="#site-footer" class="mobile-nav__link" data-nav-link>About Us</a></li>
+          <li><a href="#row-necklaces" class="mobile-nav__link is-active" aria-current="page" data-nav-link>Collections</a></li>
+          <li><a href="#site-footer" class="mobile-nav__link" data-nav-link>Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="header-backdrop" id="header-backdrop" hidden></div>
+
+  <!-- ========================================================================
+       HIDAYA LOGO-COLORED VERTICAL MENU PANEL (#hx-mega-menu, ?v=127)
+       Background: Hidaya copper rose-gold/bronze · Text: luminous metallic GOLD.
+       Exact 18 main items in one clean vertical list + expandable MORE groups.
+       ======================================================================== -->
+  <div class="hx-mega-menu" id="hx-mega-menu" role="dialog" aria-modal="true" aria-label="Hidaya Jewellers Menu" hidden>
+    <div class="hx-mega-backdrop" id="hx-mega-backdrop"></div>
+    <div class="hx-mega-panel hx-mega-panel--logo">
+      <div class="hx-mega-top hx-mega-top--logo">
+        <a href="#home" class="brand-link brand-link--logo-only" id="hx-mega-home">
+          <img class="brand-logo-img brand-logo-img--header" src="assets/images/hidaya-logo-rosegold.png?v=140" alt="Hidaya Jewellers" decoding="async">
+        </a>
+        <button type="button" class="hx-mega-close hx-mega-close--gold" id="hx-mega-close" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+
+      <nav class="hx-vmenu" aria-label="Full collection menu">
+        <ul class="hx-vmenu__list" id="hx-vmenu-list">
+          <!-- 1. GOLD -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Gold</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Necklaces</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bangles</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Pendants</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Chains</button></li>
+            </ul>
+          </li>
+
+          <!-- 2. ROSE GOLD -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Rose Gold</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Necklaces</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bangles</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Pendants</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Chains</button></li>
+            </ul>
+          </li>
+
+          <!-- 3. SILVER -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Silver</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Necklaces</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bangles</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Pendants</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Chains</button></li>
+            </ul>
+          </li>
+
+          <!-- DIAMOND -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Diamond</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Necklaces</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bangles</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Pendants</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Chains</button></li>
+            </ul>
+          </li>
+
+          <!-- 5. NECKLACES -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Necklaces</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Choker Necklaces</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Short Necklaces</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Long Necklaces</button></li>
+            </ul>
+          </li>
+
+          <!-- 6. EARRINGS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Earrings</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Stud Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Hoop Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Drop Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Jhumkas</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Chandbalis</button></li>
+            </ul>
+          </li>
+
+          <!-- 7. RINGS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Rings</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Engagement Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Wedding Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Couple Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Solitaire Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Cocktail Rings</button></li>
+            </ul>
+          </li>
+
+          <!-- 8. BANGLES -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Bangles</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Traditional Bangles</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Kada</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Designer Bangles</button></li>
+            </ul>
+          </li>
+
+          <!-- 9. BRACELETS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Bracelets</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Chain Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Tennis Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Charm Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Cuff Bracelets</button></li>
+            </ul>
+          </li>
+
+          <!-- 10. PENDANTS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Pendants</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Diamond Pendants</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Solitaire Pendants</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Religious Pendants</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Initial Pendants</button></li>
+            </ul>
+          </li>
+
+          <!-- 11. CHAINS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Chains</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Rope Chains</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Box Chains</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Curb Chains</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Figaro Chains</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="chains">Singapore Chains</button></li>
+            </ul>
+          </li>
+
+          <!-- 12. SETS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Sets</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Necklace Sets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="pendants">Pendant Sets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Diamond Sets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Traditional Sets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Antique Sets</button></li>
+            </ul>
+          </li>
+
+          <!-- 13. ANKLETS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Anklets</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="anklets">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="anklets">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="anklets">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="anklets">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="anklets">Single Anklets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="anklets">Pair Anklets</button></li>
+            </ul>
+          </li>
+
+          <!-- 14. NOSE PINS -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Nose Pins</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="nosepins">Women</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="nosepins">Men</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="nosepins">Antique</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="nosepins">Daily Wear</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="nosepins">Nose Studs</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-info="nosepins">Nose Hoops</button></li>
+            </ul>
+          </li>
+
+          <!-- 15. BRIDAL COLLECTION (independent category) -->
+          <li class="hx-vmenu__item">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>Bridal Collection</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__sub" hidden>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Bridal Necklaces</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="earrings">Bridal Earrings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="rings">Bridal Rings</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bridal Bangles</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="bracelets">Bridal Bracelets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Bridal Sets</button></li>
+              <li><button type="button" class="hx-vmenu__sublink" data-hx-nav="necklaces">Complete Bridal Jewellery</button></li>
+            </ul>
+          </li>
+
+          <!-- 16. MORE (expandable groups, each with its own dropdown arrow) -->
+          <li class="hx-vmenu__item hx-vmenu__item--more">
+            <button type="button" class="hx-vmenu__btn" aria-expanded="false" data-hx-acc>
+              <span>More</span>
+              <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <ul class="hx-vmenu__more-groups" hidden>
+              <li>
+                <button type="button" class="hx-vmenu__grp-btn" aria-expanded="false" data-hx-acc>
+                  <span>New Arrivals</span>
+                  <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <ul class="hx-vmenu__sub" hidden>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="latest">Latest Designs</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="recent">Recently Added</button></li>
+                </ul>
+              </li>
+
+              <li>
+                <button type="button" class="hx-vmenu__grp-btn" aria-expanded="false" data-hx-acc>
+                  <span>Bestsellers</span>
+                  <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <ul class="hx-vmenu__sub" hidden>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="popular">Most Popular Designs</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="favourites">Customer Favourites</button></li>
+                </ul>
+              </li>
+
+              <li>
+                <button type="button" class="hx-vmenu__grp-btn" aria-expanded="false" data-hx-acc>
+                  <span>About Us</span>
+                  <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <ul class="hx-vmenu__sub" hidden>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="about">Our Story</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="heritage">Our Heritage</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="craftsmanship">Craftsmanship</button></li>
+                </ul>
+              </li>
+
+              <li>
+                <button type="button" class="hx-vmenu__grp-btn" aria-expanded="false" data-hx-acc>
+                  <span>Customer Support</span>
+                  <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <ul class="hx-vmenu__sub" hidden>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="faq">Frequently Asked Questions</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="track">Track Your Order</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="shipping">Shipping &amp; Delivery</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="returns">Returns &amp; Exchange Policy</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="payment">Payment Information</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="care">Jewellery Care Guide</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="size">Size Guide</button></li>
+                </ul>
+              </li>
+
+              <li>
+                <button type="button" class="hx-vmenu__grp-btn" aria-expanded="false" data-hx-acc>
+                  <span>Visit &amp; Connect</span>
+                  <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <ul class="hx-vmenu__sub" hidden>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-action="store">Store Locator</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-action="appt">Book an Appointment</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-action="wa">WhatsApp Enquiry</button></li>
+                  <li><a href="#site-footer" class="hx-vmenu__sublink" data-hx-action="contact">Contact Us</a></li>
+                </ul>
+              </li>
+
+              <li>
+                <button type="button" class="hx-vmenu__grp-btn" aria-expanded="false" data-hx-acc>
+                  <span>Blogs</span>
+                  <svg class="hx-vmenu__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                </button>
+                <ul class="hx-vmenu__sub" hidden>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="blogs">Latest Blogs</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="guides">Jewellery Guides</button></li>
+                  <li><button type="button" class="hx-vmenu__sublink" data-hx-info="inspiration">Style &amp; Inspiration</button></li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Store Locator Modal (uses ONLY verified existing project details) -->
+  <div class="hx-util-modal" id="hx-store-modal" role="dialog" aria-modal="true" aria-labelledby="hx-store-title" hidden>
+    <div class="hx-util-backdrop" data-hx-close="hx-store-modal"></div>
+    <div class="hx-util-dialog">
+      <button type="button" class="hx-util-close" data-hx-close="hx-store-modal" aria-label="Close Store Locator">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <span class="hx-util-kicker">Store Locator</span>
+      <h2 class="hx-util-title" id="hx-store-title">Visit Our Store</h2>
+      <p class="hx-util-copy">Private Flagship Showroom — Warm Champagne Lighting &amp; Bespoke Vitrines.</p>
+      <p class="hx-util-copy"><strong>Hours:</strong> Monday – Saturday · Walk-in &amp; Private Salon Viewing</p>
+      <p class="hx-util-note">Exact showroom address and map directions will be published once finalized.</p>
+      <button type="button" class="hx-util-btn" data-hx-switch="hx-appt-modal">Book a Private Viewing</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Concierge Modal (no invented phone number) -->
+  <div class="hx-util-modal" id="hx-wa-modal" role="dialog" aria-modal="true" aria-labelledby="hx-wa-title" hidden>
+    <div class="hx-util-backdrop" data-hx-close="hx-wa-modal"></div>
+    <div class="hx-util-dialog">
+      <button type="button" class="hx-util-close" data-hx-close="hx-wa-modal" aria-label="Close WhatsApp Enquiry">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <span class="hx-util-kicker">Direct Concierge</span>
+      <h2 class="hx-util-title" id="hx-wa-title">WhatsApp Enquiry</h2>
+      <p class="hx-util-copy">Connect directly with our salon for bespoke sizing, bridal curation, and piece enquiries.</p>
+      <p class="hx-util-note" id="hx-wa-note">Hidaya's official WhatsApp number will be linked once verified.</p>
+      <button type="button" class="hx-util-btn" data-hx-switch="hx-appt-modal">Request a Consultation Instead</button>
+    </div>
+  </div>
+
+  <!-- Book an Appointment Modal -->
+  <div class="hx-util-modal" id="hx-appt-modal" role="dialog" aria-modal="true" aria-labelledby="hx-appt-title" hidden>
+    <div class="hx-util-backdrop" data-hx-close="hx-appt-modal"></div>
+    <div class="hx-util-dialog">
+      <button type="button" class="hx-util-close" data-hx-close="hx-appt-modal" aria-label="Close Appointment Booking">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <span class="hx-util-kicker">Personal Assistance</span>
+      <h2 class="hx-util-title" id="hx-appt-title">Book an Appointment</h2>
+      <form class="hx-appt-form" id="hx-appt-form">
+        <label class="hx-appt-field"><span>Full Name</span><input type="text" id="hx-appt-name" required placeholder="Your name"></label>
+        <label class="hx-appt-field"><span>Phone or Email</span><input type="text" id="hx-appt-contact" required placeholder="How we should reach you"></label>
+        <label class="hx-appt-field"><span>Collection Focus</span>
+          <select id="hx-appt-focus">
+            <option>Bridal Collection</option>
+            <option>Signature Collection</option>
+            <option>Exclusive Designs</option>
+            <option>Gifting Collection</option>
+            <option>Private Salon Consultation</option>
+          </select>
+        </label>
+        <label class="hx-appt-field"><span>Preferred Date</span><input type="date" id="hx-appt-date"></label>
+        <button type="submit" class="hx-util-btn">Request Consultation</button>
+      </form>
+      <p class="hx-util-feedback" id="hx-appt-feedback" aria-live="polite" hidden></p>
+    </div>
+  </div>
+
+  <!-- Info / Care Guide / FAQ / Coming-Soon Collection Modal -->
+  <div class="hx-util-modal" id="hx-info-modal" role="dialog" aria-modal="true" aria-labelledby="hx-info-title" hidden>
+    <div class="hx-util-backdrop" data-hx-close="hx-info-modal"></div>
+    <div class="hx-util-dialog">
+      <button type="button" class="hx-util-close" data-hx-close="hx-info-modal" aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <span class="hx-util-kicker" id="hx-info-kicker">The Hidaya Experience</span>
+      <h2 class="hx-util-title" id="hx-info-title">About Hidaya</h2>
+      <div class="hx-util-body" id="hx-info-body"></div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         ULTIMATE 4-PANEL CINEMATIC INTERACTIVE HERO (#home.hx-cinema-hero, ?v=108)
+         Order: 1. Necklaces · 2. Earrings · 3. Rings · 4. Bracelets
+         Right-to-left sequential reveal · Smooth hover-to-expand · Click opens
+         that category's REAL Hidaya product photography gallery overlay.
+         ====================================================================== -->
+    <section class="hero-section hero-section--pure hx-cinema-hero" id="home" aria-label="Hidaya Jewellers Collections">
+      <div class="hx-panels" id="hx-panels">
+        <!-- Panel 1: Necklaces (Primary emphasis) -->
+        <button type="button" class="hx-panel hx-panel--primary is-featured" data-hx-cat="necklaces" style="--hx-idx:0" aria-label="Explore Necklaces collection">
+          <video
+            class="hx-panel__media hx-panel__video"
+            src="assets/videos/necklace-showcase.mp4?v=29"
+            poster="assets/images/hidaya-necklace-signature.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
+          <span class="hx-panel__scrim" aria-hidden="true"></span>
+          <span class="hx-panel__meta">
+            <span class="hx-panel__title">Necklaces</span>
+          </span>
+        </button>
+
+        <!-- Panel 2: Earrings (same real HD Hidaya earrings showcase used in upcoming page!) -->
+        <button type="button" class="hx-panel hx-panel--earrings" data-hx-cat="earrings" style="--hx-idx:1" aria-label="Explore Earrings collection">
+          <img
+            class="hx-panel__media hx-panel__earring-slide is-on"
+            src="assets/images/hidaya-earring-hd-1.jpg"
+            alt="Hidaya Jewellers gold drop earring"
+            decoding="async"
+          >
+          <img
+            class="hx-panel__media hx-panel__earring-slide"
+            src="assets/images/hidaya-earring-hd-2.jpg"
+            alt="Hidaya Jewellers fine earring"
+            decoding="async"
+          >
+          <img
+            class="hx-panel__media hx-panel__earring-slide"
+            src="assets/images/hidaya-earring-hd-3.jpg"
+            alt="Hidaya Jewellers sculpted earring"
+            decoding="async"
+          >
+          <span class="hx-panel__scrim" aria-hidden="true"></span>
+          <span class="hx-panel__meta">
+            <span class="hx-panel__title">Earrings</span>
+          </span>
+        </button>
+
+        <!-- Panel 3: Rings -->
+        <button type="button" class="hx-panel" data-hx-cat="rings" style="--hx-idx:2" aria-label="Explore Rings collection">
+          <video
+            class="hx-panel__media hx-panel__video"
+            src="assets/videos/rings-showcase.mp4"
+            poster="assets/images/hidaya-ring-sapphire.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+          ></video>
+          <span class="hx-panel__scrim" aria-hidden="true"></span>
+          <span class="hx-panel__meta">
+            <span class="hx-panel__title">Rings</span>
+          </span>
+        </button>
+
+        <!-- Panel 4: Bracelets & Bangles (real product photography) -->
+        <button type="button" class="hx-panel" data-hx-cat="bracelets" style="--hx-idx:3" aria-label="Explore Bracelets and Bangles collection">
+          <img
+            class="hx-panel__media hx-panel__photo"
+            src="assets/images/hidaya-bracelet-twotone.jpg"
+            alt="Hidaya Jewellers two-tone gold bracelet"
+            decoding="async"
+          >
+          <span class="hx-panel__scrim" aria-hidden="true"></span>
+          <span class="hx-panel__meta">
+            <span class="hx-panel__title">Bracelets</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Subtle scroll indicator toward the existing scroll-up middle-opening pages -->
+      <a href="#row-necklaces" class="hx-hero-scroll" aria-label="Scroll down to explore collections">
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- Centred Split Video + Story + Hyperlinked Tag Bar Modal (?v=137) -->
+    <div class="hx-gallery-modal" id="hx-gallery-modal" role="dialog" aria-modal="true" aria-labelledby="hx-gallery-title" hidden>
+      <div class="hx-gallery-backdrop" id="hx-gallery-backdrop"></div>
+      <div class="hx-gallery-dialog hx-gallery-dialog--split">
+        <button type="button" class="hx-gallery-close hx-gm-close" id="hx-gallery-close" aria-label="Close showcase">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+
+        <div class="hx-gm-grid">
+          <!-- LEFT: Continuous Looping Video (or HD live slideshow / drift photo) -->
+          <div class="hx-gm-media">
+            <video
+              id="hx-gm-video"
+              class="hx-gm-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              hidden
+            ></video>
+            <img
+              id="hx-gm-photo"
+              class="hx-gm-photo"
+              src="assets/images/hidaya-necklace-signature.jpg"
+              alt="Hidaya Jewellers creation"
+              hidden
+            >
+          </div>
+
+          <!-- RIGHT: Jewellery Bio + Stylish Rose-Gold & Gold Hyperlink Tag Bar -->
+          <div class="hx-gm-info">
+            <span class="hx-gallery-kicker" id="hx-gallery-kicker">Hidaya Jewellers</span>
+            <h2 class="hx-gallery-title hx-gm-title" id="hx-gallery-title">Necklaces</h2>
+            <p class="hx-gm-bio" id="hx-gm-bio"></p>
+
+            <div class="hx-gm-tags-wrap">
+              <span class="hx-gm-tags-label">Explore Designs</span>
+              <div class="hx-gm-tags" id="hx-gm-tags" aria-label="Collection design links"></div>
+            </div>
+
+            <a href="#row-necklaces" class="hx-gm-cta" id="hx-gm-cta">View Full Collection</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         CINEMATIC ALTERNATING SPLIT-SCREEN JEWELLERY EXPERIENCE
+         Inspired by Spenta scroll cadence (Ref 1), Necklace reveal (Ref 2),
+         and Earrings studio presentation (Ref 3).
+         Light & Dark Rose Gold / Classic Gold / Warm Ivory palette.
+         ====================================================================== -->
+    <!-- ======================================================================
+         CINEMATIC SPENTA-INSPIRED SCROLL-UP VIDEO SHOWCASE (HOME PAGE)
+         Pure jewellery-free hero above; ONLY Necklace & Earrings films here
+         with alternating split-screen vertical curtain unfold reveal.
+         ====================================================================== -->
+    <div class="split-journey" id="necklace-showcase">
+
+      <!-- UNIFIED DEEP ROSE GOLD EXPERIENCE: 4 Collapsing-Strip Chapters -->
+      <section class="split-scene split-scene--ivory split-scene--combined curtain-stack-shell" id="exp-necklaces" data-video-chapter="necklace" aria-labelledby="exp-necklaces-title">
+
+        <div class="curtain-stack-inner">
+
+          <!-- ==================================================================
+               CHAPTER 01 — NECKLACES
+               Collapsing Strip Reveal · LEFT: Fan-Out Cards · RIGHT: Live Video
+               ================================================================== -->
+          <article class="strip-chapter strip-chapter--necklace curtain-sheet curtain-sheet--1" id="row-necklaces" data-strip-chapter>
+
+            <div class="strip-chapter__head">
+              <span class="split-eyebrow split-eyebrow--light">Necklaces</span>
+              <h2 class="split-title split-title--light" id="exp-necklaces-title">Some Pieces Change <em>the Room</em></h2>
+            </div>
+
+            <div class="strip-chapter__grid strip-chapter__grid--fan-left">
+              <!-- LEFT: Cards Fan-Out (Real Hidaya Necklaces) -->
+              <div class="chapter-fanout" data-chapter-fan aria-label="Hidaya necklace designs fan-out gallery">
+                <a href="#row-necklaces" class="mini-fan-card mini-fan-card--1">
+                  <img src="assets/images/hidaya-showroom-necklaces.jpg" alt="Hidaya showroom necklace collection" loading="lazy" decoding="async">
+                  <span>Showroom Wall</span>
+                </a>
+                <a href="#row-necklaces" class="mini-fan-card mini-fan-card--2">
+                  <img src="assets/images/hidaya-set-choker.jpg" alt="Hidaya gold choker necklace" loading="lazy" decoding="async">
+                  <span>Gold Choker</span>
+                </a>
+                <a href="#row-necklaces" class="mini-fan-card mini-fan-card--3">
+                  <img src="assets/images/hidaya-necklace-signature.jpg" alt="Hidaya signature floral gold necklace" loading="lazy" decoding="async">
+                  <span>Signature Collar</span>
+                </a>
+                <a href="#row-necklaces" class="mini-fan-card mini-fan-card--4">
+                  <img src="assets/images/hidaya-set-haar.jpg" alt="Hidaya heritage Rani haar necklace" loading="lazy" decoding="async">
+                  <span>Rani Haar</span>
+                </a>
+                <a href="#row-necklaces" class="mini-fan-card mini-fan-card--5">
+                  <img src="assets/images/hidaya-bridal-hero-set.jpg" alt="Hidaya layered bridal necklace suite" loading="lazy" decoding="async">
+                  <span>Bridal Suite</span>
+                </a>
+              </div>
+
+              <!-- RIGHT: Continuous Necklace Video -->
+              <div class="strip-chapter__media">
+                <div class="spenta-video-card spenta-video-card--chapter">
+                  <video
+                    class="chapter-video"
+                    id="video-necklace"
+                    src="assets/videos/necklace-showcase.mp4?v=29"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="assets/images/hidaya-necklace-signature.jpg"
+                    aria-label="Continuous rotating diamond necklace showcase video"
+                  ></video>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cinematic Browse Tag Bar -->
+          </article>
+
+          <!-- ==================================================================
+               CHAPTER 02 — EARRINGS
+               Collapsing Strip Reveal · LEFT: Live Earrings · RIGHT: Scrolling Columns
+               ================================================================== -->
+          <article class="strip-chapter strip-chapter--earrings curtain-sheet curtain-sheet--2" id="exp-earrings" data-strip-chapter>
+
+            <div class="strip-chapter__head">
+              <span class="split-eyebrow split-eyebrow--light">Earrings</span>
+              <h2 class="split-title split-title--light" id="exp-earrings-title">Small Details, <em>Loud Presence</em></h2>
+            </div>
+
+            <div class="strip-chapter__grid strip-chapter__grid--cols-right">
+              <!-- LEFT: Continuous Real Hidaya Earrings Spotlight -->
+              <div class="strip-chapter__media">
+                <div class="earring-spotlight-frame" id="earring-spotlight" aria-label="Hidaya earrings continuous spotlight">
+                  <img class="earring-spot-slide is-active" src="assets/images/hidaya-earring-hd-1.jpg" alt="Hidaya bridal chandelier gold earring" loading="lazy" decoding="async">
+                  <img class="earring-spot-slide" src="assets/images/hidaya-earring-hd-2.jpg" alt="Hidaya signature gold drop earring pair" loading="lazy" decoding="async">
+                  <img class="earring-spot-slide" src="assets/images/hidaya-earring-hd-3.jpg" alt="Hidaya bridal gold earring filigree close-up" loading="lazy" decoding="async">
+                  <span class="earring-spot-sheen" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- RIGHT: Dual-Direction Scrolling Card Columns (Real Hidaya Earrings) -->
+              <div class="scroll-cols-wrap" aria-label="Hidaya earring designs scrolling columns">
+                <div class="scroll-col scroll-col--up">
+                  <div class="scroll-col__track">
+                    <figure class="scroll-card"><img src="assets/images/hidaya-earring-hd-1.jpg" alt="Hidaya chandelier gold earring" loading="lazy"><figcaption>Bridal Drop</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-earring-hd-2.jpg" alt="Hidaya signature drop earring pair" loading="lazy"><figcaption>Signature Pair</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-earring-hd-3.jpg" alt="Hidaya filigree earring detail" loading="lazy"><figcaption>Filigree Detail</figcaption></figure>
+                    <!-- Duplicate set for seamless infinite scroll -->
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-earring-hd-1.jpg" alt="" loading="lazy"><figcaption>Bridal Drop</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-earring-hd-2.jpg" alt="" loading="lazy"><figcaption>Signature Pair</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-earring-hd-3.jpg" alt="" loading="lazy"><figcaption>Filigree Detail</figcaption></figure>
+                  </div>
+                </div>
+                <div class="scroll-col scroll-col--down">
+                  <div class="scroll-col__track">
+                    <figure class="scroll-card"><img src="assets/images/hidaya-earring-hd-2.jpg" alt="Hidaya matched drop earrings" loading="lazy"><figcaption>Matched Drops</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-earring-hd-3.jpg" alt="Hidaya bridal filigree earring" loading="lazy"><figcaption>Close Study</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-earring-hd-1.jpg" alt="Hidaya gold chandelier earring" loading="lazy"><figcaption>Salon Classic</figcaption></figure>
+                    <!-- Duplicate set for seamless infinite scroll -->
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-earring-hd-2.jpg" alt="" loading="lazy"><figcaption>Matched Drops</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-earring-hd-3.jpg" alt="" loading="lazy"><figcaption>Close Study</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-earring-hd-1.jpg" alt="" loading="lazy"><figcaption>Salon Classic</figcaption></figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cinematic Browse Tag Bar -->
+          </article>
+
+          <!-- ==================================================================
+               CHAPTER 03 — RINGS
+               Collapsing Strip Reveal · LEFT: Fan-Out Cards · RIGHT: Live Video
+               ================================================================== -->
+          <article class="strip-chapter strip-chapter--rings curtain-sheet curtain-sheet--3" id="exp-rings" data-strip-chapter>
+
+            <div class="strip-chapter__head">
+              <span class="split-eyebrow split-eyebrow--light">Rings</span>
+              <h2 class="split-title split-title--light">A Quiet Promise, <em>Forever Kept</em></h2>
+            </div>
+
+            <div class="strip-chapter__grid strip-chapter__grid--fan-left">
+              <!-- LEFT: Cards Fan-Out (Real Hidaya Rings) -->
+              <div class="chapter-fanout chapter-fanout--3" data-chapter-fan aria-label="Hidaya ring designs fan-out gallery">
+                <a href="#exp-rings" class="mini-fan-card mini-fan-card--1">
+                  <img src="assets/images/hidaya-ring-sapphire.jpg" alt="Hidaya sapphire gold ring" loading="lazy" decoding="async">
+                  <span>Sapphire Edit</span>
+                </a>
+                <a href="#exp-rings" class="mini-fan-card mini-fan-card--3">
+                  <img src="assets/images/hidaya-ring-floral-pink.jpg" alt="Hidaya floral rose-gold ring" loading="lazy" decoding="async">
+                  <span>Floral Gold</span>
+                </a>
+                <a href="#exp-rings" class="mini-fan-card mini-fan-card--5">
+                  <img src="assets/images/hidaya-ring-sapphire.jpg" alt="Hidaya velvet stand gemstone ring" loading="lazy" decoding="async">
+                  <span>Velvet Classic</span>
+                </a>
+              </div>
+
+              <!-- RIGHT: Continuous Rings Video -->
+              <div class="strip-chapter__media">
+                <div class="spenta-video-card spenta-video-card--chapter spenta-video-card--rings">
+                  <video
+                    class="chapter-video"
+                    id="video-rings-home"
+                    src="assets/videos/rings-showcase.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="assets/images/hidaya-ring-sapphire.jpg"
+                    aria-label="Hidaya Jewellers rings showcase video"
+                  ></video>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cinematic Browse Tag Bar -->
+          </article>
+
+          <!-- ==================================================================
+               CHAPTER 04 — BRACELETS
+               Collapsing Strip Reveal · LEFT: Live Bracelet · RIGHT: Scrolling Columns
+               ================================================================== -->
+          <article class="strip-chapter strip-chapter--bracelets curtain-sheet curtain-sheet--4" id="exp-bracelets" data-strip-chapter>
+
+            <div class="strip-chapter__head">
+              <span class="split-eyebrow split-eyebrow--light">Bracelets</span>
+              <h2 class="split-title split-title--light">Grace That Moves <em>With You</em></h2>
+            </div>
+
+            <div class="strip-chapter__grid strip-chapter__grid--cols-right">
+              <!-- LEFT: Continuous Live Bracelet Showcase -->
+              <div class="strip-chapter__media">
+                <div class="live-drift-frame" aria-label="Hidaya two-tone gold bracelet showcase">
+                  <img src="assets/images/hidaya-bracelet-twotone.jpg" alt="Hidaya Jewellers two-tone gold and white gold bracelet" loading="lazy" decoding="async">
+                  <span class="earring-spot-sheen" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- RIGHT: Dual-Direction Scrolling Card Columns (Real Hidaya Bracelets & Trays) -->
+              <div class="scroll-cols-wrap" aria-label="Hidaya bracelet and chain designs scrolling columns">
+                <div class="scroll-col scroll-col--up">
+                  <div class="scroll-col__track">
+                    <figure class="scroll-card"><img src="assets/images/hidaya-bracelet-twotone.jpg" alt="Hidaya two-tone bracelet" loading="lazy"><figcaption>Two-Tone Link</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-tray-bracelets-1.jpg" alt="Hidaya bracelet tray" loading="lazy"><figcaption>Salon Tray I</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-showroom-chains-trays.jpg" alt="Hidaya gold chains and trays" loading="lazy"><figcaption>Chain Edit</figcaption></figure>
+                    <!-- Duplicate for seamless loop -->
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-bracelet-twotone.jpg" alt="" loading="lazy"><figcaption>Two-Tone Link</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-tray-bracelets-1.jpg" alt="" loading="lazy"><figcaption>Salon Tray I</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-showroom-chains-trays.jpg" alt="" loading="lazy"><figcaption>Chain Edit</figcaption></figure>
+                  </div>
+                </div>
+                <div class="scroll-col scroll-col--down">
+                  <div class="scroll-col__track">
+                    <figure class="scroll-card"><img src="assets/images/hidaya-tray-bracelets-2.jpg" alt="Hidaya gold bracelets tray" loading="lazy"><figcaption>Salon Tray II</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-showroom-chains-trays.jpg" alt="Hidaya chains display" loading="lazy"><figcaption>Gold Chains</figcaption></figure>
+                    <figure class="scroll-card"><img src="assets/images/hidaya-bracelet-twotone.jpg" alt="Hidaya marquis link bracelet" loading="lazy"><figcaption>Marquis Links</figcaption></figure>
+                    <!-- Duplicate for seamless loop -->
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-tray-bracelets-2.jpg" alt="" loading="lazy"><figcaption>Salon Tray II</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-showroom-chains-trays.jpg" alt="" loading="lazy"><figcaption>Gold Chains</figcaption></figure>
+                    <figure class="scroll-card" aria-hidden="true"><img src="assets/images/hidaya-bracelet-twotone.jpg" alt="" loading="lazy"><figcaption>Marquis Links</figcaption></figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cinematic Browse Tag Bar -->
+          </article>
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       PRODUCT DETAIL VIEW & OPTICAL INSPECTOR (#piece-modal)
+       ====================================================================== -->
+  <div class="piece-modal" id="piece-modal" role="dialog" aria-modal="true" aria-labelledby="piece-modal-title" hidden>
+    <div class="piece-modal__backdrop" data-modal-close></div>
+    <div class="piece-modal__dialog">
+      <button type="button" class="icon-btn piece-modal__close" aria-label="Close product details" data-modal-close>
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path></svg>
+      </button>
+
+      <div class="pdp-layout">
+        <div class="pdp-stage-col">
+          <div class="piece-modal__loupe-wrap" id="piece-loupe-stage" data-anim-target>
+            <img id="piece-modal-img" src="" alt="">
+            <div class="piece-modal__loupe-lens" id="piece-loupe-lens" aria-hidden="true"></div>
+          </div>
+
+          <div class="pdp-view-bar">
+            <div class="pdp-view-pills" id="pdp-view-pills"></div>
+            <span class="pdp-loupe-note" id="pdp-loupe-note">Hover stage for 2&times; detail zoom</span>
+          </div>
+        </div>
+
+        <div class="piece-modal__info">
+          <div class="pdp-badge-row">
+            <span class="section-eyebrow" id="piece-modal-category" style="margin-bottom: 0;">Collection</span>
+            <span class="pdp-badge" id="pdp-badge">Signature</span>
+          </div>
+          <h2 class="piece-modal__title" id="piece-modal-title">Piece Title</h2>
+          <p class="piece-modal__metal" id="piece-modal-metal">Rose Gold</p>
+          <p class="piece-modal__desc" id="piece-modal-desc"></p>
+
+          <dl class="pdp-specs">
+            <div class="pdp-spec">
+              <dt>Category Tag</dt>
+              <dd id="pdp-spec-cat">Rings</dd>
+            </div>
+            <div class="pdp-spec">
+              <dt>Craftsmanship</dt>
+              <dd id="pdp-spec-craft">Hand-Set Detail</dd>
+            </div>
+            <div class="pdp-spec">
+              <dt>Motion Study</dt>
+              <dd id="pdp-spec-motion">Axis Focus</dd>
+            </div>
+            <div class="pdp-spec">
+              <dt>Atelier Acquisition</dt>
+              <dd id="pdp-spec-price">By Atelier Inquiry</dd>
+            </div>
+          </dl>
+
+          <div class="piece-modal__actions">
+            <button type="button" class="btn btn--rose-gold" id="modal-add-bag">Add to Bag</button>
+            <button type="button" class="btn btn--outline-gold" id="modal-save-wishlist">Save to Wishlist</button>
+            <button type="button" class="btn btn--outline-rose" id="modal-book-inquiry">Salon Inquiry</button>
+          </div>
+          <p class="piece-modal__status" id="piece-modal-status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+
+      <div class="pdp-related" id="pdp-related">
+        <h3 class="pdp-related__head">Related Creations</h3>
+        <div class="pdp-related__grid" id="pdp-related-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MENU-TRIGGERED CATEGORY COLLECTION OVERLAY (#hx-cat-modal, ?v=151)
+       Opens cleanly over the page when clicking any category in the menu bar
+       (home page stays clean with zero inline collection grid).
+       ====================================================================== -->
+  <div class="hx-cat-modal" id="hx-cat-modal" role="dialog" aria-modal="true" aria-labelledby="hx-cat-heading" hidden>
+    <div class="hx-cat-modal-backdrop" id="hx-cat-modal-backdrop"></div>
+    <div class="hx-cat-modal-dialog">
+      <button type="button" class="hx-cat-modal-close" id="hx-cat-modal-close" aria-label="Close collection">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+
+      <div class="hx-cat-head">
+        <span class="hx-cat-eyebrow">Hidaya Jewellers</span>
+        <h2 class="hx-cat-heading" id="hx-cat-heading">Necklaces</h2>
+      </div>
+
+      <div class="hx-cat-tabs" id="hx-cat-tabs" role="tablist" aria-label="Jewellery categories">
+        <button type="button" class="hx-cat-tab is-active" role="tab" aria-selected="true" data-cat-tab="necklaces">Necklaces</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="earrings">Earrings</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="bracelets">Bracelets</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="bangles">Bangles</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="pendants">Pendants</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="bridal">Bridal</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="sets">Sets</button>
+        <button type="button" class="hx-cat-tab" role="tab" aria-selected="false" data-cat-tab="nose-pins">Nose Pins</button>
+      </div>
+
+      <div class="hx-cat-grid" id="hx-cat-grid" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Crisp Lightbox Viewer for Catalogue Photos -->
+  <div class="hx-cat-lightbox" id="hx-cat-lightbox" role="dialog" aria-modal="true" aria-label="Jewellery photograph viewer" hidden>
+    <div class="hx-cat-lb-backdrop" id="hx-cat-lb-backdrop"></div>
+    <button type="button" class="hx-cat-lb-close" id="hx-cat-lb-close" aria-label="Close photograph">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+    <button type="button" class="hx-cat-lb-nav hx-cat-lb-nav--prev" id="hx-cat-lb-prev" aria-label="Previous photograph">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </button>
+    <figure class="hx-cat-lb-frame">
+      <img id="hx-cat-lb-img" src="" alt="Hidaya Jewellers design">
+    </figure>
+    <button type="button" class="hx-cat-lb-nav hx-cat-lb-nav--next" id="hx-cat-lb-next" aria-label="Next photograph">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <div class="footer-grid footer-grid--hidaya">
+        <!-- Left: Authentic Rose-Gold Logo + Brand Story -->
+        <div class="footer-brand">
+          <a href="#home" class="brand-link footer-brand__logo footer-brand__logo--img" aria-label="Hidaya Jewellers — Back to top">
+            <img
+              class="footer-logo-img"
+              src="assets/images/hidaya-logo-rosegold.png?v=140"
+              alt="Hidaya Jewellers"
+              loading="lazy"
+              decoding="async"
+            >
+          </a>
+          <p class="footer-brand__note">
+            Born from a love for warmth, quiet grace, and enduring craft, Hidaya Jewellers shapes classic gold and muted rose gold into pieces meant to be worn, remembered, and passed along. Every silhouette is balanced to catch natural light — understated enough for every day, timeless enough for every milestone.
+          </p>
+
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#site-footer" class="social-link" aria-label="Instagram" data-placeholder-action="social">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"></rect>
+                <circle cx="12" cy="12" r="3.75"></circle>
+                <circle cx="17.25" cy="6.75" r="0.6" fill="currentColor"></circle>
+              </svg>
+            </a>
+            <a href="#site-footer" class="social-link" aria-label="Pinterest" data-placeholder-action="social">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5"></circle>
+                <path d="M9.75 18.75l1.5-6.25M10.5 14c.75.6 1.85.75 2.75.25 1.5-.8 2-3.05 1.1-4.55-.85-1.35-2.85-1.7-4.25-.75-1.1.75-1.45 2.3-.75 3.4"></path>
+              </svg>
+            </a>
+            <a href="#site-footer" class="social-link" aria-label="Facebook" data-placeholder-action="social">
+              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.5 4.5h2.5v3.25h-2c-.75 0-1.25.5-1.25 1.25v2h3.25l-.5 3.25h-2.75v6.25h-3.5v-6.25h-2.5v-3.25h2.5v-2.25c0-2.5 1.5-4.25 4.25-4.25z"></path>
+              </svg>
+            </a>
+          </div>
+          <p class="footer-social-feedback" id="footer-feedback" aria-live="polite" hidden></p>
+        </div>
+
+        <!-- Column 2: Quick Links (Hero & Main Menu) -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><button type="button" class="footer-link-btn" data-hx-nav="necklaces">Gold</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-nav="necklaces">Rose Gold</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="silver">Silver</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-nav="rings">Diamond</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-nav="necklaces">Bridal Collection</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Collections (Matching Hero & Menu Categories) -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">Collections</h3>
+          <ul class="footer-links">
+            <li><a href="#row-necklaces">Necklaces</a></li>
+            <li><a href="#exp-earrings">Earrings</a></li>
+            <li><a href="#exp-rings">Rings</a></li>
+            <li><a href="#exp-bracelets">Bracelets</a></li>
+            <li><a href="#exp-bracelets">Bangles</a></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="pendants">Pendants</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="chains">Chains</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="sets">Sets</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Customer Support (Matching Menu MORE Groups) -->
+        <div class="footer-col">
+          <h3 class="footer-col__title">Customer Support</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-store-modal">Store Locator</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-appt-modal">Book an Appointment</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-wa-modal">WhatsApp Enquiry</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="care">Jewellery Care Guide</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="size">Size Guide</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="faq">Frequently Asked Questions</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="shipping">Shipping &amp; Delivery</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="returns">Returns &amp; Exchange</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="contact">Contact Us</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

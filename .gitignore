@@ -1,0 +1,6 @@
+.env
+.env.local
+.gold_rate_cache.json
+__pycache__/
+*.pyc
+_backup_hero_before/
