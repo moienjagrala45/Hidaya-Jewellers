@@ -343,7 +343,7 @@ class HidayaRequestHandler(SimpleHTTPRequestHandler):
 
 def main() -> None:
     port = int(os.environ.get("PORT", "8000"))
-    host = "127.0.0.1"
+    host = "0.0.0.0"
 
     # Attempt one warm-up fetch on startup (silently respects cache & missing key)
     startup_status = get_gold_rate_response(force_refresh=False).get("status")
