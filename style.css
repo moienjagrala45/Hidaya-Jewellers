@@ -15102,3 +15102,28 @@ body {
     box-sizing: border-box !important;
   }
 }
+
+/* ==========================================================================
+   ?v=178: Restore curtain-sheet scroll-over animation for all upcoming
+   chapters — use overflow-x: clip (never hidden, which breaks sticky!) and
+   keep #home.hx-cinema-hero sticky at top: 0 behind z-index: 2+ chapters
+   ========================================================================== */
+html,
+body {
+  overflow-x: clip !important;
+}
+
+@media (min-width: 721px) {
+  #home.hx-cinema-hero {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1 !important;
+    height: calc(100svh - 100px) !important;
+    min-height: 32rem !important;
+  }
+}
+
+.strip-chapter.curtain-sheet {
+  position: relative !important;
+  z-index: 5 !important;
+}
