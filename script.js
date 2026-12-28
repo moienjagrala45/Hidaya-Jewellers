@@ -3541,7 +3541,9 @@
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-hx-nav");
         closeAll();
-        const el = document.getElementById(`row-${target}`);
+        const el =
+          document.getElementById(`row-${target}`) ||
+          document.getElementById(`exp-${target}`);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
