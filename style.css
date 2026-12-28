@@ -15615,3 +15615,27 @@ h4,
 .hx-col-page__hero {
   display: none !important;
 }
+
+/* ?v=184: Force unified Playfair Display italic on ALL upcoming chapter headings & text */
+.strip-chapter,
+.strip-chapter *,
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+.strip-chapter .strip-chapter__lead,
+.strip-chapter .strip-chapter__eyebrow,
+.strip-chapter .strip-chapter__copy,
+.strip-chapter h1,
+.strip-chapter h2,
+.strip-chapter h3,
+.strip-chapter p,
+.strip-chapter a,
+.strip-chapter button,
+.strip-chapter span,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title,
+#home.hx-cinema-hero .hx-panel__title {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+}
