@@ -16097,7 +16097,7 @@ label,
   text-transform: uppercase !important;
 }
 
-/* Keep Collection dropdown items & collection names in lowercase (small letters) */
+/* ?v=208: EVERYTHING uppercase EXCEPT the single nav bar trigger "Collections" */
 .hx-mega-dd--vertical .hx-mega-dd__link,
 .hx-col-page__tabs .hx-cat-tab,
 .hx-col-page__title,
@@ -16110,7 +16110,13 @@ label,
   font-family: "Cormorant Upright", Georgia, serif !important;
   font-style: normal !important;
   font-weight: 600 !important;
-  text-transform: lowercase !important;
+  text-transform: uppercase !important;
+}
+
+/* Single exception: nav bar "Collections" -> capital C, rest lowercase */
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger,
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger span {
+  text-transform: capitalize !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
