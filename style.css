@@ -16055,6 +16055,60 @@ p,
   }
 }
 
+/* ==========================================================================
+   ?v=200: Apply the exact "About Us" font (Cinzel) uniformly EVERYWHERE
+   ========================================================================== */
+html,
+body,
+body *,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span,
+label,
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val,
+#site-footer .footer-col__title,
+#site-footer .footer-links a,
+#site-footer .footer-link-btn,
+#site-footer .footer-brand__note,
+#hx-appt-open.hx-hdr-appt--wine,
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__lead,
+.strip-chapter p {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-size: 0.74rem !important;
+  letter-spacing: 0.08em !important;
+}
+
+#site-footer .footer-links a,
+#site-footer .footer-link-btn {
+  font-size: 0.78rem !important;
+  letter-spacing: 0.07em !important;
+}
+
+#site-footer .footer-brand__note {
+  font-size: 0.78rem !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0.04em !important;
+}
+
 #hx-appt-open.hx-hdr-appt--wine {
   border-radius: 8px !important;
   background: linear-gradient(135deg, #9B5750 0%, #763B35 100%) !important;
