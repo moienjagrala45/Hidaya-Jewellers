@@ -1030,22 +1030,22 @@
   font-style: italic !important;
 }
 
-/* ?v=198: Oleo Script matching custom Hidaya logo curves + Cormorant Garamond details */
+/* ?v=199: Spaced engraved-gold Cinzel titles + Cormorant Garamond details */
 .nx-topbar__title,
 .nx-title-text {
-  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: clamp(1.85rem, 2.9vw, 2.45rem) !important;
-  letter-spacing: 0.015em !important;
+  font-weight: 500 !important;
+  font-size: clamp(1.35rem, 2.2vw, 1.95rem) !important;
+  letter-spacing: 0.09em !important;
 }
 
 .nx-card__label {
-  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: 1.15rem !important;
-  letter-spacing: 0.015em !important;
+  font-weight: 500 !important;
+  font-size: 0.88rem !important;
+  letter-spacing: 0.08em !important;
 }
 
 .nx-tag-label,
@@ -1055,4 +1055,5 @@
 .nx-counter {
   font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
+  letter-spacing: 0.03em !important;
 }

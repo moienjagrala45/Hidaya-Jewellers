@@ -15957,9 +15957,9 @@ h4,
 }
 
 /* ==========================================================================
-   ?v=198: Closest Google Font Match to the Custom Hidaya Logo Wordmark
-   - Oleo Script (bold, rounded, connected upright curves matching "Hidaya")
-   - Cormorant Garamond for crisp numerals, body copy, and buttons
+   ?v=199: Spaced Luxury Jewellery Display Typography (Cinzel)
+   Unconnected, sculpted, engraved-gold proportions with refined breathing
+   space between every letter — paired with Cormorant Garamond for body/rates.
    ========================================================================== */
 h1,
 h2,
@@ -15975,10 +15975,10 @@ h3,
 .hx-modal__title,
 .hx-col-page__title,
 #site-footer .footer-col__title {
-  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.01em !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
   text-transform: none !important;
 }
 
@@ -15988,33 +15988,35 @@ h3,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-size: clamp(1.65rem, 3.3vw, 2.95rem) !important;
-  line-height: 1.18 !important;
+  font-size: clamp(1.25rem, 2.5vw, 2.25rem) !important;
+  letter-spacing: 0.09em !important;
+  line-height: 1.25 !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
-  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: clamp(1.12rem, 1.45vw, 1.32rem) !important;
+  font-weight: 500 !important;
+  font-size: clamp(0.84rem, 1.05vw, 0.96rem) !important;
   line-height: 1.1 !important;
-  letter-spacing: 0.015em !important;
+  letter-spacing: 0.11em !important;
   color: #54221F !important;
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: 1.12rem !important;
-  line-height: 1.25 !important;
-  letter-spacing: 0.015em !important;
+  font-weight: 500 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.09em !important;
 }
 
 #site-footer .footer-col__title {
-  font-size: 1.38rem !important;
-  font-weight: 400 !important;
-  line-height: 1.2 !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.11em !important;
+  line-height: 1.25 !important;
 }
 
 #site-footer .footer-links a,
@@ -16030,17 +16032,26 @@ p,
 .strip-chapter .strip-chapter__lead {
   font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
+  letter-spacing: 0.03em !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title {
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.12em !important;
 }
 
 #hx-appt-open.hx-hdr-appt--wine {
-  font-size: 1rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.025em !important;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif !important;
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.09em !important;
 }
 
 @media (max-width: 900px) {
   .hx-topnav--ornate .hx-topnav__trigger {
-    font-size: 1.02rem !important;
+    font-size: 0.76rem !important;
+    letter-spacing: 0.08em !important;
   }
 }
 
