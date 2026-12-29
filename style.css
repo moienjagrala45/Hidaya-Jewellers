@@ -16125,26 +16125,140 @@ p,
   text-transform: uppercase !important;
 }
 
-/* ?v=212: Distinct refined style specifically for nav bar "Collections" */
-.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span {
+/* ==========================================================================
+   ?v=213: Final Unified Luxury Typography
+   - Cormorant Garamond italic everywhere across the entire site
+   - Stylish separate uppercase Cinzel Decorative FIRST LETTER on headings,
+     Collections, dropdown categories, hero labels, chapters & footer titles
+   - Slightly larger, crisp "Book an Appointment" & "Today's Gold Rate"
+   ========================================================================== */
+html,
+body,
+body *,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span,
+label,
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val,
+#hx-appt-open.hx-hdr-appt--wine,
+.hx-topnav--ornate .hx-topnav__trigger,
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span,
+.hx-mega-dd--vertical .hx-mega-dd__link,
+.hx-col-page__tabs .hx-cat-tab,
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title,
+#site-footer .footer-col__title,
+#site-footer .footer-links a,
+#site-footer .footer-link-btn,
+#site-footer .footer-brand__note {
   font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: italic !important;
   font-weight: 600 !important;
-  font-size: clamp(1.22rem, 1.5vw, 1.42rem) !important;
-  letter-spacing: 0.085em !important;
-  text-transform: capitalize !important;
-  color: #6B2624 !important;
-  text-shadow: 0 1px 10px rgba(212, 166, 85, 0.28) !important;
 }
 
-.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span::first-letter {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-style: italic !important;
+/* Slightly BIGGER "Today's Gold Rate" strip & "Book an Appointment" button */
+#hx-gold-rate-bar.hx-gold-bar.hx-gold-bar--standalone {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-size: 0.96rem !important;
   font-weight: 600 !important;
-  font-size: 1.06em !important;
-  letter-spacing: 0.085em !important;
-  padding-right: 0 !important;
+  letter-spacing: 0.055em !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+#hx-appt-open.hx-hdr-appt--wine {
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.07em !important;
+  padding: 0.56rem 1.24rem !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger {
+  font-size: clamp(1.06rem, 1.3vw, 1.24rem) !important;
+  letter-spacing: 0.08em !important;
+}
+
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span {
+  display: inline-block !important;
+  font-size: clamp(1.22rem, 1.5vw, 1.44rem) !important;
+  letter-spacing: 0.05em !important;
+  text-transform: capitalize !important;
+}
+
+/* Stylish separate decorative uppercase FIRST LETTER everywhere on titles/labels */
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span::first-letter,
+.hx-mega-dd--vertical .hx-mega-dd__link::first-letter,
+.hx-col-page__tabs .hx-cat-tab::first-letter,
+.strip-chapter .strip-chapter__title::first-letter,
+.strip-chapter .strip-chapter__heading::first-letter,
+#row-necklaces .strip-chapter__title::first-letter,
+#exp-earrings .strip-chapter__title::first-letter,
+#exp-rings .strip-chapter__title::first-letter,
+#exp-bracelets .strip-chapter__title::first-letter,
+#site-footer .footer-col__title::first-letter,
+#site-footer .footer-col:nth-child(3) .footer-link-btn::first-letter {
+  font-family: "Cinzel Decorative", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 1.08em !important;
+  padding-right: 0.06em !important;
   text-transform: uppercase !important;
+}
+
+#site-footer .footer-col__title {
+  display: block !important;
+}
+
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title {
+  font-size: clamp(1.75rem, 3.5vw, 3.1rem) !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  font-size: 1.24rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+.hx-col-page__tabs .hx-cat-tab {
+  font-size: 1.18rem !important;
+}
+
+#site-footer .footer-brand__note {
+  font-weight: 500 !important;
+  font-size: 0.98rem !important;
+  line-height: 1.65 !important;
 }
 
 /* Single nav bar exception: "Collections" -> capital C, rest lowercase */
@@ -16325,26 +16439,140 @@ body * {
   text-transform: uppercase !important;
 }
 
-/* ?v=212: Distinct refined style specifically for nav bar "Collections" */
-.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span {
+/* ==========================================================================
+   ?v=213: Final Unified Luxury Typography
+   - Cormorant Garamond italic everywhere across the entire site
+   - Stylish separate uppercase Cinzel Decorative FIRST LETTER on headings,
+     Collections, dropdown categories, hero labels, chapters & footer titles
+   - Slightly larger, crisp "Book an Appointment" & "Today's Gold Rate"
+   ========================================================================== */
+html,
+body,
+body *,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+input,
+select,
+textarea,
+li,
+span,
+label,
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val,
+#hx-appt-open.hx-hdr-appt--wine,
+.hx-topnav--ornate .hx-topnav__trigger,
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span,
+.hx-mega-dd--vertical .hx-mega-dd__link,
+.hx-col-page__tabs .hx-cat-tab,
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title,
+#site-footer .footer-col__title,
+#site-footer .footer-links a,
+#site-footer .footer-link-btn,
+#site-footer .footer-brand__note {
   font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: italic !important;
   font-weight: 600 !important;
-  font-size: clamp(1.22rem, 1.5vw, 1.42rem) !important;
-  letter-spacing: 0.085em !important;
-  text-transform: capitalize !important;
-  color: #6B2624 !important;
-  text-shadow: 0 1px 10px rgba(212, 166, 85, 0.28) !important;
 }
 
-.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span::first-letter {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-style: italic !important;
+/* Slightly BIGGER "Today's Gold Rate" strip & "Book an Appointment" button */
+#hx-gold-rate-bar.hx-gold-bar.hx-gold-bar--standalone {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__inner {
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-size: 0.96rem !important;
   font-weight: 600 !important;
-  font-size: 1.06em !important;
-  letter-spacing: 0.085em !important;
-  padding-right: 0 !important;
+  letter-spacing: 0.055em !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+#hx-appt-open.hx-hdr-appt--wine {
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.07em !important;
+  padding: 0.56rem 1.24rem !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger {
+  font-size: clamp(1.06rem, 1.3vw, 1.24rem) !important;
+  letter-spacing: 0.08em !important;
+}
+
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span {
+  display: inline-block !important;
+  font-size: clamp(1.22rem, 1.5vw, 1.44rem) !important;
+  letter-spacing: 0.05em !important;
+  text-transform: capitalize !important;
+}
+
+/* Stylish separate decorative uppercase FIRST LETTER everywhere on titles/labels */
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span::first-letter,
+.hx-mega-dd--vertical .hx-mega-dd__link::first-letter,
+.hx-col-page__tabs .hx-cat-tab::first-letter,
+.strip-chapter .strip-chapter__title::first-letter,
+.strip-chapter .strip-chapter__heading::first-letter,
+#row-necklaces .strip-chapter__title::first-letter,
+#exp-earrings .strip-chapter__title::first-letter,
+#exp-rings .strip-chapter__title::first-letter,
+#exp-bracelets .strip-chapter__title::first-letter,
+#site-footer .footer-col__title::first-letter,
+#site-footer .footer-col:nth-child(3) .footer-link-btn::first-letter {
+  font-family: "Cinzel Decorative", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 1.08em !important;
+  padding-right: 0.06em !important;
   text-transform: uppercase !important;
+}
+
+#site-footer .footer-col__title {
+  display: block !important;
+}
+
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title {
+  font-size: clamp(1.75rem, 3.5vw, 3.1rem) !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  font-size: 1.24rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+.hx-col-page__tabs .hx-cat-tab {
+  font-size: 1.18rem !important;
+}
+
+#site-footer .footer-brand__note {
+  font-weight: 500 !important;
+  font-size: 0.98rem !important;
+  line-height: 1.65 !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {

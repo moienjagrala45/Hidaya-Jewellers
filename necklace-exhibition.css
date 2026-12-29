@@ -1030,35 +1030,36 @@
   font-style: italic !important;
 }
 
-/* ?v=211: Hidaya signature separate decorative first letter + Allura cursive */
+/* ?v=213: Cormorant Garamond italic + stylish Cinzel Decorative first letter */
 .nx-topbar__title,
 .nx-title-text {
   display: block !important;
-  font-family: "Allura", cursive !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: clamp(2.4rem, 4vw, 3.35rem) !important;
-  letter-spacing: 0.015em !important;
-  text-transform: none !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.95rem, 3.1vw, 2.7rem) !important;
+  letter-spacing: 0.04em !important;
+  text-transform: capitalize !important;
 }
 
 .nx-card__label {
   display: inline-block !important;
-  font-family: "Allura", cursive !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: 1.72rem !important;
-  letter-spacing: 0.015em !important;
-  text-transform: none !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: 1.32rem !important;
+  letter-spacing: 0.035em !important;
+  text-transform: capitalize !important;
 }
 
 .nx-topbar__title::first-letter,
 .nx-title-text::first-letter,
 .nx-card__label::first-letter {
   font-family: "Cinzel Decorative", Georgia, serif !important;
+  font-style: normal !important;
   font-weight: 700 !important;
-  font-size: 0.86em !important;
-  padding-right: 0.09em !important;
+  font-size: 1.04em !important;
+  padding-right: 0.06em !important;
   text-transform: uppercase !important;
 }
 
@@ -1067,8 +1068,8 @@
 .nx-note-tag p,
 .nx-btn,
 .nx-counter {
-  font-family: "Cormorant Upright", Georgia, serif !important;
-  font-style: normal !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
   font-weight: 600 !important;
   letter-spacing: 0.04em !important;
   text-transform: capitalize !important;
