@@ -16056,8 +16056,10 @@ p,
 }
 
 /* ==========================================================================
-   ?v=207: Cormorant Upright (closest live match to Andrew ImagineDemo)
-   - UPPERCASE everywhere EXCEPT Collections dropdown/names (lowercase)
+   ?v=209: Cormorant Upright (closest live match to Andrew ImagineDemo)
+   - Nav bar items (ABOUT US, NEW ARRIVALS, GOLD RATE, BOOK AN APPOINTMENT): UPPERCASE
+   - Nav bar "Collections": Title Case (capital C, small ollections)
+   - Everything else across the site: First letter capital, rest small (Title Case)
    ========================================================================== */
 html,
 body,
@@ -16083,21 +16085,12 @@ label,
 #site-footer .footer-col__title,
 #site-footer .footer-links a,
 #site-footer .footer-link-btn,
-#hx-appt-open.hx-hdr-appt--wine,
-.hx-topnav--ornate .hx-topnav__trigger,
 .strip-chapter .strip-chapter__title,
 .strip-chapter .strip-chapter__heading,
 #row-necklaces .strip-chapter__title,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
-#exp-bracelets .strip-chapter__title {
-  font-family: "Cormorant Upright", Georgia, serif !important;
-  font-style: normal !important;
-  font-weight: 600 !important;
-  text-transform: uppercase !important;
-}
-
-/* ?v=208: EVERYTHING uppercase EXCEPT the single nav bar trigger "Collections" */
+#exp-bracelets .strip-chapter__title,
 .hx-mega-dd--vertical .hx-mega-dd__link,
 .hx-col-page__tabs .hx-cat-tab,
 .hx-col-page__title,
@@ -16110,10 +16103,29 @@ label,
   font-family: "Cormorant Upright", Georgia, serif !important;
   font-style: normal !important;
   font-weight: 600 !important;
+  text-transform: capitalize !important;
+}
+
+/* Keep prose paragraphs natural sentence case (first letter capital, rest small) */
+p,
+.strip-chapter p,
+.strip-chapter .strip-chapter__lead,
+#site-footer .footer-brand__note,
+.hx-about-split__copy p,
+.nx-note-tag p {
+  text-transform: none !important;
+}
+
+/* Nav bar items -> ALL UPPERCASE */
+.hx-topnav--ornate .hx-topnav__trigger,
+#hx-appt-open.hx-hdr-appt--wine {
+  font-family: "Cormorant Upright", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
   text-transform: uppercase !important;
 }
 
-/* Single exception: nav bar "Collections" -> capital C, rest lowercase */
+/* Single nav bar exception: "Collections" -> capital C, rest lowercase */
 .hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger,
 .hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger span {
   text-transform: capitalize !important;
