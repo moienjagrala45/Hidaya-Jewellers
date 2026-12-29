@@ -1030,24 +1030,24 @@
   font-style: italic !important;
 }
 
-/* ?v=203: Cinzel Decorative uppercase calligraphy across Necklace Exhibition */
+/* ?v=205: Bodoni Moda Bold Italic (Title Case on collection names) */
 .nx-topbar__title,
 .nx-title-text {
-  font-family: "Cinzel Decorative", Georgia, serif !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: clamp(1.2rem, 2vw, 1.85rem) !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  font-family: "Bodoni Moda", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: clamp(1.65rem, 2.6vw, 2.3rem) !important;
+  letter-spacing: 0.025em !important;
+  text-transform: capitalize !important;
 }
 
 .nx-card__label {
-  font-family: "Cinzel Decorative", Georgia, serif !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: 0.82rem !important;
-  letter-spacing: 0.07em !important;
-  text-transform: uppercase !important;
+  font-family: "Bodoni Moda", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: 1.08rem !important;
+  letter-spacing: 0.02em !important;
+  text-transform: capitalize !important;
 }
 
 .nx-tag-label,
@@ -1055,9 +1055,9 @@
 .nx-note-tag p,
 .nx-btn,
 .nx-counter {
-  font-family: "Cinzel Decorative", Georgia, serif !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.06em !important;
+  font-family: "Bodoni Moda", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
   text-transform: uppercase !important;
 }

@@ -16056,7 +16056,8 @@ p,
 }
 
 /* ==========================================================================
-   ?v=203: Cinzel Decorative — Regal Calligraphic Capital Typography
+   ?v=205: Bodoni Moda Bold Italic (closest live match to SoleramDemo-Italic)
+   - UPPERCASE everywhere EXCEPT Collections (Title Case)
    ========================================================================== */
 html,
 body,
@@ -16082,63 +16083,63 @@ label,
 #site-footer .footer-col__title,
 #site-footer .footer-links a,
 #site-footer .footer-link-btn,
-#site-footer .footer-brand__note,
-#site-footer .footer-col:nth-child(3) .footer-link-btn,
 #hx-appt-open.hx-hdr-appt--wine,
 .hx-topnav--ornate .hx-topnav__trigger,
-.hx-mega-dd--vertical .hx-mega-dd__link,
-.hx-col-page__tabs .hx-cat-tab,
-.hx-col-page__title,
-#hx-cat-heading,
 .strip-chapter .strip-chapter__title,
 .strip-chapter .strip-chapter__heading,
 #row-necklaces .strip-chapter__title,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-family: "Cinzel Decorative", Georgia, serif !important;
-  font-style: normal !important;
-  font-weight: 400 !important;
+  font-family: "Bodoni Moda", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
   text-transform: uppercase !important;
 }
 
-.hx-topnav--ornate .hx-topnav__trigger {
-  font-size: clamp(0.92rem, 1.15vw, 1.08rem) !important;
+/* Keep Collection items & category names in graceful Title Case (NOT all caps) */
+.hx-mega-dd--vertical .hx-mega-dd__link,
+.hx-col-page__tabs .hx-cat-tab,
+.hx-col-page__title,
+#hx-cat-heading,
+#site-footer .footer-col:nth-child(3) .footer-link-btn,
+.hxg-corner__label,
+.nx-topbar__title,
+.nx-title-text,
+.nx-card__label {
+  font-family: "Bodoni Moda", Georgia, serif !important;
+  font-style: italic !important;
   font-weight: 700 !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  text-transform: capitalize !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger {
+  font-size: clamp(0.96rem, 1.18vw, 1.12rem) !important;
+  letter-spacing: 0.06em !important;
 }
 
 #hx-gold-rate-bar .hx-gold-bar__title,
 #hx-gold-rate-bar .hx-gold-bar__karat,
 #hx-gold-rate-bar .hx-gold-bar__val {
-  font-size: 0.78rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.07em !important;
-  text-transform: uppercase !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.05em !important;
 }
 
 #hx-appt-open.hx-hdr-appt--wine {
-  font-size: 0.82rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.07em !important;
-  text-transform: uppercase !important;
+  font-size: 0.84rem !important;
+  letter-spacing: 0.05em !important;
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-size: 0.88rem !important;
-  font-weight: 700 !important;
-  line-height: 1.4 !important;
-  letter-spacing: 0.07em !important;
-  text-transform: uppercase !important;
+  font-size: 1.08rem !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.02em !important;
 }
 
 .hx-col-page__tabs .hx-cat-tab {
-  font-size: 0.84rem !important;
-  font-weight: 700 !important;
+  font-size: 1.02rem !important;
   line-height: 1.2 !important;
-  letter-spacing: 0.07em !important;
-  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
 }
 
 .strip-chapter .strip-chapter__title,
@@ -16147,38 +16148,36 @@ label,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-size: clamp(1.22rem, 2.5vw, 2.25rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.26 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
+  font-size: clamp(1.3rem, 2.7vw, 2.45rem) !important;
+  line-height: 1.24 !important;
+  letter-spacing: 0.05em !important;
 }
 
 #site-footer .footer-col__title {
-  font-size: 0.96rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.09em !important;
-  text-transform: uppercase !important;
+  font-size: 1.02rem !important;
+  letter-spacing: 0.07em !important;
 }
 
 #site-footer .footer-links a,
-#site-footer .footer-link-btn,
+#site-footer .footer-link-btn {
+  font-size: 0.82rem !important;
+  letter-spacing: 0.05em !important;
+}
+
 #site-footer .footer-col:nth-child(3) .footer-link-btn {
-  font-size: 0.78rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
+  font-size: 0.96rem !important;
+  letter-spacing: 0.02em !important;
 }
 
 #site-footer .footer-brand__note {
-  font-size: 0.72rem !important;
-  line-height: 1.7 !important;
-  letter-spacing: 0.04em !important;
+  font-size: 0.78rem !important;
+  line-height: 1.65 !important;
+  letter-spacing: 0.03em !important;
 }
 
 @media (max-width: 900px) {
   .hx-topnav--ornate .hx-topnav__trigger {
-    font-size: 0.68rem !important;
+    font-size: 0.76rem !important;
   }
 }
 
