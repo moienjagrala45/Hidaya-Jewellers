@@ -15957,8 +15957,9 @@ h4,
 }
 
 /* ==========================================================================
-   ?v=197: Clean, Refined Luxury Jewellery Typography (Cormorant Garamond)
-   Calm, timeless, razor-sharp readability everywhere — zero swirly script!
+   ?v=198: Closest Google Font Match to the Custom Hidaya Logo Wordmark
+   - Oleo Script (bold, rounded, connected upright curves matching "Hidaya")
+   - Cormorant Garamond for crisp numerals, body copy, and buttons
    ========================================================================== */
 h1,
 h2,
@@ -15974,10 +15975,10 @@ h3,
 .hx-modal__title,
 .hx-col-page__title,
 #site-footer .footer-col__title {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
   font-style: normal !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.025em !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
   text-transform: none !important;
 }
 
@@ -15987,32 +15988,32 @@ h3,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-size: clamp(1.55rem, 3.2vw, 2.85rem) !important;
+  font-size: clamp(1.65rem, 3.3vw, 2.95rem) !important;
   line-height: 1.18 !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
   font-style: normal !important;
-  font-weight: 600 !important;
-  font-size: clamp(1.06rem, 1.35vw, 1.24rem) !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.12rem, 1.45vw, 1.32rem) !important;
   line-height: 1.1 !important;
-  letter-spacing: 0.03em !important;
+  letter-spacing: 0.015em !important;
   color: #54221F !important;
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
   font-style: normal !important;
-  font-weight: 600 !important;
-  font-size: 1.08rem !important;
+  font-weight: 400 !important;
+  font-size: 1.12rem !important;
   line-height: 1.25 !important;
-  letter-spacing: 0.02em !important;
+  letter-spacing: 0.015em !important;
 }
 
 #site-footer .footer-col__title {
-  font-size: 1.32rem !important;
-  font-weight: 600 !important;
+  font-size: 1.38rem !important;
+  font-weight: 400 !important;
   line-height: 1.2 !important;
 }
 
@@ -16039,7 +16040,7 @@ p,
 
 @media (max-width: 900px) {
   .hx-topnav--ornate .hx-topnav__trigger {
-    font-size: 0.98rem !important;
+    font-size: 1.02rem !important;
   }
 }
 

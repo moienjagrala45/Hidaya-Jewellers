@@ -1030,22 +1030,22 @@
   font-style: italic !important;
 }
 
-/* ?v=197: Clean, calm Cormorant Garamond luxury serif everywhere */
+/* ?v=198: Oleo Script matching custom Hidaya logo curves + Cormorant Garamond details */
 .nx-topbar__title,
 .nx-title-text {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
   font-style: normal !important;
-  font-weight: 500 !important;
-  font-size: clamp(1.8rem, 2.8vw, 2.35rem) !important;
-  letter-spacing: 0.03em !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.85rem, 2.9vw, 2.45rem) !important;
+  letter-spacing: 0.015em !important;
 }
 
 .nx-card__label {
-  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-family: "Oleo Script", "Cormorant Garamond", cursive !important;
   font-style: normal !important;
-  font-weight: 600 !important;
-  font-size: 1.12rem !important;
-  letter-spacing: 0.02em !important;
+  font-weight: 400 !important;
+  font-size: 1.15rem !important;
+  letter-spacing: 0.015em !important;
 }
 
 .nx-tag-label,
