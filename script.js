@@ -3313,6 +3313,8 @@
 
     const closeAbout = () => {
       if (!aboutPage) return;
+      const vid = document.getElementById("hx-about-video");
+      if (vid && !vid.paused) vid.pause();
       aboutPage.hidden = true;
       if (modal.hidden) document.body.style.overflow = "";
       if (window.location.hash === "#about") {

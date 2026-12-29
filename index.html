@@ -13,12 +13,12 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=213">
-  <link rel="stylesheet" href="explore-grid.css?v=213">
-  <link rel="stylesheet" href="necklace-exhibition.css?v=213">
-  <script src="script.js?v=213" defer></script>
-  <script src="explore-grid.js?v=213" defer></script>
-  <script src="necklace-exhibition.js?v=213" defer></script>
+  <link rel="stylesheet" href="style.css?v=214">
+  <link rel="stylesheet" href="explore-grid.css?v=214">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=214">
+  <script src="script.js?v=214" defer></script>
+  <script src="explore-grid.js?v=214" defer></script>
+  <script src="necklace-exhibition.js?v=214" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -1179,7 +1179,7 @@
     </div>
   </div>
 
-  <!-- Full-Screen Dedicated About Us Page (#hx-about-page, ?v=181) -->
+  <!-- Full-Screen Dedicated About Us Page (#hx-about-page, ?v=214) -->
   <div class="hx-col-page hx-about-page" id="hx-about-page" role="region" aria-labelledby="hx-about-heading" hidden>
     <div class="hx-col-page__wrap">
       <div class="hx-col-page__topbar">
@@ -1191,48 +1191,46 @@
         <button type="button" class="hx-col-page__appt" data-hx-col-appt>Book an Appointment</button>
       </div>
 
-      <section class="hx-col-page__hero">
-        <span class="hx-col-page__eyebrow">About Us</span>
-        <h2 class="hx-col-page__title" id="hx-about-heading">Where Beauty Meets Craftsmanship</h2>
-        <p class="hx-col-page__subtitle">Timeless gold, muted rose gold, and luminous diamond creations designed to celebrate your most precious moments.</p>
-        <span class="hx-col-page__rule" aria-hidden="true"></span>
-      </section>
-
-      <div class="hx-col-page__body">
-        <div class="hx-about-split">
-          <div class="hx-about-split__media">
-            <img src="assets/images/store-boutique.jpg" alt="Hidaya Jewellers Showroom" loading="lazy">
-            <img src="assets/images/story-craftsmanship-detail.jpg" alt="Fine Jewellery Craftsmanship" loading="lazy">
+      <div class="hx-col-page__body hx-about-body">
+        <div class="hx-about-split hx-about-split--reel">
+          <div class="hx-about-reel-wrap">
+            <video
+              id="hx-about-video"
+              class="hx-about-reel"
+              src="assets/videos/hidaya-about-feedback.mp4"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
           </div>
-          <div class="hx-about-split__copy">
-            <h3>Our Story</h3>
-            <p>Born from a love for warmth, quiet grace, and enduring craft, Hidaya Jewellers shapes classic gold and muted rose gold into pieces meant to be worn, remembered, and passed along.</p>
-            <p>Every silhouette is thoughtfully balanced to catch natural light — understated enough for every day, timeless enough for weddings, festivals, and cherished gifting.</p>
+
+          <div class="hx-about-split__copy hx-about-copy">
+            <span class="hx-about-eyebrow">About Hidaya Jewellers</span>
+            <h2 class="hx-about-title" id="hx-about-heading">Real Stories, Honest Craft</h2>
+            <p>Choosing jewellery is personal — whether it is a small gift for someone close, a piece you wear every day, or the sets you select for a wedding. At Hidaya Jewellers, we believe the visit itself should feel calm, clear, and unhurried.</p>
+            <p>Every family who walks through our doors leaves with pieces chosen properly, questions answered honestly, and the confidence of knowing exactly what they are taking home.</p>
+
+            <div class="hx-about-points">
+              <div class="hx-about-point">
+                <h4>Honest Guidance</h4>
+                <p>Straightforward help with styles, weight, and pricing — never rushed.</p>
+              </div>
+              <div class="hx-about-point">
+                <h4>Made to Wear</h4>
+                <p>Thoughtful finishing and comfortable clasps built for everyday use and occasions.</p>
+              </div>
+              <div class="hx-about-point">
+                <h4>Trusted Visits</h4>
+                <p>A welcoming showroom where families return for the moments that matter most.</p>
+              </div>
+            </div>
+
             <div class="hx-about-ctas">
-              <button type="button" class="hx-col-page__cta" data-hx-col-appt>Book a Private Viewing</button>
-              <button type="button" class="hx-col-page__cta hx-col-page__cta--ghost" data-hx-about-explore="bracelets">Explore Collections</button>
+              <button type="button" class="hx-col-page__cta hx-about-btn--gold" data-hx-col-appt>Book a Showroom Visit</button>
+              <button type="button" class="hx-col-page__cta hx-col-page__cta--ghost" data-hx-about-explore="necklaces">Explore Collections</button>
             </div>
           </div>
         </div>
-
-        <section class="hx-col-page__assure" aria-label="Why choose Hidaya Jewellers">
-          <div class="hx-col-page__assure-item">
-            <h4>Elegant Designs</h4>
-            <p>Timeless styles made to flatter naturally and stay memorable through every season.</p>
-          </div>
-          <div class="hx-col-page__assure-item">
-            <h4>Attention to Detail</h4>
-            <p>Every curve, clasp, finish, and setting is considered with calm precision.</p>
-          </div>
-          <div class="hx-col-page__assure-item">
-            <h4>Personalised Assistance</h4>
-            <p>Warm, unhurried guidance to help you discover the piece that feels unmistakably yours.</p>
-          </div>
-          <div class="hx-col-page__assure-item">
-            <h4>Memorable Experiences</h4>
-            <p>A welcoming showroom visit crafted to make every occasion feel genuinely special.</p>
-          </div>
-        </section>
       </div>
     </div>
   </div>
