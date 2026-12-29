@@ -16056,9 +16056,7 @@ p,
 }
 
 /* ==========================================================================
-   ?v=201: EXACT user-requested fonts
-   - Quesha -> Entire website (nav, Gold Rate, buttons, body, footer)
-   - Aspire DemiBold -> Collections (dropdowns, tabs, hero cards, chapters)
+   ?v=202: Apply Alviena uniformly across ALL words on the entire website
    ========================================================================== */
 html,
 body,
@@ -16085,15 +16083,26 @@ label,
 #site-footer .footer-links a,
 #site-footer .footer-link-btn,
 #site-footer .footer-brand__note,
+#site-footer .footer-col:nth-child(3) .footer-link-btn,
 #hx-appt-open.hx-hdr-appt--wine,
-.hx-topnav--ornate .hx-topnav__trigger {
-  font-family: "Quesha", "Cormorant Garamond", sans-serif !important;
+.hx-topnav--ornate .hx-topnav__trigger,
+.hx-mega-dd--vertical .hx-mega-dd__link,
+.hx-col-page__tabs .hx-cat-tab,
+.hx-col-page__title,
+#hx-cat-heading,
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title {
+  font-family: "Alviena", "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
-  font-size: clamp(1.2rem, 1.55vw, 1.42rem) !important;
+  font-size: clamp(1.18rem, 1.5vw, 1.38rem) !important;
   letter-spacing: 0.04em !important;
 }
 
@@ -16105,53 +16114,20 @@ label,
 }
 
 #hx-appt-open.hx-hdr-appt--wine {
-  font-size: 1.05rem !important;
+  font-size: 1.04rem !important;
   letter-spacing: 0.04em !important;
-}
-
-#site-footer .footer-col__title {
-  font-size: 1.35rem !important;
-  letter-spacing: 0.04em !important;
-}
-
-#site-footer .footer-links a,
-#site-footer .footer-link-btn {
-  font-size: 1.05rem !important;
-  letter-spacing: 0.03em !important;
-}
-
-#site-footer .footer-brand__note {
-  font-size: 1.02rem !important;
-  line-height: 1.55 !important;
-  letter-spacing: 0.02em !important;
-}
-
-/* Aspire DemiBold strictly for COLLECTIONS everywhere */
-.hx-mega-dd--vertical .hx-mega-dd__link,
-.hx-col-page__tabs .hx-cat-tab,
-.hx-col-page__title,
-#hx-cat-heading,
-.strip-chapter .strip-chapter__title,
-.strip-chapter .strip-chapter__heading,
-#row-necklaces .strip-chapter__title,
-#exp-earrings .strip-chapter__title,
-#exp-rings .strip-chapter__title,
-#exp-bracelets .strip-chapter__title,
-#site-footer .footer-col:nth-child(3) .footer-link-btn {
-  font-family: "Aspire", "Cormorant Garamond", cursive !important;
-  font-style: normal !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.03em !important;
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-size: 1.48rem !important;
+  font-size: 1.24rem !important;
   line-height: 1.25 !important;
+  letter-spacing: 0.03em !important;
 }
 
 .hx-col-page__tabs .hx-cat-tab {
-  font-size: 1.42rem !important;
+  font-size: 1.18rem !important;
   line-height: 1.15 !important;
+  letter-spacing: 0.03em !important;
 }
 
 .strip-chapter .strip-chapter__title,
@@ -16160,18 +16136,32 @@ label,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-size: clamp(1.85rem, 3.8vw, 3.3rem) !important;
-  line-height: 1.22 !important;
+  font-size: clamp(1.75rem, 3.6vw, 3.1rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.03em !important;
 }
 
+#site-footer .footer-col__title {
+  font-size: 1.35rem !important;
+  letter-spacing: 0.04em !important;
+}
+
+#site-footer .footer-links a,
+#site-footer .footer-link-btn,
 #site-footer .footer-col:nth-child(3) .footer-link-btn {
-  font-size: 1.38rem !important;
-  line-height: 1.25 !important;
+  font-size: 1.06rem !important;
+  letter-spacing: 0.03em !important;
+}
+
+#site-footer .footer-brand__note {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.02em !important;
 }
 
 @media (max-width: 900px) {
   .hx-topnav--ornate .hx-topnav__trigger {
-    font-size: 1.08rem !important;
+    font-size: 1.06rem !important;
   }
 }
 
