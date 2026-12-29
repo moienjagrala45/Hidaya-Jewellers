@@ -15934,19 +15934,26 @@ h4,
 }
 
 .hx-hdr-vrule,
-.hx-orn-caret,
 .hx-appt-ico,
 .hx-appt-chev {
   display: none !important;
 }
 
-.hx-topnav--ornate .hx-topnav__trigger {
-  padding: 0.45rem 0.25rem !important;
+.hx-orn-caret {
+  display: inline-block !important;
 }
 
-.hx-topnav--ornate .hx-topnav__trigger::after,
+.hx-topnav--ornate .hx-topnav__trigger {
+  padding: 0.45rem 0.25rem 0.55rem !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger::after {
+  display: block !important;
+}
+
 .hx-topnav--ornate .hx-topnav__item.is-featured .hx-topnav__trigger::after {
-  display: none !important;
+  display: block !important;
+  transform: scaleX(1) !important;
 }
 
 #hx-appt-open.hx-hdr-appt--wine {
