@@ -190,13 +190,13 @@
   left: 0.85rem;
   bottom: 0.65rem;
   z-index: 2;
-  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(0.96rem, 1.35vw, 1.24rem);
-  font-weight: 500;
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive;
+  font-style: normal;
+  font-size: clamp(1.38rem, 1.95vw, 1.82rem);
+  font-weight: 400;
   color: #FCE8B3;
   text-shadow: 0 2px 10px rgba(20, 8, 6, 0.75);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   pointer-events: none;
 }
 

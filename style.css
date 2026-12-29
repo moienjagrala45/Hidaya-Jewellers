@@ -15956,6 +15956,92 @@ h4,
   transform: scaleX(1) !important;
 }
 
+/* ==========================================================================
+   ?v=196: Regal Jewellery Calligraphy Typography
+   - Pinyon Script for headings, nav links, dropdowns, chapter & exhibition titles
+   - Cormorant Garamond for crisp numerals, body copy, and buttons
+   ========================================================================== */
+h1,
+h2,
+h3,
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title,
+.cine-panel__title,
+.hx-cat-modal-title,
+.hx-modal__title,
+.hx-col-page__title,
+#site-footer .footer-col__title {
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+}
+
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title {
+  font-size: clamp(2rem, 4.1vw, 3.65rem) !important;
+  line-height: 1.15 !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger {
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.55rem, 2.05vw, 1.95rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.01em !important;
+  color: #54221F !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: 1.62rem !important;
+  line-height: 1.18 !important;
+  letter-spacing: 0.01em !important;
+}
+
+#site-footer .footer-col__title {
+  font-size: 1.9rem !important;
+  line-height: 1.15 !important;
+}
+
+#site-footer .footer-links a,
+#site-footer .footer-link-btn,
+#site-footer .footer-brand__note,
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val,
+#hx-appt-open.hx-hdr-appt--wine,
+body,
+p,
+.strip-chapter p,
+.strip-chapter .strip-chapter__lead {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+}
+
+#hx-appt-open.hx-hdr-appt--wine {
+  font-size: 1.02rem !important;
+  font-weight: 600 !important;
+}
+
+@media (max-width: 900px) {
+  .hx-topnav--ornate .hx-topnav__trigger {
+    font-size: 1.38rem !important;
+  }
+}
+
 #hx-appt-open.hx-hdr-appt--wine {
   border-radius: 8px !important;
   background: linear-gradient(135deg, #9B5750 0%, #763B35 100%) !important;

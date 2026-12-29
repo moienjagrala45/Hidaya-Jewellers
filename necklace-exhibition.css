@@ -1029,3 +1029,29 @@
   font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif !important;
   font-style: italic !important;
 }
+
+/* ?v=196: Pinyon Script calligraphy titles + Cormorant Garamond details */
+.nx-topbar__title,
+.nx-title-text {
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.15rem, 3.6vw, 3.1rem) !important;
+  letter-spacing: 0.015em !important;
+}
+
+.nx-card__label {
+  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: 1.52rem !important;
+}
+
+.nx-tag-label,
+.nx-tag-value,
+.nx-note-tag p,
+.nx-btn,
+.nx-counter {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+}
