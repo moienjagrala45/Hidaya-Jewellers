@@ -16056,7 +16056,7 @@ p,
 }
 
 /* ==========================================================================
-   ?v=202: Apply Alviena uniformly across ALL words on the entire website
+   ?v=203: Cinzel Decorative — Regal Calligraphic Capital Typography
    ========================================================================== */
 html,
 body,
@@ -16096,38 +16096,39 @@ label,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-family: "Alviena", "Cormorant Garamond", Georgia, serif !important;
+  font-family: "Cinzel Decorative", Georgia, serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
+  text-transform: uppercase !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
-  font-size: clamp(1.18rem, 1.5vw, 1.38rem) !important;
-  letter-spacing: 0.04em !important;
+  font-size: clamp(0.76rem, 0.96vw, 0.88rem) !important;
+  letter-spacing: 0.08em !important;
 }
 
 #hx-gold-rate-bar .hx-gold-bar__title,
 #hx-gold-rate-bar .hx-gold-bar__karat,
 #hx-gold-rate-bar .hx-gold-bar__val {
-  font-size: 0.96rem !important;
-  letter-spacing: 0.04em !important;
+  font-size: 0.68rem !important;
+  letter-spacing: 0.08em !important;
 }
 
 #hx-appt-open.hx-hdr-appt--wine {
-  font-size: 1.04rem !important;
-  letter-spacing: 0.04em !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em !important;
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-size: 1.24rem !important;
-  line-height: 1.25 !important;
-  letter-spacing: 0.03em !important;
+  font-size: 0.78rem !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.08em !important;
 }
 
 .hx-col-page__tabs .hx-cat-tab {
-  font-size: 1.18rem !important;
-  line-height: 1.15 !important;
-  letter-spacing: 0.03em !important;
+  font-size: 0.76rem !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.08em !important;
 }
 
 .strip-chapter .strip-chapter__title,
@@ -16136,32 +16137,33 @@ label,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-size: clamp(1.75rem, 3.6vw, 3.1rem) !important;
-  line-height: 1.2 !important;
-  letter-spacing: 0.03em !important;
+  font-size: clamp(1.1rem, 2.25vw, 2.05rem) !important;
+  line-height: 1.28 !important;
+  letter-spacing: 0.07em !important;
 }
 
 #site-footer .footer-col__title {
-  font-size: 1.35rem !important;
-  letter-spacing: 0.04em !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em !important;
 }
 
 #site-footer .footer-links a,
 #site-footer .footer-link-btn,
 #site-footer .footer-col:nth-child(3) .footer-link-btn {
-  font-size: 1.06rem !important;
-  letter-spacing: 0.03em !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.07em !important;
 }
 
 #site-footer .footer-brand__note {
-  font-size: 1rem !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0.02em !important;
+  font-size: 0.72rem !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0.04em !important;
 }
 
 @media (max-width: 900px) {
   .hx-topnav--ornate .hx-topnav__trigger {
-    font-size: 1.06rem !important;
+    font-size: 0.68rem !important;
   }
 }
 
