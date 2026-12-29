@@ -3676,6 +3676,28 @@
       });
     });
 
+    // Top wine strip "Visit Our Showroom" + nav "Gold Rate" pulse focus (?v=192)
+    document.querySelectorAll("[data-hx-open-store]").forEach((btn) => {
+      if (nav.contains(btn)) return;
+      btn.addEventListener("click", () => {
+        closeAll();
+        const store = document.getElementById("hx-store-modal");
+        if (store) store.hidden = false;
+      });
+    });
+    nav.querySelectorAll("[data-hx-focus-rate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAll();
+        const bar = document.getElementById("hx-gold-rate-bar");
+        if (bar) {
+          bar.scrollIntoView({ behavior: "smooth", block: "start" });
+          bar.classList.remove("hx-rate-pulse");
+          void bar.offsetWidth;
+          bar.classList.add("hx-rate-pulse");
+        }
+      });
+    });
+
     nav.querySelectorAll("[data-hx-info]").forEach((btn) => {
       btn.addEventListener("click", () => closeAll());
     });
