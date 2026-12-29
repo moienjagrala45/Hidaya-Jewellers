@@ -15916,6 +15916,48 @@ h4,
   display: none !important;
 }
 
+/* ==========================================================================
+   ?v=194: Remove drawn curved/ornate tag-bar styling — clean flat gold bar
+   while keeping Today's Gold Rate strip & About Us / Collections / New
+   Arrivals / Gold Rate links intact
+   ========================================================================== */
+.site-header.hx-curved-header {
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, #EED6A0 0%, #F7E9C4 50%, #EED6A0 100%) !important;
+  border-bottom: 1px solid rgba(118, 59, 53, 0.25) !important;
+  box-shadow: none !important;
+}
+
+.hx-curved-header .site-header__inner--topnav {
+  min-height: 68px !important;
+  padding: 0.35rem clamp(0.75rem, 2vw, 1.8rem) !important;
+}
+
+.hx-hdr-vrule,
+.hx-orn-caret,
+.hx-appt-ico,
+.hx-appt-chev {
+  display: none !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger {
+  padding: 0.45rem 0.25rem !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger::after,
+.hx-topnav--ornate .hx-topnav__item.is-featured .hx-topnav__trigger::after {
+  display: none !important;
+}
+
+#hx-appt-open.hx-hdr-appt--wine {
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #9B5750 0%, #763B35 100%) !important;
+  border: 1px solid rgba(244, 213, 148, 0.45) !important;
+  color: #F6DC9E !important;
+  box-shadow: none !important;
+  padding: 0.5rem 1.08rem !important;
+}
+
 /* Gold Rate flash highlight when clicking "Gold Rate" nav link */
 #hx-gold-rate-bar.hx-rate-pulse {
   animation: hxRatePulse 900ms ease;
