@@ -16399,6 +16399,83 @@ label,
   }
 }
 
+/* ==========================================================================
+   ?v=216: Rose-Gold + Classic-Gold About Us refinement + compact Sound Toggle
+   ========================================================================== */
+#hx-about-page {
+  background: radial-gradient(ellipse 85% 75% at 24% 38%, #F8E5D2 0%, #EED2B8 48%, #D8ACA2 100%) !important;
+  color: #421E1B !important;
+}
+
+.hx-about-reel-wrap {
+  position: relative !important;
+  background: linear-gradient(145deg, #F8E2A6 0%, #C07B72 48%, #82443E 100%) !important;
+  box-shadow:
+    0 28px 62px rgba(68, 28, 24, 0.3),
+    0 8px 22px rgba(68, 28, 24, 0.16) !important;
+}
+
+/* Clean minimal Mute/Unmute toggle pinned in video corner (no timeline/timer) */
+.hx-about-sound {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 230, 174, 0.72);
+  background: rgba(88, 42, 38, 0.76);
+  backdrop-filter: blur(6px);
+  color: #FCEAB8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.hx-about-sound:hover {
+  transform: scale(1.08);
+  background: rgba(118, 56, 50, 0.92);
+}
+
+.hx-about-sound svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hx-about-eyebrow {
+  color: #8C4740 !important;
+}
+
+.hx-about-title {
+  color: #4D211D !important;
+}
+
+.hx-about-title::first-letter {
+  color: #8C4740 !important;
+}
+
+.hx-about-copy > p {
+  color: #4D2B27 !important;
+}
+
+.hx-about-btn--rose {
+  background: linear-gradient(135deg, #A9625A 0%, #7A3D37 100%) !important;
+  border: 1px solid rgba(252, 234, 184, 0.65) !important;
+  color: #FCEAB8 !important;
+}
+
+.hx-about-btn--rose:hover {
+  filter: brightness(1.08);
+}
+
 /* Single nav bar exception: "Collections" -> capital C, rest lowercase */
 .hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger,
 .hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger span {
@@ -16849,6 +16926,83 @@ label,
   .hx-about-ctas {
     justify-content: center;
   }
+}
+
+/* ==========================================================================
+   ?v=216: Rose-Gold + Classic-Gold About Us refinement + compact Sound Toggle
+   ========================================================================== */
+#hx-about-page {
+  background: radial-gradient(ellipse 85% 75% at 24% 38%, #F8E5D2 0%, #EED2B8 48%, #D8ACA2 100%) !important;
+  color: #421E1B !important;
+}
+
+.hx-about-reel-wrap {
+  position: relative !important;
+  background: linear-gradient(145deg, #F8E2A6 0%, #C07B72 48%, #82443E 100%) !important;
+  box-shadow:
+    0 28px 62px rgba(68, 28, 24, 0.3),
+    0 8px 22px rgba(68, 28, 24, 0.16) !important;
+}
+
+/* Clean minimal Mute/Unmute toggle pinned in video corner (no timeline/timer) */
+.hx-about-sound {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 230, 174, 0.72);
+  background: rgba(88, 42, 38, 0.76);
+  backdrop-filter: blur(6px);
+  color: #FCEAB8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.hx-about-sound:hover {
+  transform: scale(1.08);
+  background: rgba(118, 56, 50, 0.92);
+}
+
+.hx-about-sound svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hx-about-eyebrow {
+  color: #8C4740 !important;
+}
+
+.hx-about-title {
+  color: #4D211D !important;
+}
+
+.hx-about-title::first-letter {
+  color: #8C4740 !important;
+}
+
+.hx-about-copy > p {
+  color: #4D2B27 !important;
+}
+
+.hx-about-btn--rose {
+  background: linear-gradient(135deg, #A9625A 0%, #7A3D37 100%) !important;
+  border: 1px solid rgba(252, 234, 184, 0.65) !important;
+  color: #FCEAB8 !important;
+}
+
+.hx-about-btn--rose:hover {
+  filter: brightness(1.08);
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {

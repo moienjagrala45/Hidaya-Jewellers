@@ -3386,6 +3386,31 @@
     };
 
     if (aboutClose) aboutClose.addEventListener("click", closeAbout);
+
+    // About Us Mute / Unmute toggle (continuous loop stays uninterrupted, ?v=216)
+    const aboutSoundBtn = document.getElementById("hx-about-sound");
+    const aboutVideo = document.getElementById("hx-about-video");
+    if (aboutSoundBtn && aboutVideo) {
+      aboutSoundBtn.addEventListener("click", () => {
+        const nextMuted = !aboutVideo.muted;
+        aboutVideo.muted = nextMuted;
+        if (!nextMuted && aboutVideo.paused) aboutVideo.play().catch(() => {});
+        aboutSoundBtn.setAttribute("aria-pressed", nextMuted ? "false" : "true");
+        aboutSoundBtn.setAttribute("aria-label", nextMuted ? "Unmute video" : "Mute video");
+        const icoOff = aboutSoundBtn.querySelector(".hx-snd-off");
+        const icoOn = aboutSoundBtn.querySelector(".hx-snd-on");
+        if (icoOff) icoOff.hidden = !nextMuted;
+        if (icoOn) icoOn.hidden = nextMuted;
+      });
+    }
+
+    document.querySelectorAll("[data-hx-about-store]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAbout();
+        const store = document.getElementById("hx-store-modal");
+        if (store) store.hidden = false;
+      });
+    });
     document.querySelectorAll("[data-hx-open-about]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
