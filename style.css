@@ -16056,8 +16056,8 @@ p,
 }
 
 /* ==========================================================================
-   ?v=205: Bodoni Moda Bold Italic (closest live match to SoleramDemo-Italic)
-   - UPPERCASE everywhere EXCEPT Collections (Title Case)
+   ?v=207: Cormorant Upright (closest live match to Andrew ImagineDemo)
+   - UPPERCASE everywhere EXCEPT Collections dropdown/names (lowercase)
    ========================================================================== */
 html,
 body,
@@ -16091,13 +16091,13 @@ label,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-family: "Bodoni Moda", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 700 !important;
+  font-family: "Cormorant Upright", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
   text-transform: uppercase !important;
 }
 
-/* Keep Collection items & category names in lowercase (small letters) */
+/* Keep Collection dropdown items & collection names in lowercase (small letters) */
 .hx-mega-dd--vertical .hx-mega-dd__link,
 .hx-col-page__tabs .hx-cat-tab,
 .hx-col-page__title,
@@ -16107,9 +16107,9 @@ label,
 .nx-topbar__title,
 .nx-title-text,
 .nx-card__label {
-  font-family: "Bodoni Moda", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 700 !important;
+  font-family: "Cormorant Upright", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
   text-transform: lowercase !important;
 }
 

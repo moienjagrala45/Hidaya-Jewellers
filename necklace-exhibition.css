@@ -1030,23 +1030,23 @@
   font-style: italic !important;
 }
 
-/* ?v=206: Bodoni Moda Bold Italic (lowercase on collection names) */
+/* ?v=207: Cormorant Upright (lowercase on collection names) */
 .nx-topbar__title,
 .nx-title-text {
-  font-family: "Bodoni Moda", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 700 !important;
-  font-size: clamp(1.65rem, 2.6vw, 2.3rem) !important;
-  letter-spacing: 0.025em !important;
+  font-family: "Cormorant Upright", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.85rem, 2.9vw, 2.5rem) !important;
+  letter-spacing: 0.03em !important;
   text-transform: lowercase !important;
 }
 
 .nx-card__label {
-  font-family: "Bodoni Moda", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 700 !important;
-  font-size: 1.08rem !important;
-  letter-spacing: 0.02em !important;
+  font-family: "Cormorant Upright", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  font-size: 1.24rem !important;
+  letter-spacing: 0.025em !important;
   text-transform: lowercase !important;
 }
 
@@ -1055,9 +1055,9 @@
 .nx-note-tag p,
 .nx-btn,
 .nx-counter {
-  font-family: "Bodoni Moda", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 700 !important;
+  font-family: "Cormorant Upright", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
   letter-spacing: 0.04em !important;
   text-transform: uppercase !important;
 }

@@ -190,13 +190,13 @@
   left: 0.85rem;
   bottom: 0.65rem;
   z-index: 2;
-  font-family: "Bodoni Moda", Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1.06rem, 1.48vw, 1.38rem);
-  font-weight: 700;
+  font-family: "Cormorant Upright", Georgia, serif;
+  font-style: normal;
+  font-size: clamp(1.18rem, 1.6vw, 1.52rem);
+  font-weight: 600;
   color: #FCE8B3;
   text-shadow: 0 2px 10px rgba(20, 8, 6, 0.75);
-  letter-spacing: 0.025em;
+  letter-spacing: 0.03em;
   text-transform: lowercase;
   pointer-events: none;
 }
