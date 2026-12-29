@@ -15911,15 +15911,9 @@ h4,
   color: #F6DC9E;
 }
 
-/* Center hanging gold diamond crest at bottom rim */
+/* Center hanging gold diamond crest removed (?v=193) */
 .hx-header-crest {
-  position: absolute;
-  left: 50%;
-  bottom: -16px;
-  transform: translateX(-50%);
-  z-index: 620;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 10px rgba(72, 24, 22, 0.35));
+  display: none !important;
 }
 
 /* Gold Rate flash highlight when clicking "Gold Rate" nav link */

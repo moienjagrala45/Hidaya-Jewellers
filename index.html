@@ -13,12 +13,12 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=192">
-  <link rel="stylesheet" href="explore-grid.css?v=192">
-  <link rel="stylesheet" href="necklace-exhibition.css?v=192">
-  <script src="script.js?v=192" defer></script>
-  <script src="explore-grid.js?v=192" defer></script>
-  <script src="necklace-exhibition.js?v=192" defer></script>
+  <link rel="stylesheet" href="style.css?v=193">
+  <link rel="stylesheet" href="explore-grid.css?v=193">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=193">
+  <script src="script.js?v=193" defer></script>
+  <script src="explore-grid.js?v=193" defer></script>
+  <script src="necklace-exhibition.js?v=193" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -104,34 +104,27 @@
        - Clean horizontal category nav with screenshot-inspired dropdown panels
        - No search bar, no hamburger menu icon
        ======================================================================== -->
-  <!-- 1. Royal Wine Top Strip with Live Gold Rate (?v=192) -->
-  <div class="hx-gold-bar hx-gold-bar--standalone hx-wine-strip" id="hx-gold-rate-bar" role="region" aria-label="Today's Gold Rate">
+  <!-- 1. Standalone Top Gold Rate Bar (exact previous layout & muted rose-gold design) -->
+  <div class="hx-gold-bar hx-gold-bar--standalone" id="hx-gold-rate-bar" role="region" aria-label="Today's Gold Rate">
     <div class="hx-gold-bar__inner">
-      <div class="hx-wine-left">
-        <span class="hx-gold-bar__title">Today's Gold Rate</span>
-        <span class="hx-wine-div" aria-hidden="true">|</span>
-        <div class="hx-gold-bar__rates" id="hx-gold-rates" aria-live="polite">
-          <span class="hx-gold-bar__item">
-            <span class="hx-gold-bar__karat">24K -</span>
-            <span class="hx-gold-bar__val" id="hx-rate-24k">&mdash;</span>
-          </span>
-          <span class="hx-gold-bar__sep" aria-hidden="true"></span>
-          <span class="hx-gold-bar__item">
-            <span class="hx-gold-bar__karat">22K -</span>
-            <span class="hx-gold-bar__val" id="hx-rate-22k">&mdash;</span>
-          </span>
-          <span class="hx-gold-bar__sep" aria-hidden="true"></span>
-          <span class="hx-gold-bar__item">
-            <span class="hx-gold-bar__karat">18K -</span>
-            <span class="hx-gold-bar__val" id="hx-rate-18k">&mdash;</span>
-          </span>
-        </div>
-      </div>
+      <span class="hx-gold-bar__title">Today's Gold Rate</span>
 
-      <button type="button" class="hx-wine-showroom" data-hx-open-store>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path><circle cx="12" cy="11" r="2.2"></circle></svg>
-        <span>Visit Our Showroom</span>
-      </button>
+      <div class="hx-gold-bar__rates" id="hx-gold-rates" aria-live="polite">
+        <span class="hx-gold-bar__item">
+          <span class="hx-gold-bar__karat">24K -</span>
+          <span class="hx-gold-bar__val" id="hx-rate-24k">&mdash;</span>
+        </span>
+        <span class="hx-gold-bar__sep" aria-hidden="true"></span>
+        <span class="hx-gold-bar__item">
+          <span class="hx-gold-bar__karat">22K -</span>
+          <span class="hx-gold-bar__val" id="hx-rate-22k">&mdash;</span>
+        </span>
+        <span class="hx-gold-bar__sep" aria-hidden="true"></span>
+        <span class="hx-gold-bar__item">
+          <span class="hx-gold-bar__karat">18K -</span>
+          <span class="hx-gold-bar__val" id="hx-rate-18k">&mdash;</span>
+        </span>
+      </div>
     </div>
   </div>
 
@@ -185,22 +178,6 @@
           <span class="hx-appt-chev" aria-hidden="true">›</span>
         </button>
       </div>
-    </div>
-
-    <!-- Centered gold quatrefoil diamond crest along curved lower rim -->
-    <div class="hx-header-crest" aria-hidden="true">
-      <svg viewBox="0 0 40 40" width="32" height="32">
-        <path d="M20 2L38 20L20 38L2 20Z" fill="url(#hxCrestGold)" stroke="#7A2D2E" stroke-width="1.2"/>
-        <path d="M20 9C21.5 15 25 18.5 31 20C25 21.5 21.5 25 20 31C18.5 25 15 21.5 9 20C15 18.5 18.5 15 20 9Z" fill="#5D1E22"/>
-        <circle cx="20" cy="20" r="2.2" fill="#F8E2A6"/>
-        <defs>
-          <linearGradient id="hxCrestGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FCEAB8"/>
-            <stop offset="50%" stop-color="#D4A655"/>
-            <stop offset="100%" stop-color="#A67432"/>
-          </linearGradient>
-        </defs>
-      </svg>
     </div>
 
     <!-- Search Bar Panel -->
