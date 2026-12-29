@@ -16097,7 +16097,7 @@ label,
   text-transform: uppercase !important;
 }
 
-/* Keep Collection items & category names in graceful Title Case (NOT all caps) */
+/* Keep Collection items & category names in lowercase (small letters) */
 .hx-mega-dd--vertical .hx-mega-dd__link,
 .hx-col-page__tabs .hx-cat-tab,
 .hx-col-page__title,
@@ -16110,7 +16110,7 @@ label,
   font-family: "Bodoni Moda", Georgia, serif !important;
   font-style: italic !important;
   font-weight: 700 !important;
-  text-transform: capitalize !important;
+  text-transform: lowercase !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
