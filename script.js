@@ -3404,6 +3404,12 @@
       });
     }
 
+    document.querySelectorAll("[data-hx-about-home]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        closeAbout();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
     document.querySelectorAll("[data-hx-about-store]").forEach((btn) => {
       btn.addEventListener("click", () => {
         closeAbout();

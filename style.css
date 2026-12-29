@@ -16450,6 +16450,83 @@ label,
   stroke-linejoin: round;
 }
 
+/* Strictly show ONLY ONE sound icon at a time (?v=217) */
+.hx-about-sound svg[hidden],
+.hx-about-sound[aria-pressed="false"] .hx-snd-on,
+.hx-about-sound[aria-pressed="true"] .hx-snd-off {
+  display: none !important;
+}
+
+/* Quick Links Footer inside About Us Page (?v=217) */
+.hx-about-footer {
+  width: 100%;
+  margin-top: clamp(2.2rem, 5vw, 4rem);
+  padding: clamp(2.2rem, 4.5vw, 3.2rem) clamp(1.2rem, 4vw, 3rem) clamp(2.4rem, 4.5vw, 3.2rem);
+  background: linear-gradient(180deg, rgba(112, 54, 48, 0.94) 0%, rgba(78, 36, 32, 0.98) 100%);
+  border-top: 1px solid rgba(252, 234, 184, 0.35);
+  color: #FCEAB8;
+}
+
+.hx-about-footer__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.hx-about-footer__title {
+  margin: 0 0 0.9rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: #F8DC96;
+  text-transform: uppercase;
+}
+
+.hx-about-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hx-about-footer__links .footer-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: rgba(252, 234, 184, 0.88);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: left;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.hx-about-footer__links .footer-link-btn:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+@media (max-width: 720px) {
+  .hx-about-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .hx-about-footer__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
 .hx-about-eyebrow {
   color: #8C4740 !important;
 }
@@ -16977,6 +17054,83 @@ label,
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* Strictly show ONLY ONE sound icon at a time (?v=217) */
+.hx-about-sound svg[hidden],
+.hx-about-sound[aria-pressed="false"] .hx-snd-on,
+.hx-about-sound[aria-pressed="true"] .hx-snd-off {
+  display: none !important;
+}
+
+/* Quick Links Footer inside About Us Page (?v=217) */
+.hx-about-footer {
+  width: 100%;
+  margin-top: clamp(2.2rem, 5vw, 4rem);
+  padding: clamp(2.2rem, 4.5vw, 3.2rem) clamp(1.2rem, 4vw, 3rem) clamp(2.4rem, 4.5vw, 3.2rem);
+  background: linear-gradient(180deg, rgba(112, 54, 48, 0.94) 0%, rgba(78, 36, 32, 0.98) 100%);
+  border-top: 1px solid rgba(252, 234, 184, 0.35);
+  color: #FCEAB8;
+}
+
+.hx-about-footer__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.hx-about-footer__title {
+  margin: 0 0 0.9rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: #F8DC96;
+  text-transform: uppercase;
+}
+
+.hx-about-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hx-about-footer__links .footer-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: rgba(252, 234, 184, 0.88);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: left;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.hx-about-footer__links .footer-link-btn:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+@media (max-width: 720px) {
+  .hx-about-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .hx-about-footer__inner {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hx-about-eyebrow {
