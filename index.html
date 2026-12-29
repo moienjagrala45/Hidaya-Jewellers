@@ -13,10 +13,12 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=185">
-  <link rel="stylesheet" href="necklace-exhibition.css?v=185">
-  <script src="script.js?v=185" defer></script>
-  <script src="necklace-exhibition.js?v=185" defer></script>
+  <link rel="stylesheet" href="style.css?v=191">
+  <link rel="stylesheet" href="explore-grid.css?v=191">
+  <link rel="stylesheet" href="necklace-exhibition.css?v=191">
+  <script src="script.js?v=191" defer></script>
+  <script src="explore-grid.js?v=191" defer></script>
+  <script src="necklace-exhibition.js?v=191" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -713,97 +715,6 @@
   </div>
 
   <main id="main-content">
-    <!-- ======================================================================
-         ULTIMATE 4-PANEL CINEMATIC INTERACTIVE HERO (#home.hx-cinema-hero, ?v=108)
-         Order: 1. Necklaces · 2. Earrings · 3. Rings · 4. Bracelets
-         Right-to-left sequential reveal · Smooth hover-to-expand · Click opens
-         that category's REAL Hidaya product photography gallery overlay.
-         ====================================================================== -->
-    <section class="hero-section hero-section--pure hx-cinema-hero" id="home" aria-label="Hidaya Jewellers Collections">
-      <div class="hx-panels" id="hx-panels">
-        <!-- Panel 1: Necklaces (Primary emphasis) -->
-        <button type="button" class="hx-panel hx-panel--primary is-featured" data-hx-cat="necklaces" style="--hx-idx:0" aria-label="Explore Necklaces collection">
-          <video
-            class="hx-panel__media hx-panel__video"
-            src="assets/videos/necklace-showcase.mp4?v=29"
-            poster="assets/images/hidaya-necklace-signature.jpg"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="auto"
-          ></video>
-          <span class="hx-panel__scrim" aria-hidden="true"></span>
-          <span class="hx-panel__meta">
-            <span class="hx-panel__title">Necklaces</span>
-          </span>
-        </button>
-
-        <!-- Panel 2: Earrings (same real HD Hidaya earrings showcase used in upcoming page!) -->
-        <button type="button" class="hx-panel hx-panel--earrings" data-hx-cat="earrings" style="--hx-idx:1" aria-label="Explore Earrings collection">
-          <img
-            class="hx-panel__media hx-panel__earring-slide is-on"
-            src="assets/images/hidaya-earring-hd-1.jpg"
-            alt="Hidaya Jewellers gold drop earring"
-            decoding="async"
-          >
-          <img
-            class="hx-panel__media hx-panel__earring-slide"
-            src="assets/images/hidaya-earring-hd-2.jpg"
-            alt="Hidaya Jewellers fine earring"
-            decoding="async"
-          >
-          <img
-            class="hx-panel__media hx-panel__earring-slide"
-            src="assets/images/hidaya-earring-hd-3.jpg"
-            alt="Hidaya Jewellers sculpted earring"
-            decoding="async"
-          >
-          <span class="hx-panel__scrim" aria-hidden="true"></span>
-          <span class="hx-panel__meta">
-            <span class="hx-panel__title">Earrings</span>
-          </span>
-        </button>
-
-        <!-- Panel 3: Rings -->
-        <button type="button" class="hx-panel" data-hx-cat="rings" style="--hx-idx:2" aria-label="Explore Rings collection">
-          <video
-            class="hx-panel__media hx-panel__video"
-            src="assets/videos/rings-showcase.mp4"
-            poster="assets/images/hidaya-ring-sapphire.jpg"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-          ></video>
-          <span class="hx-panel__scrim" aria-hidden="true"></span>
-          <span class="hx-panel__meta">
-            <span class="hx-panel__title">Rings</span>
-          </span>
-        </button>
-
-        <!-- Panel 4: Bracelets & Bangles (real product photography) -->
-        <button type="button" class="hx-panel" data-hx-cat="bracelets" style="--hx-idx:3" aria-label="Explore Bracelets and Bangles collection">
-          <img
-            class="hx-panel__media hx-panel__photo"
-            src="assets/images/hidaya-bracelet-twotone.jpg"
-            alt="Hidaya Jewellers two-tone gold bracelet"
-            decoding="async"
-          >
-          <span class="hx-panel__scrim" aria-hidden="true"></span>
-          <span class="hx-panel__meta">
-            <span class="hx-panel__title">Bracelets</span>
-          </span>
-        </button>
-      </div>
-
-      <!-- Subtle scroll indicator toward the existing scroll-up middle-opening pages -->
-      <a href="#row-necklaces" class="hx-hero-scroll" aria-label="Scroll down to explore collections">
-        <i aria-hidden="true"></i>
-      </a>
-    </section>
-
     <!-- Centred Split Video + Story + Hyperlinked Tag Bar Modal (?v=137) -->
     <div class="hx-gallery-modal" id="hx-gallery-modal" role="dialog" aria-modal="true" aria-labelledby="hx-gallery-title" hidden>
       <div class="hx-gallery-backdrop" id="hx-gallery-backdrop"></div>
@@ -862,6 +773,110 @@
          Pure jewellery-free hero above; ONLY Necklace & Earrings films here
          with alternating split-screen vertical curtain unfold reveal.
          ====================================================================== -->
+    <!-- ======================================================================
+         PBR SCROLL-DRIVEN EXPLORING GRID (#hx-explore-grid, ?v=186)
+         Between Hero (#home) and Upcoming Chapters (#row-necklaces):
+         Center uploaded gallery video zooms to reveal while the 4 corner
+         jewellery tiles fan outward in 3D, then glide seamlessly into the
+         upcoming chapters.
+         ====================================================================== -->
+    <section class="hxg-section hxg-section--hero" id="home" aria-label="Hidaya Jewellers Exploring Gallery Hero">
+      <div class="hxg-sticky">
+        <div class="hxg-ambient" aria-hidden="true"></div>
+        <div class="hxg-grid-lines" aria-hidden="true"></div>
+        <div class="hxg-center-halo" aria-hidden="true"></div>
+
+        <div class="hxg-stage">
+          <!-- Center focal tile: crisp 9:16 portrait uploaded gallery video -->
+          <div class="hxg-tile hxg-center">
+            <div class="hxg-tile__inner">
+              <video
+                id="hxg-center-video"
+                class="hxg-tile__media"
+                src="assets/videos/hidaya-gallery-center.mp4"
+                poster="assets/images/hidaya-necklace-signature.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+              ></video>
+            </div>
+          </div>
+
+          <!-- Top-Left Corner: Necklaces -->
+          <button type="button" class="hxg-tile hxg-corner hxg-corner--tl" data-hxg-target="row-necklaces" aria-label="Jump to Necklaces chapter">
+            <div class="hxg-tile__inner">
+              <video
+                class="hxg-tile__media"
+                src="assets/videos/necklace-showcase.mp4?v=29"
+                poster="assets/images/hidaya-necklace-signature.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <span class="hxg-corner__scrim" aria-hidden="true"></span>
+              <span class="hxg-corner__label">Necklaces</span>
+              <span class="hxg-tile__sheen" aria-hidden="true"></span>
+            </div>
+          </button>
+
+          <!-- Top-Right Corner: Earrings -->
+          <button type="button" class="hxg-tile hxg-corner hxg-corner--tr" data-hxg-target="exp-earrings" aria-label="Jump to Earrings chapter">
+            <div class="hxg-tile__inner">
+              <img
+                class="hxg-tile__media"
+                src="assets/images/hidaya-earring-hd-1.jpg"
+                alt="Earrings showcase"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="hxg-corner__scrim" aria-hidden="true"></span>
+              <span class="hxg-corner__label">Earrings</span>
+              <span class="hxg-tile__sheen" aria-hidden="true"></span>
+            </div>
+          </button>
+
+          <!-- Bottom-Left Corner: Rings -->
+          <button type="button" class="hxg-tile hxg-corner hxg-corner--bl" data-hxg-target="exp-rings" aria-label="Jump to Rings chapter">
+            <div class="hxg-tile__inner">
+              <video
+                class="hxg-tile__media"
+                src="assets/videos/rings-showcase.mp4"
+                poster="assets/images/hidaya-ring-sapphire.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+              <span class="hxg-corner__scrim" aria-hidden="true"></span>
+              <span class="hxg-corner__label">Rings</span>
+              <span class="hxg-tile__sheen" aria-hidden="true"></span>
+            </div>
+          </button>
+
+          <!-- Bottom-Right Corner: Bracelets -->
+          <button type="button" class="hxg-tile hxg-corner hxg-corner--br" data-hxg-target="exp-bracelets" aria-label="Jump to Bracelets chapter">
+            <div class="hxg-tile__inner">
+              <img
+                class="hxg-tile__media"
+                src="assets/images/hidaya-bracelet-twotone.jpg"
+                alt="Bracelets showcase"
+                loading="lazy"
+                decoding="async"
+              >
+              <span class="hxg-corner__scrim" aria-hidden="true"></span>
+              <span class="hxg-corner__label">Bracelets</span>
+              <span class="hxg-tile__sheen" aria-hidden="true"></span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <div class="split-journey" id="necklace-showcase">
 
       <!-- UNIFIED DEEP ROSE GOLD EXPERIENCE: 4 Collapsing-Strip Chapters -->

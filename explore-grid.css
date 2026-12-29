@@ -1,0 +1,340 @@
+/* ==========================================================================
+   HIDAYA JEWELLERS — PBR PORTRAIT EXPLORING GRID (explore-grid.css, ?v=187)
+   - True 9:16 portrait center gallery video (720x1280) with ZERO cropping or haze
+   - 4 crisp portrait jewellery tiles in all 4 corners (Necklaces, Earrings, Rings, Bracelets)
+   - Clean 3-phase scroll choreography with NO progress bar & NO overlapping collision:
+       1. Exploring Grid -> Center Portrait Zoom Reveal (4 corners drift smoothly outward)
+       2. Clean Center Portrait Showcase Hold
+       3. Elegant Ending: Center fades softly back while all 4 jewellery tiles glide
+          into a crisp, NON-overlapping 4-column horizontal row directly before
+          #row-necklaces rises seamlessly over it
+   ========================================================================== */
+
+.hxg-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 280vh;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse 90% 60% at 50% 45%, #F6E6C6 0%, #DFC38D 45%, #B08458 100%);
+  box-shadow: 0 -20px 52px rgba(42, 16, 13, 0.24);
+  isolation: isolate;
+}
+
+.hxg-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  perspective: 1600px;
+  background: radial-gradient(
+    ellipse 76% 68% at 50% 50%,
+    rgba(255, 248, 232, 0.94) 0%,
+    rgba(235, 210, 162, 0.88) 48%,
+    rgba(162, 98, 86, 0.84) 100%
+  );
+}
+
+.hxg-ambient {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 236, 192, 0.42), transparent 44%),
+    radial-gradient(circle at 78% 76%, rgba(176, 98, 88, 0.36), transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(255, 250, 238, 0.52), transparent 58%);
+  will-change: transform, opacity;
+}
+
+.hxg-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image:
+    linear-gradient(to right, rgba(138, 72, 65, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(138, 72, 65, 0.07) 1px, transparent 1px);
+  background-size: clamp(36px, 4.5vw, 68px) clamp(36px, 4.5vw, 68px);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 15%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, #000 15%, transparent 80%);
+  will-change: opacity;
+}
+
+.hxg-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  transform-style: preserve-3d;
+}
+
+/* Shared PBR Metallic Rose-Gold & Classic-Gold Frame */
+.hxg-tile {
+  position: absolute;
+  padding: clamp(5px, 0.5vw, 7px);
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #F9E3A6 0%,
+    #C98C6F 24%,
+    #8E4D46 50%,
+    #E6C174 76%,
+    #A9665B 100%
+  );
+  box-shadow:
+    0 24px 52px rgba(48, 20, 16, 0.34),
+    0 8px 18px rgba(48, 20, 16, 0.22),
+    inset 0 1px 1px rgba(255, 248, 224, 0.85),
+    inset 0 -1px 2px rgba(62, 24, 20, 0.45);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hxg-tile__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #140B0A;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 200, 0.28);
+}
+
+.hxg-tile__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Center Uploaded Gallery Video — TRUE 9:16 PORTRAIT (720x1280), CLEANLY FRAMED */
+.hxg-center {
+  top: 50%;
+  left: 50%;
+  height: min(74svh, 38rem);
+  aspect-ratio: 9 / 16;
+  width: auto;
+  z-index: 5;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+.hxg-center .hxg-tile__media {
+  object-fit: cover;
+  image-rendering: auto;
+  filter: contrast(1.03) saturate(1.04);
+}
+
+/* Soft luminous halo behind center tile */
+.hxg-center-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(72svh, 38rem);
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%) scale(0.95);
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(252, 230, 170, 0.58) 0%,
+    rgba(196, 122, 108, 0.22) 48%,
+    transparent 74%
+  );
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+}
+
+/* 4 Corner Jewellery Tiles — TRUE 3:4 PORTRAIT, height-bounded so zero overlap/clip */
+.hxg-corner {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  top: 50%;
+  left: 50%;
+  height: min(40svh, 21rem);
+  aspect-ratio: 3 / 4;
+  width: auto;
+  z-index: 4;
+  text-align: left;
+  transition: box-shadow 260ms ease;
+}
+
+.hxg-corner:hover,
+.hxg-corner:focus-visible {
+  box-shadow:
+    0 30px 64px rgba(48, 20, 16, 0.44),
+    0 0 0 2px rgba(251, 230, 174, 0.85),
+    inset 0 1px 1px rgba(255, 248, 224, 0.9);
+  outline: none;
+}
+
+.hxg-corner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 48%, rgba(36, 16, 14, 0.72) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hxg-corner__label {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.65rem;
+  z-index: 2;
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.96rem, 1.35vw, 1.24rem);
+  font-weight: 500;
+  color: #FCE8B3;
+  text-shadow: 0 2px 10px rgba(20, 8, 6, 0.75);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.hxg-tile__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 244, 208, 0.22) 45%,
+    transparent 74%
+  );
+  transform: translate3d(-125%, 0, 0);
+  will-change: transform;
+  z-index: 3;
+}
+
+/* Layer stacking so Upcoming Chapters rise cleanly over the Exploring Grid */
+.strip-chapter.curtain-sheet--1 { z-index: 3 !important; }
+.strip-chapter.curtain-sheet--2 { z-index: 4 !important; }
+.strip-chapter.curtain-sheet--3 { z-index: 5 !important; }
+.strip-chapter.curtain-sheet--4 { z-index: 6 !important; }
+#site-footer { z-index: 7 !important; }
+
+/* Responsive Tablet & Mobile */
+.hxg-section--hero {
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .hxg-section {
+    height: 230vh;
+  }
+
+  .hxg-center {
+    height: min(56svh, 24rem);
+  }
+
+  .hxg-corner {
+    height: auto;
+    width: clamp(6.2rem, 27vw, 10rem);
+    max-width: 34vw;
+    aspect-ratio: 3 / 4;
+    border-radius: 13px;
+    padding: 3px;
+  }
+
+  .hxg-corner .hxg-tile__inner {
+    border-radius: 10px;
+  }
+
+  .hxg-corner__label {
+    left: 0.45rem;
+    bottom: 0.35rem;
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hxg-section {
+    height: 100svh;
+  }
+  .hxg-tile__sheen {
+    display: none;
+  }
+  .hxg-center .hxg-tile__inner,
+  .hxg-corner .hxg-tile__inner,
+  .hxg-center-halo {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   ?v=191: Smooth Cinematic Hero Entrance Animation ("smoothly paste in")
+   Runs on .hxg-tile__inner so it NEVER conflicts with scroll-driven .hxg-tile
+   inline transform/opacity choreography.
+   ========================================================================== */
+@keyframes hxgCenterPaste {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0) scale(0.84);
+    filter: brightness(1.18) blur(4px);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1.018);
+    filter: brightness(1.04) blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1) blur(0);
+  }
+}
+
+@keyframes hxgCornerPaste {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hxgHaloBloom {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.hxg-center .hxg-tile__inner {
+  animation: hxgCenterPaste 1.1s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.hxg-corner--tl .hxg-tile__inner {
+  animation: hxgCornerPaste 0.85s cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.hxg-corner--tr .hxg-tile__inner {
+  animation: hxgCornerPaste 0.85s cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+}
+
+.hxg-corner--bl .hxg-tile__inner {
+  animation: hxgCornerPaste 0.85s cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
+}
+
+.hxg-corner--br .hxg-tile__inner {
+  animation: hxgCornerPaste 0.85s cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
+}
+
+.hxg-center-halo {
+  animation: hxgHaloBloom 1.25s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
