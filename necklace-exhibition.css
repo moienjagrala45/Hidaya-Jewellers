@@ -1030,24 +1030,36 @@
   font-style: italic !important;
 }
 
-/* ?v=209: Cormorant Upright (Title Case across Necklace Exhibition) */
+/* ?v=211: Hidaya signature separate decorative first letter + Allura cursive */
 .nx-topbar__title,
 .nx-title-text {
-  font-family: "Cormorant Upright", Georgia, serif !important;
+  display: block !important;
+  font-family: "Allura", cursive !important;
   font-style: normal !important;
-  font-weight: 700 !important;
-  font-size: clamp(1.95rem, 3.05vw, 2.65rem) !important;
-  letter-spacing: 0.05em !important;
-  text-transform: capitalize !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.4rem, 4vw, 3.35rem) !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
 }
 
 .nx-card__label {
-  font-family: "Cormorant Upright", Georgia, serif !important;
+  display: inline-block !important;
+  font-family: "Allura", cursive !important;
   font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: 1.72rem !important;
+  letter-spacing: 0.015em !important;
+  text-transform: none !important;
+}
+
+.nx-topbar__title::first-letter,
+.nx-title-text::first-letter,
+.nx-card__label::first-letter {
+  font-family: "Cinzel Decorative", Georgia, serif !important;
   font-weight: 700 !important;
-  font-size: 1.32rem !important;
-  letter-spacing: 0.045em !important;
-  text-transform: capitalize !important;
+  font-size: 0.86em !important;
+  padding-right: 0.09em !important;
+  text-transform: uppercase !important;
 }
 
 .nx-tag-label,
