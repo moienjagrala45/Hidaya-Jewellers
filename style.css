@@ -16131,6 +16131,100 @@ p,
   text-transform: capitalize !important;
 }
 
+/* ==========================================================================
+   ?v=210: High-luxury typographic polish using ONLY Cormorant Upright
+   Ligatures, refined optical spacing, crisp weight hierarchy & soft gold depth
+   ========================================================================== */
+html,
+body,
+body * {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger {
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  color: #4D1E1C !important;
+  transition: color 200ms ease, text-shadow 200ms ease !important;
+}
+
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger {
+  font-size: clamp(1.12rem, 1.38vw, 1.3rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger:hover {
+  color: #7D332E !important;
+  text-shadow: 0 1px 10px rgba(212, 166, 85, 0.35) !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title {
+  letter-spacing: 0.1em !important;
+  font-weight: 600 !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  letter-spacing: 0.06em !important;
+  font-weight: 600 !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+#hx-appt-open.hx-hdr-appt--wine {
+  letter-spacing: 0.11em !important;
+  font-weight: 600 !important;
+  font-size: 0.88rem !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  font-size: 1.18rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.055em !important;
+  transition: color 180ms ease, letter-spacing 200ms ease, transform 180ms ease !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link:hover {
+  letter-spacing: 0.085em !important;
+}
+
+.strip-chapter .strip-chapter__title,
+.strip-chapter .strip-chapter__heading,
+#row-necklaces .strip-chapter__title,
+#exp-earrings .strip-chapter__title,
+#exp-rings .strip-chapter__title,
+#exp-bracelets .strip-chapter__title {
+  font-weight: 700 !important;
+  letter-spacing: 0.045em !important;
+  font-size: clamp(1.7rem, 3.4vw, 3.05rem) !important;
+  text-shadow: 0 2px 16px rgba(42, 16, 13, 0.16) !important;
+}
+
+.strip-chapter .strip-chapter__lead,
+.strip-chapter p,
+#site-footer .footer-brand__note {
+  font-weight: 500 !important;
+  letter-spacing: 0.025em !important;
+  line-height: 1.65 !important;
+}
+
+#site-footer .footer-col__title {
+  font-weight: 700 !important;
+  letter-spacing: 0.075em !important;
+  font-size: 1.28rem !important;
+}
+
+#site-footer .footer-links a,
+#site-footer .footer-link-btn {
+  font-weight: 600 !important;
+  letter-spacing: 0.045em !important;
+  font-size: 1.04rem !important;
+}
+
 .hx-topnav--ornate .hx-topnav__trigger {
   font-size: clamp(0.96rem, 1.18vw, 1.12rem) !important;
   letter-spacing: 0.06em !important;
