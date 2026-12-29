@@ -16125,6 +16125,28 @@ p,
   text-transform: uppercase !important;
 }
 
+/* ?v=212: Distinct refined style specifically for nav bar "Collections" */
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.22rem, 1.5vw, 1.42rem) !important;
+  letter-spacing: 0.085em !important;
+  text-transform: capitalize !important;
+  color: #6B2624 !important;
+  text-shadow: 0 1px 10px rgba(212, 166, 85, 0.28) !important;
+}
+
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span::first-letter {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: 1.06em !important;
+  letter-spacing: 0.085em !important;
+  padding-right: 0 !important;
+  text-transform: uppercase !important;
+}
+
 /* Single nav bar exception: "Collections" -> capital C, rest lowercase */
 .hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger,
 .hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger span {
@@ -16300,6 +16322,28 @@ body * {
   font-size: 0.92em !important;
   letter-spacing: 0.06em !important;
   padding-right: 0.09em !important;
+  text-transform: uppercase !important;
+}
+
+/* ?v=212: Distinct refined style specifically for nav bar "Collections" */
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.22rem, 1.5vw, 1.42rem) !important;
+  letter-spacing: 0.085em !important;
+  text-transform: capitalize !important;
+  color: #6B2624 !important;
+  text-shadow: 0 1px 10px rgba(212, 166, 85, 0.28) !important;
+}
+
+.hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span::first-letter {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 600 !important;
+  font-size: 1.06em !important;
+  letter-spacing: 0.085em !important;
+  padding-right: 0 !important;
   text-transform: uppercase !important;
 }
 
