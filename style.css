@@ -15957,9 +15957,8 @@ h4,
 }
 
 /* ==========================================================================
-   ?v=196: Regal Jewellery Calligraphy Typography
-   - Pinyon Script for headings, nav links, dropdowns, chapter & exhibition titles
-   - Cormorant Garamond for crisp numerals, body copy, and buttons
+   ?v=197: Clean, Refined Luxury Jewellery Typography (Cormorant Garamond)
+   Calm, timeless, razor-sharp readability everywhere — zero swirly script!
    ========================================================================== */
 h1,
 h2,
@@ -15975,10 +15974,10 @@ h3,
 .hx-modal__title,
 .hx-col-page__title,
 #site-footer .footer-col__title {
-  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.015em !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.025em !important;
   text-transform: none !important;
 }
 
@@ -15988,32 +15987,33 @@ h3,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-size: clamp(2rem, 4.1vw, 3.65rem) !important;
-  line-height: 1.15 !important;
+  font-size: clamp(1.55rem, 3.2vw, 2.85rem) !important;
+  line-height: 1.18 !important;
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
-  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: clamp(1.55rem, 2.05vw, 1.95rem) !important;
-  line-height: 1.05 !important;
-  letter-spacing: 0.01em !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.06rem, 1.35vw, 1.24rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.03em !important;
   color: #54221F !important;
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-family: "Pinyon Script", "Cormorant Garamond", cursive !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
-  font-weight: 400 !important;
-  font-size: 1.62rem !important;
-  line-height: 1.18 !important;
-  letter-spacing: 0.01em !important;
+  font-weight: 600 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.02em !important;
 }
 
 #site-footer .footer-col__title {
-  font-size: 1.9rem !important;
-  line-height: 1.15 !important;
+  font-size: 1.32rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
 }
 
 #site-footer .footer-links a,
@@ -16028,17 +16028,18 @@ p,
 .strip-chapter p,
 .strip-chapter .strip-chapter__lead {
   font-family: "Cormorant Garamond", Georgia, serif !important;
-  font-style: italic !important;
+  font-style: normal !important;
 }
 
 #hx-appt-open.hx-hdr-appt--wine {
-  font-size: 1.02rem !important;
+  font-size: 1rem !important;
   font-weight: 600 !important;
+  letter-spacing: 0.025em !important;
 }
 
 @media (max-width: 900px) {
   .hx-topnav--ornate .hx-topnav__trigger {
-    font-size: 1.38rem !important;
+    font-size: 0.98rem !important;
   }
 }
 
