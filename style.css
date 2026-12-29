@@ -16103,32 +16103,42 @@ label,
 }
 
 .hx-topnav--ornate .hx-topnav__trigger {
-  font-size: clamp(0.76rem, 0.96vw, 0.88rem) !important;
+  font-size: clamp(0.92rem, 1.15vw, 1.08rem) !important;
+  font-weight: 700 !important;
   letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
 }
 
 #hx-gold-rate-bar .hx-gold-bar__title,
 #hx-gold-rate-bar .hx-gold-bar__karat,
 #hx-gold-rate-bar .hx-gold-bar__val {
-  font-size: 0.68rem !important;
-  letter-spacing: 0.08em !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
 }
 
 #hx-appt-open.hx-hdr-appt--wine {
-  font-size: 0.72rem !important;
-  letter-spacing: 0.08em !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
 }
 
 .hx-mega-dd--vertical .hx-mega-dd__link {
-  font-size: 0.78rem !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
   line-height: 1.4 !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
 }
 
 .hx-col-page__tabs .hx-cat-tab {
-  font-size: 0.76rem !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
   line-height: 1.2 !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
 }
 
 .strip-chapter .strip-chapter__title,
@@ -16137,22 +16147,27 @@ label,
 #exp-earrings .strip-chapter__title,
 #exp-rings .strip-chapter__title,
 #exp-bracelets .strip-chapter__title {
-  font-size: clamp(1.1rem, 2.25vw, 2.05rem) !important;
-  line-height: 1.28 !important;
-  letter-spacing: 0.07em !important;
+  font-size: clamp(1.22rem, 2.5vw, 2.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.26 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
 }
 
 #site-footer .footer-col__title {
-  font-size: 0.9rem !important;
+  font-size: 0.96rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
 }
 
 #site-footer .footer-links a,
 #site-footer .footer-link-btn,
 #site-footer .footer-col:nth-child(3) .footer-link-btn {
-  font-size: 0.72rem !important;
-  letter-spacing: 0.07em !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
 }
 
 #site-footer .footer-brand__note {
