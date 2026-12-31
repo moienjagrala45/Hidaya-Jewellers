@@ -201,40 +201,9 @@
     }
     const text = (data && data.source === "manual" && data.updated_at)
       ? `Last updated on ${formatTimestamp(data.updated_at)}`
-      : (data && data.source === "market_api")
-        ? "Showing reference market rates until you save your showroom rates."
-        : "Enter your 24K, 22K, and 18K prices and tap Save.";
+      : "Enter your 24K, 22K, and 18K prices and tap Save.";
     if (meta) meta.textContent = text;
     if (homeMeta) homeMeta.textContent = text;
-
-    // Always keep Market Reference Rate card visible (never auto-overwrites saved rates)
-    const mktCard = $("ha-market-card");
-    const mktBtn = $("ha-use-market-btn");
-    if (mktCard) {
-      mktCard.hidden = false;
-      if (data && data.market_rates) {
-        cachedMarketRates = data.market_rates;
-        $("ha-mkt-24k").textContent = formatINR(data.market_rates.gold24k);
-        $("ha-mkt-22k").textContent = formatINR(data.market_rates.gold22k);
-        $("ha-mkt-18k").textContent = formatINR(data.market_rates.gold18k);
-        if ($("ha-market-city")) $("ha-market-city").textContent = `(${data.market_city || "Greater Mumbai"})`;
-        if ($("ha-market-date")) {
-          $("ha-market-date").textContent = data.market_date
-            ? `Market date: ${data.market_date} — reference only`
-            : "Reference only — your saved rates stay primary";
-        }
-        if (mktBtn) mktBtn.disabled = false;
-      } else {
-        cachedMarketRates = null;
-        $("ha-mkt-24k").textContent = "\u2014";
-        $("ha-mkt-22k").textContent = "\u2014";
-        $("ha-mkt-18k").textContent = "\u2014";
-        if ($("ha-market-date")) {
-          $("ha-market-date").textContent = "Live market rate unavailable right now — enter your showroom rates below.";
-        }
-        if (mktBtn) mktBtn.disabled = true;
-      }
-    }
   }
 
   async function apiFetch(url, options) {
