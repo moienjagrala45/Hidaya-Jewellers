@@ -9,16 +9,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap"
     rel="stylesheet"
   >
 
   <link rel="stylesheet" href="style.css?v=217">
   <link rel="stylesheet" href="explore-grid.css?v=217">
   <link rel="stylesheet" href="necklace-exhibition.css?v=217">
-  <script src="script.js?v=217" defer></script>
+  <link rel="stylesheet" href="audit-fixes.css?v=219">
+  <link rel="stylesheet" href="contact-page.css?v=225">
+  <link rel="stylesheet" href="fonts-override.css?v=257">
+  <link rel="stylesheet" href="nav-pbr.css?v=257">
+  <link rel="stylesheet" href="new-arrivals-blog.css?v=2">
+  <link rel="stylesheet" href="faq-page.css?v=3">
+  <script>
+    window.HIDAYA_API_BASE = (location.hostname === "hidaya-jewellers-1.onrender.com")
+      ? "https://hidaya-jewellers.onrender.com"
+      : "";
+  </script>
+  <script src="script.js?v=258" defer></script>
   <script src="explore-grid.js?v=217" defer></script>
   <script src="necklace-exhibition.js?v=217" defer></script>
+  <script src="contact-page.js?v=221" defer></script>
+  <script src="nav-pbr.js?v=235" defer></script>
+  <script src="new-arrivals-blog.js?v=2" defer></script>
+  <script src="faq-page.js?v=1" defer></script>
 </head>
 <body>
   <!-- ========================================================================
@@ -143,7 +158,7 @@
           <button type="button" class="hx-topnav__trigger" data-hx-open-about>About Us</button>
         </div>
 
-        <div class="hx-topnav__item is-featured" data-hx-dd>
+        <div class="hx-topnav__item" data-hx-dd>
           <button type="button" class="hx-topnav__trigger" aria-expanded="false">
             <span>Collections</span>
             <svg class="hx-orn-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8L9.5 4.2"></path></svg>
@@ -163,7 +178,7 @@
         </div>
 
         <div class="hx-topnav__item">
-          <button type="button" class="hx-topnav__trigger" data-hx-open-cat="sets">New Arrivals</button>
+          <button type="button" class="hx-topnav__trigger" data-hx-open-blog>New Arrivals</button>
         </div>
 
         <div class="hx-topnav__item">
@@ -172,11 +187,11 @@
       </nav>
 
       <div class="hx-hdr-actions">
-        <button type="button" class="hx-hdr-appt hx-hdr-appt--wine" id="hx-appt-open">
+        <a href="#contact" class="hx-hdr-appt hx-hdr-appt--wine" id="hx-appt-open" data-hx-open-contact>
           <svg class="hx-appt-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M8 3.2v3.6M16 3.2v3.6M3.5 10h17"></path></svg>
           <span>Book an Appointment</span>
           <span class="hx-appt-chev" aria-hidden="true">›</span>
-        </button>
+        </a>
       </div>
     </div>
 
@@ -866,7 +881,10 @@
 
             <div class="strip-chapter__head">
               <span class="split-eyebrow split-eyebrow--light">Necklaces</span>
-              <h2 class="split-title split-title--light" id="exp-necklaces-title">Some Pieces Change <em>the Room</em></h2>
+              <h2 class="split-title split-title--light hx-classic-slogan" id="exp-necklaces-title">
+                <span class="hx-slogan-lead">Some pieces change,</span>
+                <span class="hx-slogan-key hx-slogan-key--room"><span class="hx-room-the">The</span><img src="assets/images/room-ligature-gold.png?v=249" alt="ROOM" class="hx-room-inline-img" decoding="async"></span>
+              </h2>
             </div>
 
             <div class="strip-chapter__grid strip-chapter__grid--fan-left">
@@ -924,7 +942,10 @@
 
             <div class="strip-chapter__head">
               <span class="split-eyebrow split-eyebrow--light">Earrings</span>
-              <h2 class="split-title split-title--light" id="exp-earrings-title">Small Details, <em>Loud Presence</em></h2>
+              <h2 class="split-title split-title--light hx-classic-slogan" id="exp-earrings-title">
+                <span class="hx-slogan-lead">Small details,</span>
+                <span class="hx-slogan-key">Loud Presence</span>
+              </h2>
             </div>
 
             <div class="strip-chapter__grid strip-chapter__grid--cols-right">
@@ -976,7 +997,10 @@
 
             <div class="strip-chapter__head">
               <span class="split-eyebrow split-eyebrow--light">Rings</span>
-              <h2 class="split-title split-title--light">A Quiet Promise, <em>Forever Kept</em></h2>
+              <h2 class="split-title split-title--light hx-classic-slogan">
+                <span class="hx-slogan-lead">A quiet promise,</span>
+                <span class="hx-slogan-key">Forever Kept</span>
+              </h2>
             </div>
 
             <div class="strip-chapter__grid strip-chapter__grid--fan-left">
@@ -1026,7 +1050,10 @@
 
             <div class="strip-chapter__head">
               <span class="split-eyebrow split-eyebrow--light">Bracelets</span>
-              <h2 class="split-title split-title--light">Grace That Moves <em>With You</em></h2>
+              <h2 class="split-title split-title--light hx-classic-slogan">
+                <span class="hx-slogan-lead">Grace that moves,</span>
+                <span class="hx-slogan-key">With You</span>
+              </h2>
             </div>
 
             <div class="strip-chapter__grid strip-chapter__grid--cols-right">
@@ -1217,7 +1244,10 @@
           </div>
 
           <div class="hx-about-split__copy hx-about-copy">
-            <h2 class="hx-about-title" id="hx-about-heading">Real Stories, Honest Craft</h2>
+            <h2 class="hx-about-title hx-classic-slogan hx-classic-slogan--dark" id="hx-about-heading">
+              <span class="hx-slogan-lead">Real stories,</span>
+              <span class="hx-slogan-key">Honest Craft</span>
+            </h2>
             <p>Jewellery is never just a purchase — it marks moments people carry for years. Whether it is a thoughtful everyday piece, a family gift, or a wedding set, we want choosing it to feel calm, personal, and transparent.</p>
             <p>Every visit gives you time to see pieces up close, ask every question openly, and leave confident in what you wear.</p>
 
@@ -1271,6 +1301,171 @@
       </footer>
     </div>
   </div>
+
+  <!-- ======================================================================
+       DEDICATED LUXURY CONTACT US PAGE (#hx-contact-page, #contact, ?v=221)
+       Uses real store details from hidayajewellers.com/#contact
+       ====================================================================== -->
+  <section class="hx-contact-page" id="hx-contact-page" role="region" aria-labelledby="hx-contact-heading" hidden>
+    <div class="hx-contact-topbar">
+      <button type="button" class="hx-contact-back" id="hx-contact-close" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        <span>Back to Home</span>
+      </button>
+      <button type="button" class="hx-contact-appt" data-hx-col-appt>Book an Appointment</button>
+    </div>
+
+    <div class="hx-contact-container">
+      <header class="hx-contact-head">
+        <h2 class="hx-contact-title hx-classic-slogan hx-classic-slogan--dark" id="hx-contact-heading">
+          <span class="hx-slogan-lead">We&rsquo;d love to</span>
+          <span class="hx-slogan-key">Welcome You</span>
+        </h2>
+        <p class="hx-contact-lead">Whether you are choosing a bridal suite, a thoughtful gift, or a piece for every day, step into our Mira Road showroom for calm, unhurried, and honest guidance.</p>
+      </header>
+
+      <div class="hx-contact-grid">
+        <!-- Left: Real Showroom Contact Details -->
+        <div class="hx-contact-card">
+          <h3 class="hx-contact-card__title">Store Details</h3>
+          <ul class="hx-contact-info-list">
+            <li class="hx-contact-info-item">
+              <span class="hx-contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <div>
+                <strong>Store Address</strong>
+                <span>Shop No. 6 &amp; 7, Asmita Orchid-I CHS Ltd, Asmita Enclave Phase-IV, Near N.H. School, Mira Road (East), Thane-401107</span>
+              </div>
+            </li>
+
+            <li class="hx-contact-info-item">
+              <span class="hx-contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.61a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.47-1.19a2 2 0 0 1 2.11-.45c.84.29 1.71.5 2.61.62A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+              <div>
+                <strong>Phone &amp; WhatsApp</strong>
+                <a href="tel:+919920354777">+91 99203 54777</a>
+              </div>
+            </li>
+
+            <li class="hx-contact-info-item">
+              <span class="hx-contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+              </span>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:hidayajewellers@gmail.com">hidayajewellers@gmail.com</a>
+              </div>
+            </li>
+
+            <li class="hx-contact-info-item">
+              <span class="hx-contact-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg>
+              </span>
+              <div>
+                <strong>Opening Hours</strong>
+                <span>Mon – Sat: 10:30 AM – 8:30 PM<br>Sunday: Please enquire</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="hx-contact-actions">
+            <a class="hx-cbtn hx-cbtn--primary" href="https://wa.me/919920354777?text=Hello%20Hidaya%20Jewellers%2C%20I%27d%20like%20to%20enquire%20about%20your%20collections." target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="hx-cbtn hx-cbtn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=HIDAYA+JEWELLERS+Mira+Road+East+Thane+401107" target="_blank" rel="noopener">Get Directions</a>
+          </div>
+        </div>
+
+        <!-- Right: Send Us a Message (Opens pre-filled WhatsApp) -->
+        <div class="hx-contact-card hx-contact-card--rose">
+          <h3 class="hx-contact-card__title">Send Us a Message</h3>
+          <form class="hx-contact-form" id="hx-contact-form">
+            <div class="hx-field">
+              <label for="hx-c-name">Full Name</label>
+              <input type="text" id="hx-c-name" placeholder="Your name" required>
+            </div>
+            <div class="hx-field">
+              <label for="hx-c-phone">Phone / WhatsApp Number</label>
+              <input type="tel" id="hx-c-phone" placeholder="+91 99203 54777" required>
+            </div>
+            <div class="hx-field">
+              <label for="hx-c-topic">I'm Interested In</label>
+              <select id="hx-c-topic">
+                <option value="General Enquiry">General Enquiry</option>
+                <option value="Bridal Jewellery">Bridal Jewellery</option>
+                <option value="Gold Jewellery">Gold Jewellery</option>
+                <option value="Diamond Jewellery">Diamond Jewellery</option>
+                <option value="Book a Store Visit">Book a Store Visit</option>
+                <option value="Custom Design">Custom Design</option>
+              </select>
+            </div>
+            <div class="hx-field">
+              <label for="hx-c-msg">Your Message</label>
+              <textarea id="hx-c-msg" placeholder="Tell us what you're looking for or your preferred visit time..."></textarea>
+            </div>
+            <button type="submit" class="hx-cbtn hx-cbtn--primary">Send via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Full-Width Live Google Maps Embed (Exact verified showroom pin) -->
+      <div class="hx-contact-map">
+        <iframe
+          title="Hidaya Jewellers Showroom Location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.7735116794897!2d72.85893141091911!3d19.28579464527726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7b119adc668df%3A0xd3f5389c9b0b216a!2sHIDAYA%20JEWELLERS!5e1!3m2!1sen!2sin!4v1797007910538!5m2!1sen!2sin"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+        <div class="hx-contact-map__bar">
+          <span>Near N.H. School, Mira Road (East), Thane-401107</span>
+          <a class="hx-cbtn hx-cbtn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=HIDAYA+JEWELLERS+Mira+Road+East+Thane+401107" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Links Footer inside Contact Us Page (?v=222) -->
+    <footer class="hx-about-footer" aria-label="Contact page quick links">
+      <div class="hx-about-footer__inner">
+        <div class="hx-about-footer__col">
+          <h3 class="hx-about-footer__title">Quick Links</h3>
+          <ul class="hx-about-footer__links">
+            <li><button type="button" class="footer-link-btn" onclick="document.getElementById('hx-contact-close')?.click(); window.scrollTo({top:0,behavior:'smooth'});">Home</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-open-about>About Us</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="gold">Gold</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="diamond">Diamond</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="necklaces">Necklaces</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="rings">Rings</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="earrings">Earrings</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bangles">Bangles</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bracelets">Bracelets</button></li>
+          </ul>
+        </div>
+
+        <div class="hx-about-footer__col">
+          <h3 class="hx-about-footer__title">Collections</h3>
+          <ul class="hx-about-footer__links">
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="necklaces">Necklaces</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="rings">Rings</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="earrings">Earrings</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bangles">Bangles</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bracelets">Bracelets</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="pendants">Pendants</button></li>
+          </ul>
+        </div>
+
+        <div class="hx-about-footer__col">
+          <h3 class="hx-about-footer__title">Customer Support</h3>
+          <ul class="hx-about-footer__links">
+            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-store-modal">Store Locator</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-appt-modal">Book an Appointment</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-open-contact>Contact Us</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-info="faq">FAQ</button></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </section>
 
   <!-- Crisp Lightbox Viewer for Catalogue Photos -->
   <div class="hx-cat-lightbox" id="hx-cat-lightbox" role="dialog" aria-modal="true" aria-label="Jewellery photograph viewer" hidden>
@@ -1339,13 +1534,9 @@
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
             <li><button type="button" class="footer-link-btn" data-hx-open-about>About Us</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="gold">Gold</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="diamond">Diamond</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="necklaces">Necklaces</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="rings">Rings</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="earrings">Earrings</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bangles">Bangles</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="bracelets">Bracelets</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-footer-cat="necklaces">Collections</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-open-blog>New Arrivals</button></li>
+            <li><button type="button" class="footer-link-btn" data-hx-focus-rate>Gold Rate</button></li>
           </ul>
         </div>
 
@@ -1362,13 +1553,12 @@
           </ul>
         </div>
 
-        <!-- Column 4: Customer Support (Exact 4 items) -->
+        <!-- Column 4: Customer Support (Exact 3 items) -->
         <div class="footer-col">
           <h3 class="footer-col__title">Customer Support</h3>
           <ul class="footer-links">
-            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-store-modal">Store Locator</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-switch="hx-appt-modal">Book an Appointment</button></li>
-            <li><button type="button" class="footer-link-btn" data-hx-info="contact">Contact Us</button></li>
+            <li><a href="#contact" class="footer-link-btn" data-hx-open-contact>Contact Us</a></li>
+            <li><a href="#contact" class="footer-link-btn" data-hx-open-contact>Book an Appointment</a></li>
             <li><button type="button" class="footer-link-btn" data-hx-info="faq">FAQ</button></li>
           </ul>
         </div>

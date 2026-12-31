@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7B3E36">
+  <title>Hidaya Jewellers — Owner Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css?v=7">
+</head>
+<body>
+  <main class="ha-shell">
+    <!-- Top Brand Header (used on Login; moves to Left Sidebar on Desktop Dashboard) -->
+    <header class="ha-brand" id="ha-top-brand">
+      <img src="/assets/images/hidaya-logo-rosegold.png" alt="Hidaya Jewellers" class="ha-brand__logo" decoding="async">
+      <span class="ha-brand__tag">Showroom Owner Panel</span>
+    </header>
+
+    <!-- Persistent Storage Notice (shown only on Render without DATABASE_URL) -->
+    <div id="ha-storage-warn" class="ha-banner ha-banner--warn" role="alert" hidden>
+      <strong>Important Notice:</strong> Connect a PostgreSQL database (<code>DATABASE_URL</code>) so saved rates and posts stay permanent after redeployments.
+    </div>
+
+    <!-- Loading View -->
+    <section id="ha-view-loading" class="ha-card ha-card--center" aria-live="polite">
+      <div class="ha-spinner" aria-hidden="true"></div>
+      <p class="ha-muted">Opening your dashboard&hellip;</p>
+    </section>
+
+    <!-- LOGIN VIEW -->
+    <section id="ha-view-login" class="ha-card ha-login-card" aria-labelledby="ha-login-title" hidden>
+      <div class="ha-card__head ha-center">
+        <h1 id="ha-login-title" class="ha-title">Welcome Back</h1>
+        <p class="ha-subtitle">Sign in to update today&rsquo;s gold rates or post new jewellery arrivals on your website.</p>
+      </div>
+
+      <div id="ha-login-alert" class="ha-banner" role="alert" hidden></div>
+
+      <form id="ha-login-form" class="ha-form" autocomplete="on" novalidate>
+        <div class="ha-field">
+          <label for="ha-login-user" class="ha-label">Username</label>
+          <input
+            type="text"
+            id="ha-login-user"
+            name="username"
+            class="ha-input"
+            autocomplete="username"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="Type your username"
+            required
+          >
+        </div>
+
+        <div class="ha-field">
+          <label for="ha-login-pass" class="ha-label">Password</label>
+          <div class="ha-pw-wrap">
+            <input
+              type="password"
+              id="ha-login-pass"
+              name="password"
+              class="ha-input ha-input--pw"
+              autocomplete="current-password"
+              placeholder="Type your password"
+              required
+            >
+            <button type="button" id="ha-toggle-login-pw" class="ha-pw-eye" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" id="ha-login-submit" class="ha-btn ha-btn--primary">
+          <span class="ha-btn__text">Sign In Safely</span>
+        </button>
+      </form>
+
+      <p class="ha-footnote">Private showroom panel &middot; Authorized owner only</p>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="ha-view-dashboard" class="ha-dash-layout" hidden>
+      <!-- Sidebar (Desktop) / Compact Top Header (Mobile) -->
+      <aside class="ha-sidebar">
+        <div class="ha-sidebar__brand">
+          <img src="/assets/images/hidaya-logo-rosegold.png" alt="Hidaya Jewellers" class="ha-sidebar__logo" decoding="async">
+          <span class="ha-sidebar__tag">Owner Panel</span>
+        </div>
+
+        <nav class="ha-tabs" role="tablist" aria-label="Dashboard sections">
+          <button type="button" role="tab" id="ha-tab-home" class="ha-tab is-active" aria-selected="true" aria-controls="ha-panel-home">
+            Home
+          </button>
+          <button type="button" role="tab" id="ha-tab-rates" class="ha-tab" aria-selected="false" aria-controls="ha-panel-rates">
+            Gold Rates
+          </button>
+          <button type="button" role="tab" id="ha-tab-blog" class="ha-tab" aria-selected="false" aria-controls="ha-panel-blog">
+            New Arrivals
+          </button>
+        </nav>
+
+        <div class="ha-sidebar__footer">
+          <a href="/" target="_blank" rel="noopener" class="ha-side-link">Open Website &#8599;</a>
+          <button type="button" id="ha-logout-btn" class="ha-pill-logout">Sign Out</button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="ha-main">
+        <!-- Compact Greeting Bar -->
+        <div class="ha-welcome-bar">
+          <div class="ha-welcome-bar__left">
+            <span class="ha-session-dot" aria-hidden="true"></span>
+            <div>
+              <div class="ha-welcome-greeting"><span id="ha-time-greeting">Welcome</span>, <strong id="ha-session-user">Owner</strong></div>
+              <div class="ha-welcome-sub" id="ha-today-label">Today</div>
+            </div>
+          </div>
+          <button type="button" class="ha-pill-logout ha-mobile-logout" id="ha-logout-btn-mobile">Sign Out</button>
+        </div>
+
+      <!-- ================= TAB 1: SIMPLE HOME OVERVIEW ================= -->
+      <div id="ha-panel-home" class="ha-stack" role="tabpanel" aria-labelledby="ha-tab-home">
+        <!-- Quick Overview Card -->
+        <article class="ha-card ha-hero-card">
+          <div class="ha-hero-card__label">Currently Showing on Website</div>
+          <div class="ha-summary-rates">
+            <div class="ha-summary-rate">
+              <span class="ha-summary-karat">24K</span>
+              <strong id="ha-home-24k">&mdash;</strong>
+            </div>
+            <div class="ha-summary-rate">
+              <span class="ha-summary-karat">22K</span>
+              <strong id="ha-home-22k">&mdash;</strong>
+            </div>
+            <div class="ha-summary-rate">
+              <span class="ha-summary-karat">18K</span>
+              <strong id="ha-home-18k">&mdash;</strong>
+            </div>
+          </div>
+          <p class="ha-summary-meta" id="ha-home-rate-meta">Loading latest update&hellip;</p>
+        </article>
+
+        <!-- Two Big Easy Action Cards -->
+        <div class="ha-action-grid">
+          <button type="button" class="ha-action-card" id="ha-go-rates">
+            <span class="ha-action-icon" aria-hidden="true">&#8377;</span>
+            <span class="ha-action-title">Update Gold Rates</span>
+            <span class="ha-action-desc">Change 24K, 22K &amp; 18K prices in 10 seconds</span>
+            <span class="ha-action-go">Open &rarr;</span>
+          </button>
+
+          <button type="button" class="ha-action-card ha-action-card--gold" id="ha-go-new-post">
+            <span class="ha-action-icon" aria-hidden="true">&#10022;</span>
+            <span class="ha-action-title">Add New Arrival</span>
+            <span class="ha-action-desc">Upload jewellery photos &amp; publish a story</span>
+            <span class="ha-action-go">Create Post &rarr;</span>
+          </button>
+        </div>
+
+        <!-- Quick Status Row -->
+        <div class="ha-stats-row">
+          <div class="ha-stat-box">
+            <strong id="ha-stat-published">0</strong>
+            <span>Live Articles</span>
+          </div>
+          <div class="ha-stat-box">
+            <strong id="ha-stat-drafts">0</strong>
+            <span>Saved Drafts</span>
+          </div>
+          <a href="/" target="_blank" rel="noopener" class="ha-stat-box ha-stat-box--link">
+            <strong>&#8599;</strong>
+            <span>Open Website</span>
+          </a>
+        </div>
+
+        <!-- Quick Guide + Account side-by-side on desktop -->
+        <div class="ha-home-bottom-grid">
+          <article class="ha-card ha-guide-card">
+            <h2 class="ha-title ha-title--sm">Quick Guide</h2>
+            <ol class="ha-guide-list">
+              <li>Tap <strong>Update Gold Rates</strong>, type the new numbers, and tap <strong>Save &amp; Update Website</strong>.</li>
+              <li>Tap <strong>Add New Arrival</strong> to upload photos straight from your phone camera or gallery.</li>
+              <li>Everything updates on your public website automatically &mdash; no coding needed.</li>
+            </ol>
+          </article>
+
+          <!-- Account / Change Password -->
+          <details class="ha-card ha-details" id="ha-pw-details">
+            <summary class="ha-details__summary">
+              <span class="ha-title ha-title--sm">Account &amp; Password</span>
+              <span class="ha-details__chev" aria-hidden="true">&#9662;</span>
+            </summary>
+
+            <div class="ha-details__body">
+              <p class="ha-subtitle ha-mb-sm">Keep your panel secure by updating your password anytime. It must be at least 10 characters.</p>
+              <div id="ha-pw-alert" class="ha-banner" role="alert" hidden></div>
+
+              <form id="ha-pw-form" class="ha-form" novalidate>
+                <div class="ha-field">
+                  <label for="ha-pw-current" class="ha-label">Current Password</label>
+                  <input type="password" id="ha-pw-current" class="ha-input" autocomplete="current-password" placeholder="Enter your current password" required>
+                </div>
+
+                <div class="ha-field">
+                  <label for="ha-pw-new" class="ha-label">New Password</label>
+                  <input type="password" id="ha-pw-new" class="ha-input" autocomplete="new-password" minlength="10" placeholder="At least 10 characters" required>
+                </div>
+
+                <div class="ha-field">
+                  <label for="ha-pw-confirm" class="ha-label">Type New Password Again</label>
+                  <input type="password" id="ha-pw-confirm" class="ha-input" autocomplete="new-password" minlength="10" placeholder="Confirm new password" required>
+                </div>
+
+                <button type="submit" id="ha-pw-submit" class="ha-btn ha-btn--secondary">
+                  <span class="ha-btn__text">Update Password</span>
+                </button>
+              </form>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- ================= TAB 2: GOLD RATES ================= -->
+      <div id="ha-panel-rates" class="ha-stack" role="tabpanel" aria-labelledby="ha-tab-rates" hidden>
+        <article class="ha-card">
+          <div class="ha-card__head">
+            <h1 id="ha-dash-title" class="ha-title">Update Gold Rates</h1>
+            <p class="ha-subtitle" id="ha-rate-meta">Enter today&rsquo;s price per gram and tap Save below.</p>
+          </div>
+
+          <div id="ha-rates-alert" class="ha-banner" role="alert" hidden></div>
+
+          <!-- Reference Market Rate Card (Nebula Metals API — never overwrites saved rates) -->
+          <div class="ha-market-card" id="ha-market-card" hidden>
+            <div class="ha-market-head">
+              <div>
+                <div class="ha-market-label">Live Market Rate <span id="ha-market-city">(Greater Mumbai)</span></div>
+                <div class="ha-market-sub" id="ha-market-date">Reference only &mdash; your saved rates stay primary</div>
+              </div>
+              <button type="button" id="ha-use-market-btn" class="ha-mini-btn">Use Market Rates</button>
+            </div>
+            <div class="ha-market-grid">
+              <div><span>24K</span><strong id="ha-mkt-24k">&mdash;</strong></div>
+              <div><span>22K</span><strong id="ha-mkt-22k">&mdash;</strong></div>
+              <div><span>18K</span><strong id="ha-mkt-18k">&mdash;</strong></div>
+            </div>
+          </div>
+
+          <form id="ha-rates-form" class="ha-form" novalidate>
+            <div class="ha-rate-field">
+              <label for="ha-rate-24k" class="ha-rate-label">
+                <span class="ha-karat">24K Pure Gold</span>
+                <span class="ha-unit">Price per gram</span>
+              </label>
+              <div class="ha-money-wrap">
+                <span class="ha-rupee" aria-hidden="true">&#8377;</span>
+                <input type="text" inputmode="decimal" pattern="[0-9.,]*" id="ha-rate-24k" name="gold24k" class="ha-input ha-input--money" placeholder="0.00" autocomplete="off" required>
+                <span class="ha-suffix" aria-hidden="true">/ gram</span>
+              </div>
+            </div>
+
+            <div class="ha-rate-field">
+              <label for="ha-rate-22k" class="ha-rate-label">
+                <span class="ha-karat">22K Jewellery Gold</span>
+                <span class="ha-unit">Price per gram</span>
+              </label>
+              <div class="ha-money-wrap">
+                <span class="ha-rupee" aria-hidden="true">&#8377;</span>
+                <input type="text" inputmode="decimal" pattern="[0-9.,]*" id="ha-rate-22k" name="gold22k" class="ha-input ha-input--money" placeholder="0.00" autocomplete="off" required>
+                <span class="ha-suffix" aria-hidden="true">/ gram</span>
+              </div>
+            </div>
+
+            <div class="ha-rate-field">
+              <label for="ha-rate-18k" class="ha-rate-label">
+                <span class="ha-karat">18K Gold</span>
+                <span class="ha-unit">Price per gram</span>
+              </label>
+              <div class="ha-money-wrap">
+                <span class="ha-rupee" aria-hidden="true">&#8377;</span>
+                <input type="text" inputmode="decimal" pattern="[0-9.,]*" id="ha-rate-18k" name="gold18k" class="ha-input ha-input--money" placeholder="0.00" autocomplete="off" required>
+                <span class="ha-suffix" aria-hidden="true">/ gram</span>
+              </div>
+            </div>
+
+            <button type="submit" id="ha-save-btn" class="ha-btn ha-btn--primary">
+              <span class="ha-btn__text">Save &amp; Update Website</span>
+            </button>
+          </form>
+
+          <!-- Website Strip Live Preview -->
+          <div class="ha-live-preview" aria-live="polite">
+            <span class="ha-live-preview__title">How It Appears on Your Website</span>
+            <div class="ha-website-bar-preview">
+              <span class="ha-wbp-title">Today&rsquo;s Gold Rate</span>
+              <div class="ha-wbp-rates">
+                <span>24K: <strong id="ha-live-24k">&mdash;</strong></span>
+                <span>22K: <strong id="ha-live-22k">&mdash;</strong></span>
+                <span>18K: <strong id="ha-live-18k">&mdash;</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <a href="/" class="ha-btn ha-btn--outline" target="_blank" rel="noopener">View Live Website &rarr;</a>
+        </article>
+      </div>
+
+      <!-- ================= TAB 3: NEW ARRIVALS BLOG ================= -->
+      <div id="ha-panel-blog" class="ha-stack" role="tabpanel" aria-labelledby="ha-tab-blog" hidden>
+        <!-- Top Card: Existing Website Photos (Always Visible — 1-Tap Pick!) -->
+        <article class="ha-card" id="ha-existing-top-card">
+          <div class="ha-card__head">
+            <h2 class="ha-title">Existing Website Photos</h2>
+            <p class="ha-subtitle">Tap any photo below to use it in your new story, or upload a new photo from your phone.</p>
+          </div>
+          <div class="ha-existing-grid" id="ha-existing-grid"></div>
+        </article>
+
+        <!-- Middle Card: Blog Editor (Always Open — No Extra Click!) -->
+        <article class="ha-card" id="ha-blog-editor-card">
+          <div class="ha-blog-head">
+            <div>
+              <h2 id="ha-blog-editor-title" class="ha-title ha-title--sm">Add New Arrival Blog</h2>
+              <p class="ha-subtitle">Follow the 3 simple steps below to publish live.</p>
+            </div>
+            <button type="button" id="ha-blog-cancel-btn" class="ha-btn-link">Reset Form</button>
+          </div>
+
+          <div id="ha-blog-form-alert" class="ha-banner" role="alert" hidden></div>
+
+          <form id="ha-blog-form" class="ha-form" novalidate>
+            <input type="hidden" id="ha-post-id" value="">
+
+            <!-- Step 1: Photos -->
+            <div class="ha-step-box">
+              <div class="ha-step-head">
+                <span class="ha-step-num">1</span>
+                <span class="ha-step-title">Selected Photos</span>
+              </div>
+
+              <div class="ha-field">
+                <label class="ha-label" for="ha-cover-input">Main Photo (tap a photo above or upload new)</label>
+                <label class="ha-upload-btn" for="ha-cover-input">
+                  <span>&#128247; Upload / Take Main Photo</span>
+                  <input type="file" id="ha-cover-input" accept="image/jpeg,image/png,image/webp" hidden>
+                </label>
+                <div id="ha-cover-preview" class="ha-cover-preview" hidden></div>
+              </div>
+
+              <div class="ha-field">
+                <label class="ha-label" for="ha-gallery-input">Extra Photos (optional)</label>
+                <label class="ha-upload-btn ha-upload-btn--soft" for="ha-gallery-input">
+                  <span>+ Add More Jewellery Photos</span>
+                  <input type="file" id="ha-gallery-input" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                </label>
+                <div id="ha-gallery-preview" class="ha-gallery-grid" hidden></div>
+              </div>
+            </div>
+
+            <!-- Step 2: Details & Story -->
+            <div class="ha-step-box">
+              <div class="ha-step-head">
+                <span class="ha-step-num">2</span>
+                <span class="ha-step-title">Write Title &amp; Details</span>
+              </div>
+
+              <div class="ha-field">
+                <label class="ha-label" for="ha-post-category">Collection / Metal Tag</label>
+                <select id="ha-post-category" class="ha-input">
+                  <option value="Gold">Gold</option>
+                  <option value="Rose Gold">Rose Gold</option>
+                  <option value="Diamond">Diamond</option>
+                  <option value="Bridal">Bridal</option>
+                  <option value="Necklaces">Necklaces</option>
+                  <option value="Rings">Rings</option>
+                  <option value="Earrings">Earrings</option>
+                  <option value="Bangles">Bangles</option>
+                  <option value="Bracelets">Bracelets</option>
+                  <option value="Sets">Sets</option>
+                </select>
+              </div>
+
+              <div class="ha-field">
+                <label for="ha-post-title" class="ha-label">Story Title *</label>
+                <input type="text" id="ha-post-title" class="ha-input" maxlength="160" placeholder="e.g. New Bridal Polki Necklace Set" required>
+              </div>
+
+              <div class="ha-field">
+                <label for="ha-post-desc" class="ha-label">Short Summary (1 sentence) *</label>
+                <textarea id="ha-post-desc" class="ha-input ha-textarea--sm" maxlength="400" rows="2" placeholder="e.g. Freshly crafted 22K gold bridal choker now available in our showroom." required></textarea>
+              </div>
+
+              <div class="ha-two-col">
+                <div class="ha-field">
+                  <label for="ha-post-product" class="ha-label">Jewellery Name (optional)</label>
+                  <input type="text" id="ha-post-product" class="ha-input" maxlength="120" placeholder="e.g. Maharani Haar">
+                </div>
+                <div class="ha-field">
+                  <label for="ha-post-date" class="ha-label">Date</label>
+                  <input type="date" id="ha-post-date" class="ha-input" required>
+                </div>
+              </div>
+
+              <div class="ha-field">
+                <div class="ha-editor-label-row">
+                  <label for="ha-post-content" class="ha-label">Full Description *</label>
+                  <button type="button" id="ha-preview-toggle" class="ha-btn-link">Preview</button>
+                </div>
+
+                <div class="ha-toolbar" aria-label="Formatting helpers">
+                  <button type="button" class="ha-tool-btn" data-insert="heading">+ Heading</button>
+                  <button type="button" class="ha-tool-btn" data-insert="list">+ Bullet Point</button>
+                  <button type="button" class="ha-tool-btn" data-insert="bold">Bold Text</button>
+                </div>
+
+                <textarea id="ha-post-content" class="ha-input ha-textarea" rows="6" placeholder="Write about this jewellery piece in simple words..." required></textarea>
+                <div id="ha-live-blog-preview" class="ha-article-preview" hidden></div>
+              </div>
+            </div>
+
+            <!-- Step 3: Publish -->
+            <div class="ha-step-box">
+              <div class="ha-step-head">
+                <span class="ha-step-num">3</span>
+                <span class="ha-step-title">Save or Publish</span>
+              </div>
+              <p class="ha-step-hint"><strong>Save Draft</strong> keeps it hidden until you are ready. <strong>Publish Now</strong> puts it live immediately.</p>
+              <div class="ha-btn-row">
+                <button type="button" id="ha-save-draft-btn" class="ha-btn ha-btn--outline ha-btn--mt0">
+                  <span class="ha-btn__text">Save Draft</span>
+                </button>
+                <button type="button" id="ha-publish-btn" class="ha-btn ha-btn--primary">
+                  <span class="ha-btn__text">Publish Now</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </article>
+
+        <!-- Bottom Card: Existing Published & Draft Stories -->
+        <article class="ha-card" id="ha-blog-list-card">
+          <div class="ha-blog-head">
+            <div>
+              <h2 class="ha-title ha-title--sm">Your Published &amp; Draft Stories</h2>
+              <p class="ha-subtitle">Edit, unpublish, or remove existing blog posts anytime.</p>
+            </div>
+          </div>
+
+          <div id="ha-blog-list-alert" class="ha-banner" role="alert" hidden></div>
+
+          <div id="ha-blog-list" class="ha-post-list" aria-live="polite">
+            <p class="ha-muted">Loading stories&hellip;</p>
+          </div>
+
+          <a href="/#new-arrivals" class="ha-btn ha-btn--outline" target="_blank" rel="noopener">View Public New Arrivals &rarr;</a>
+        </article>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin.js?v=6" defer></script>
+</body>
+</html>

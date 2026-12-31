@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
 """
-Hidaya Jewellers — Lightweight Local Server & Secure Nebula Gold Rate Proxy
-Uses Python standard library ONLY (zero external dependencies).
+Hidaya Jewellers — Lightweight Server, Secure Admin Gold Rate Backend
+& Nebula Metals Fallback Proxy.
 
-Run:
+Run locally:
     python server.py
 
-Reads NEBULA_API_KEY from local .env file or OS environment variable.
-Never exposes the API key to the browser, logs, or static files.
+Routes:
+    GET  /admin                     Private mobile-first Admin Panel UI
+    POST /api/admin/login           Authenticate admin (rate-limited, HttpOnly cookie)
+    POST /api/admin/logout          End session (auth + CSRF)
+    GET  /api/admin/session         Session & CSRF status
+    GET  /api/admin/gold-rates      Read saved manual gold rates (auth required)
+    POST /api/admin/gold-rates      Save manual gold rates permanently (auth + CSRF)
+    POST /api/admin/change-password Change admin password & revoke old sessions (auth + CSRF)
+    GET  /api/gold-rates            Public read-only rates (manual-first, Nebula fallback)
+    GET  /api/gold-rate             Legacy alias of /api/gold-rates
 """
 
 from __future__ import annotations
 
+import hmac
+import http.cookies
 import json
 import math
 import mimetypes
@@ -21,13 +31,23 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from admin_store import (
+    SESSION_TTL_SECONDS,
+    AdminStore,
+    LoginRateLimiter,
+    decode_and_validate_image,
+    sanitize_blog_payload,
+    validate_rates_payload,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 ENV_FILE = BASE_DIR / ".env"
 CACHE_FILE = BASE_DIR / ".gold_rate_cache.json"
+ADMIN_HTML_FILE = BASE_DIR / "admin.html"
 
 NEBULA_BASE_URL = "https://workspace.nebulaapi.com/gold_price"
 NEBULA_PARAMS = {
@@ -37,21 +57,48 @@ NEBULA_PARAMS = {
 }
 REQUEST_TIMEOUT_SEC = 10
 RETRY_COOLDOWN_SEC = 300  # Avoid burning API credits on repeated failures
+MAX_JSON_BODY_BYTES = 64 * 1024
+MAX_UPLOAD_BODY_BYTES = 8 * 1024 * 1024  # Allows ~5 MB image as base64 JSON
+SESSION_COOKIE_NAME = "hidaya_admin_session"
+
+DEFAULT_ALLOWED_ORIGINS = (
+    "https://hidaya-jewellers-1.onrender.com",
+    "https://hidaya-jewellers.onrender.com",
+)
+
+
+def get_allowed_origins() -> set[str]:
+    origins = {o.rstrip("/").lower() for o in DEFAULT_ALLOWED_ORIGINS}
+    extra = (os.environ.get("ALLOWED_ORIGINS") or "").strip()
+    if extra:
+        for item in extra.split(","):
+            cleaned = item.strip().rstrip("/").lower()
+            if cleaned:
+                origins.add(cleaned)
+    return origins
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Block direct HTTP access to sensitive local files
+# Block direct HTTP access to sensitive local files & backend code
 BLOCKED_NAMES = {
     ".env",
     ".env.local",
     ".env.example",
     ".gitignore",
     ".gold_rate_cache.json",
+    ".hidaya_admin.db",
+    ".hidaya_admin.db-wal",
+    ".hidaya_admin.db-shm",
     "server.py",
+    "admin_store.py",
+    "requirements.txt",
+    "render.yaml",
 }
 
 _cache_lock = threading.Lock()
 _last_attempt_ts = 0.0
+_admin_store: AdminStore | None = None
+_login_limiter = LoginRateLimiter()
 
 mimetypes.add_type("video/mp4", ".mp4")
 mimetypes.add_type("application/javascript", ".js")
@@ -83,6 +130,27 @@ def get_api_key() -> str:
     if not key or key.upper() in {"YOUR_SECRET_API_KEY", "REPLACE_ME"}:
         return ""
     return key
+
+
+def get_store() -> AdminStore:
+    global _admin_store
+    if _admin_store is None:
+        load_env_file(ENV_FILE)
+        _admin_store = AdminStore()
+        init_user = (os.environ.get("ADMIN_USERNAME") or "").strip()
+        init_pass = (os.environ.get("ADMIN_PASSWORD") or "").strip()
+        if init_user and init_pass:
+            seed_status = _admin_store.seed_initial_admin(init_user, init_pass)
+            if seed_status == "seeded":
+                print(f"Initial admin account created in {_admin_store.storage_mode} store.", flush=True)
+            elif seed_status == "already_exists":
+                print(f"Existing admin account preserved in {_admin_store.storage_mode} store.", flush=True)
+        elif not _admin_store.has_admin_user():
+            print(
+                "Note: Set ADMIN_USERNAME and ADMIN_PASSWORD environment variables to enable /admin login.",
+                flush=True,
+            )
+    return _admin_store
 
 
 def today_ist_str() -> str:
@@ -174,7 +242,7 @@ def fetch_nebula_rates(api_key: str) -> tuple[dict | None, str | None, str | Non
         headers={
             "x-api-key": api_key,
             "Accept": "application/json",
-            "User-Agent": "HidayaJewellersLocalProxy/1.0",
+            "User-Agent": "HidayaJewellersProxy/2.0",
         },
         method="GET",
     )
@@ -197,8 +265,8 @@ def fetch_nebula_rates(api_key: str) -> tuple[dict | None, str | None, str | Non
     return rates, provider_date, None
 
 
-def get_gold_rate_response(force_refresh: bool = False) -> dict:
-    """Thread-safe daily IST cache + graceful fallback."""
+def get_nebula_fallback_response(force_refresh: bool = False) -> dict:
+    """Thread-safe daily IST cache + graceful fallback (never overrides manual rates)."""
     global _last_attempt_ts
     today = today_ist_str()
 
@@ -207,12 +275,13 @@ def get_gold_rate_response(force_refresh: bool = False) -> dict:
         if cached and not force_refresh and cached.get("cache_date_ist") == today:
             return {
                 "status": "ok",
+                "source": "market_api",
                 "cached": True,
                 "city": cached.get("city", NEBULA_PARAMS["city"]),
                 "currency": "INR",
                 "unit": "gram",
                 "rates": cached["rates"],
-                "fetched_at": cached.get("fetched_at"),
+                "updated_at": cached.get("fetched_at"),
                 "provider_date": cached.get("provider_date"),
             }
 
@@ -221,18 +290,19 @@ def get_gold_rate_response(force_refresh: bool = False) -> dict:
             if cached:
                 return {
                     "status": "cached_fallback",
+                    "source": "market_api",
                     "reason": "missing_api_key",
                     "city": cached.get("city", NEBULA_PARAMS["city"]),
                     "currency": "INR",
                     "unit": "gram",
                     "rates": cached["rates"],
-                    "fetched_at": cached.get("fetched_at"),
+                    "updated_at": cached.get("fetched_at"),
                     "provider_date": cached.get("provider_date"),
                 }
             return {
                 "status": "unavailable",
+                "source": "none",
                 "reason": "missing_api_key",
-                "city": NEBULA_PARAMS["city"],
                 "currency": "INR",
                 "unit": "gram",
             }
@@ -242,18 +312,19 @@ def get_gold_rate_response(force_refresh: bool = False) -> dict:
             if cached:
                 return {
                     "status": "cached_fallback",
+                    "source": "market_api",
                     "reason": "cooldown",
                     "city": cached.get("city", NEBULA_PARAMS["city"]),
                     "currency": "INR",
                     "unit": "gram",
                     "rates": cached["rates"],
-                    "fetched_at": cached.get("fetched_at"),
+                    "updated_at": cached.get("fetched_at"),
                     "provider_date": cached.get("provider_date"),
                 }
             return {
                 "status": "unavailable",
+                "source": "none",
                 "reason": "temporarily_unavailable",
-                "city": NEBULA_PARAMS["city"],
                 "currency": "INR",
                 "unit": "gram",
             }
@@ -275,69 +346,566 @@ def get_gold_rate_response(force_refresh: bool = False) -> dict:
             write_cache(record)
             return {
                 "status": "ok",
+                "source": "market_api",
                 "cached": False,
                 "city": record["city"],
                 "currency": "INR",
                 "unit": "gram",
                 "rates": rates,
-                "fetched_at": fetched_at,
+                "updated_at": fetched_at,
                 "provider_date": provider_date,
             }
 
         if cached:
             return {
                 "status": "cached_fallback",
+                "source": "market_api",
                 "reason": err_code or "api_error",
                 "city": cached.get("city", NEBULA_PARAMS["city"]),
                 "currency": "INR",
                 "unit": "gram",
                 "rates": cached["rates"],
-                "fetched_at": cached.get("fetched_at"),
+                "updated_at": cached.get("fetched_at"),
                 "provider_date": cached.get("provider_date"),
             }
 
         return {
             "status": "unavailable",
+            "source": "none",
             "reason": err_code or "api_error",
-            "city": NEBULA_PARAMS["city"],
             "currency": "INR",
             "unit": "gram",
         }
+
+
+def get_public_gold_rates() -> dict:
+    """
+    Manual admin rates are ALWAYS the primary source.
+    Nebula Metals API is only consulted when NO manual rates have ever been saved.
+    Never exposes admin usernames, password hashes, session tokens, or API keys.
+    """
+    manual = get_store().get_manual_rates()
+    if manual and _is_valid_rates(manual.get("rates")):
+        return {
+            "status": "ok",
+            "source": "manual",
+            "currency": "INR",
+            "unit": "gram",
+            "rates": manual["rates"],
+            "updated_at": manual.get("updated_at"),
+        }
+    return get_nebula_fallback_response(force_refresh=False)
 
 
 class HidayaRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(BASE_DIR), **kwargs)
 
-    def _send_json(self, status_code: int, payload: dict) -> None:
+    def _client_ip(self) -> str:
+        xff = self.headers.get("X-Forwarded-For") or ""
+        if xff:
+            return xff.split(",")[0].strip()
+        return self.client_address[0] if self.client_address else "unknown"
+
+    def _is_secure_request(self) -> bool:
+        proto = (self.headers.get("X-Forwarded-Proto") or "").lower()
+        if proto == "https":
+            return True
+        if os.environ.get("RENDER") or os.environ.get("RENDER_SERVICE_ID"):
+            return True
+        return False
+
+    def _cors_origin(self) -> str | None:
+        origin = (self.headers.get("Origin") or "").strip().rstrip("/")
+        if not origin:
+            return None
+        origin_lc = origin.lower()
+        host = (self.headers.get("Host") or "").strip().lower()
+        parsed = urllib.parse.urlparse(origin_lc)
+        if parsed.netloc == host:
+            return origin
+        if origin_lc in get_allowed_origins():
+            return origin
+        return None
+
+    def _add_cors_headers(self) -> None:
+        allow_origin = self._cors_origin()
+        if allow_origin:
+            self.send_header("Access-Control-Allow-Origin", allow_origin)
+            self.send_header("Access-Control-Allow-Credentials", "true")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept, X-CSRF-Token")
+            self.send_header("Vary", "Origin")
+
+    def _add_security_headers(self, no_store: bool = False, deny_frame: bool = False) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "same-origin")
+        if deny_frame:
+            self.send_header("X-Frame-Options", "DENY")
+        if no_store:
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.send_header("Pragma", "no-cache")
+
+    def _send_json(
+        self,
+        status_code: int,
+        payload: dict,
+        extra_headers: list[tuple[str, str]] | None = None,
+    ) -> None:
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status_code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "no-store")
+        self._add_security_headers(no_store=True, deny_frame=True)
+        self._add_cors_headers()
+        if extra_headers:
+            for k, v in extra_headers:
+                self.send_header(k, v)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def _send_html_file(self, path: Path, no_store: bool = True, deny_frame: bool = True) -> None:
+        if not path.is_file():
+            self._send_json(404, {"error": "Not found"})
+            return
+        body = path.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self._add_security_headers(no_store=no_store, deny_frame=deny_frame)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _build_session_cookie(self, value: str, max_age: int) -> str:
+        parts = [
+            f"{SESSION_COOKIE_NAME}={value}",
+            "Path=/",
+            "HttpOnly",
+            "SameSite=Lax",
+            f"Max-Age={max_age}",
+        ]
+        if self._is_secure_request():
+            parts.append("Secure")
+        return "; ".join(parts)
+
+    def _get_session_token(self) -> str | None:
+        cookie_hdr = self.headers.get("Cookie")
+        if not cookie_hdr:
+            return None
+        jar = http.cookies.SimpleCookie()
+        try:
+            jar.load(cookie_hdr)
+        except http.cookies.CookieError:
+            return None
+        morsel = jar.get(SESSION_COOKIE_NAME)
+        return morsel.value if morsel else None
+
+    def _require_session(self) -> dict | None:
+        token = self._get_session_token()
+        session = get_store().get_session(token)
+        if not session:
+            self._send_json(401, {"error": "Authentication required. Please log in."})
+            return None
+        return session
+
+    def _check_origin(self) -> bool:
+        origin = (self.headers.get("Origin") or "").strip().rstrip("/")
+        if not origin:
+            return True
+        return self._cors_origin() is not None
+
+    def do_OPTIONS(self) -> None:
+        allow_origin = self._cors_origin()
+        if not allow_origin and self.headers.get("Origin"):
+            self._send_json(403, {"error": "Origin not allowed."})
+            return
+        self.send_response(204)
+        self._add_security_headers(no_store=True, deny_frame=True)
+        self._add_cors_headers()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _require_csrf(self, session: dict) -> bool:
+        if not self._check_origin():
+            self._send_json(403, {"error": "Cross-origin request blocked."})
+            return False
+        provided = (self.headers.get("X-CSRF-Token") or "").strip()
+        expected = session.get("csrf_token") or ""
+        if not provided or not expected or not hmac.compare_digest(provided, expected):
+            self._send_json(403, {"error": "Invalid security token. Please refresh the page."})
+            return False
+        return True
+
+    def _read_json_body(self, max_bytes: int = MAX_JSON_BODY_BYTES) -> dict | None:
+        raw_len = self.headers.get("Content-Length")
+        if not raw_len:
+            return {}
+        try:
+            length = int(raw_len)
+        except ValueError:
+            self._send_json(400, {"error": "Invalid Content-Length."})
+            return None
+        if length < 0 or length > max_bytes:
+            self._send_json(413, {"error": "Request body too large."})
+            return None
+        if length == 0:
+            return {}
+        raw = self.rfile.read(length)
+        try:
+            data = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._send_json(400, {"error": "Invalid JSON body."})
+            return None
+        if not isinstance(data, dict):
+            self._send_json(400, {"error": "Expected a JSON object."})
+            return None
+        return data
 
     def do_GET(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
         req_path = parsed.path
 
-        if req_path == "/api/gold-rate":
-            data = get_gold_rate_response(force_refresh=False)
+        # Dedicated mobile-first Admin Panel route
+        if req_path in ("/admin", "/admin/"):
+            self._send_html_file(ADMIN_HTML_FILE, no_store=True, deny_frame=True)
+            return
+
+        # Public read-only gold rate endpoints (manual-first, never leaks secrets)
+        if req_path in ("/api/gold-rates", "/api/gold-rate"):
+            data = get_public_gold_rates()
             code = 200 if data["status"] in ("ok", "cached_fallback") else 503
             self._send_json(code, data)
             return
 
-        # Protect local secrets, backend code, and cache from static access
+        # Public read-only blog posts (PUBLISHED ONLY — drafts never visible!)
+        if req_path == "/api/blog-posts":
+            posts = get_store().list_blog_posts(published_only=True)
+            self._send_json(200, {"status": "ok", "posts": posts})
+            return
+
+        if req_path.startswith("/api/blog-posts/"):
+            post_id = req_path[len("/api/blog-posts/"):].strip("/")
+            post = get_store().get_blog_post(post_id, published_only=True)
+            if not post:
+                self._send_json(404, {"error": "Article not found."})
+                return
+            self._send_json(200, {"status": "ok", "post": post})
+            return
+
+        # Public validated blog image serving (magic-byte checked on upload)
+        if req_path.startswith("/api/blog-images/"):
+            image_id = req_path[len("/api/blog-images/"):].strip("/")
+            found = get_store().get_blog_image(image_id)
+            if not found:
+                self._send_json(404, {"error": "Image not found."})
+                return
+            img_bytes, mime_type = found
+            self.send_response(200)
+            self.send_header("Content-Type", mime_type)
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self._add_cors_headers()
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            self.send_header("Content-Length", str(len(img_bytes)))
+            self.end_headers()
+            self.wfile.write(img_bytes)
+            return
+
+        # Admin list all blog posts (drafts + published, auth required)
+        if req_path == "/api/admin/blog-posts":
+            session = self._require_session()
+            if not session:
+                return
+            posts = get_store().list_blog_posts(published_only=False)
+            self._send_json(200, {"status": "ok", "posts": posts})
+            return
+
+        # Admin session check
+        if req_path == "/api/admin/session":
+            store = get_store()
+            token = self._get_session_token()
+            session = store.get_session(token)
+            if not session:
+                self._send_json(200, {
+                    "authenticated": False,
+                    "configured": store.has_admin_user(),
+                })
+                return
+            self._send_json(200, {
+                "authenticated": True,
+                "username": session["username"],
+                "csrf_token": session["csrf_token"],
+                "storage_mode": store.storage_mode,
+                "persistent_warning": store.persistent_warning,
+            })
+            return
+
+        # Admin read current rates (includes market reference rate separately!)
+        if req_path == "/api/admin/gold-rates":
+            session = self._require_session()
+            if not session:
+                return
+            store = get_store()
+            manual = store.get_manual_rates()
+            market = get_nebula_fallback_response(force_refresh=False)
+            market_rates = market.get("rates") if market and market.get("rates") else None
+            self._send_json(200, {
+                "status": "ok",
+                "source": "manual" if manual else (market.get("source") if market else "none"),
+                "rates": manual["rates"] if manual else market_rates,
+                "updated_at": manual.get("updated_at") if manual else (market.get("updated_at") if market else None),
+                "market_rates": market_rates,
+                "market_city": market.get("city", NEBULA_PARAMS["city"]) if market else NEBULA_PARAMS["city"],
+                "market_date": market.get("provider_date") if market else None,
+                "storage_mode": store.storage_mode,
+                "persistent_warning": store.persistent_warning,
+            })
+            return
+
+        # Protect local secrets, backend code, DB, and cache from static access
         basename = os.path.basename(urllib.parse.unquote(req_path)).lower()
-        if basename in BLOCKED_NAMES or basename.startswith(".env"):
+        if basename in BLOCKED_NAMES or basename.startswith(".env") or basename.endswith(".db"):
             self._send_json(403, {"error": "Forbidden"})
             return
 
         super().do_GET()
 
+    def do_POST(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = parsed.path
+
+        if req_path == "/api/admin/login":
+            if not self._check_origin():
+                self._send_json(403, {"error": "Cross-origin request blocked."})
+                return
+            ip = self._client_ip()
+            retry_after = _login_limiter.check_blocked(ip)
+            if retry_after > 0:
+                self._send_json(
+                    429,
+                    {
+                        "error": f"Too many failed attempts. Please wait {retry_after} seconds and try again.",
+                        "retry_after": retry_after,
+                    },
+                )
+                return
+
+            body = self._read_json_body()
+            if body is None:
+                return
+
+            store = get_store()
+            if not store.has_admin_user():
+                self._send_json(
+                    503,
+                    {"error": "Admin credentials are not configured yet on the server."},
+                )
+                return
+
+            username = str(body.get("username") or "").strip()
+            password = str(body.get("password") or "")
+            authed_user = store.authenticate_admin(username, password)
+            if not authed_user:
+                _login_limiter.record_failure(ip)
+                self._send_json(401, {"error": "Invalid username or password."})
+                return
+
+            _login_limiter.record_success(ip)
+            raw_token, csrf_token = store.create_session(authed_user)
+            cookie = self._build_session_cookie(raw_token, SESSION_TTL_SECONDS)
+            self._send_json(
+                200,
+                {
+                    "status": "ok",
+                    "username": authed_user,
+                    "csrf_token": csrf_token,
+                    "storage_mode": store.storage_mode,
+                    "persistent_warning": store.persistent_warning,
+                },
+                extra_headers=[("Set-Cookie", cookie)],
+            )
+            return
+
+        if req_path == "/api/admin/logout":
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            get_store().delete_session(self._get_session_token())
+            clear_cookie = self._build_session_cookie("", 0)
+            self._send_json(200, {"status": "ok"}, extra_headers=[("Set-Cookie", clear_cookie)])
+            return
+
+        if req_path == "/api/admin/gold-rates":
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            body = self._read_json_body()
+            if body is None:
+                return
+            rates, err = validate_rates_payload(body)
+            if err or not rates:
+                self._send_json(400, {"error": err or "Invalid gold rates."})
+                return
+            store = get_store()
+            saved = store.save_manual_rates(rates, session["username"])
+            self._send_json(
+                200,
+                {
+                    "status": "ok",
+                    "source": "manual",
+                    "rates": saved["rates"],
+                    "updated_at": saved["updated_at"],
+                    "storage_mode": store.storage_mode,
+                    "persistent_warning": store.persistent_warning,
+                },
+            )
+            return
+
+        if req_path == "/api/admin/change-password":
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            body = self._read_json_body()
+            if body is None:
+                return
+            current_pw = str(body.get("current_password") or "")
+            new_pw = str(body.get("new_password") or "")
+            confirm_pw = str(body.get("confirm_password") or "")
+            if confirm_pw and new_pw != confirm_pw:
+                self._send_json(400, {"error": "New password and confirmation do not match."})
+                return
+
+            store = get_store()
+            ok, msg = store.change_password(session["username"], current_pw, new_pw)
+            if not ok:
+                self._send_json(400, {"error": msg})
+                return
+
+            # Issue fresh session + CSRF token after revoking all old sessions
+            new_token, new_csrf = store.create_session(session["username"])
+            cookie = self._build_session_cookie(new_token, SESSION_TTL_SECONDS)
+            self._send_json(
+                200,
+                {
+                    "status": "ok",
+                    "message": msg,
+                    "csrf_token": new_csrf,
+                },
+                extra_headers=[("Set-Cookie", cookie)],
+            )
+            return
+
+        if req_path == "/api/admin/blog-images":
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            body = self._read_json_body(max_bytes=MAX_UPLOAD_BODY_BYTES)
+            if body is None:
+                return
+            raw_bytes, mime_type, err = decode_and_validate_image(body.get("data"))
+            if err or not raw_bytes or not mime_type:
+                self._send_json(400, {"error": err or "Invalid image."})
+                return
+            saved = get_store().save_blog_image(raw_bytes, mime_type)
+            self._send_json(201, {"status": "ok", "image": saved})
+            return
+
+        if req_path == "/api/admin/blog-posts":
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            body = self._read_json_body()
+            if body is None:
+                return
+            clean, err = sanitize_blog_payload(body)
+            if err or not clean:
+                self._send_json(400, {"error": err or "Invalid blog post."})
+                return
+            post = get_store().create_blog_post(clean)
+            self._send_json(201, {"status": "ok", "post": post})
+            return
+
+        if req_path.startswith("/api/admin/blog-posts/") and req_path.endswith("/status"):
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            post_id = req_path[len("/api/admin/blog-posts/"):-len("/status")].strip("/")
+            body = self._read_json_body()
+            if body is None:
+                return
+            status = str(body.get("status") or "").strip().lower()
+            if status not in ("draft", "published"):
+                self._send_json(400, {"error": "Status must be 'draft' or 'published'."})
+                return
+            post = get_store().set_blog_post_status(post_id, status)
+            if not post:
+                self._send_json(404, {"error": "Blog post not found."})
+                return
+            self._send_json(200, {"status": "ok", "post": post})
+            return
+
+        self._send_json(404, {"error": "Not found"})
+
+    def do_PUT(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = parsed.path
+
+        if req_path.startswith("/api/admin/blog-posts/"):
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            post_id = req_path[len("/api/admin/blog-posts/"):].strip("/")
+            body = self._read_json_body()
+            if body is None:
+                return
+            clean, err = sanitize_blog_payload(body)
+            if err or not clean:
+                self._send_json(400, {"error": err or "Invalid blog post."})
+                return
+            post = get_store().update_blog_post(post_id, clean)
+            if not post:
+                self._send_json(404, {"error": "Blog post not found."})
+                return
+            self._send_json(200, {"status": "ok", "post": post})
+            return
+
+        self._send_json(404, {"error": "Not found"})
+
+    def do_DELETE(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = parsed.path
+
+        if req_path.startswith("/api/admin/blog-posts/"):
+            session = self._require_session()
+            if not session:
+                return
+            if not self._require_csrf(session):
+                return
+            post_id = req_path[len("/api/admin/blog-posts/"):].strip("/")
+            deleted = get_store().delete_blog_post(post_id)
+            if not deleted:
+                self._send_json(404, {"error": "Blog post not found."})
+                return
+            self._send_json(200, {"status": "ok"})
+            return
+
+        self._send_json(404, {"error": "Not found"})
+
     def log_message(self, format: str, *args) -> None:
-        # Never log secrets; keep output clean and concise
+        # Never log credentials, cookies, or secrets
         print(f"[{datetime.now(IST).strftime('%H:%M:%S')}] {format % args}", flush=True)
 
 
@@ -345,12 +913,12 @@ def main() -> None:
     port = int(os.environ.get("PORT", "8000"))
     host = "0.0.0.0"
 
-    # Attempt one warm-up fetch on startup (silently respects cache & missing key)
-    startup_status = get_gold_rate_response(force_refresh=False).get("status")
+    store = get_store()
+    startup_data = get_public_gold_rates()
     print(f"Hidaya Jewellers server starting at http://localhost:{port}/")
-    print(f"Gold rate status on startup: {startup_status}")
-    if startup_status == "unavailable" and not get_api_key():
-        print("Note: Create a .env file with NEBULA_API_KEY=<your_key> to enable live Greater Mumbai rates.")
+    print(f"Admin panel available at http://localhost:{port}/admin")
+    print(f"Storage mode: {store.storage_mode}")
+    print(f"Gold rate status on startup: {startup_data.get('status')} (source: {startup_data.get('source')})")
 
     server = ThreadingHTTPServer((host, port), HidayaRequestHandler)
     try:

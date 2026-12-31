@@ -3551,10 +3551,13 @@
 })();
 
 // ==========================================================================
-// ?v=153: Live Daily Gold Rate Bar (reads ONLY local /api/gold-rate proxy)
-// Clean display only — no visible timestamps or status text
+// ?v=242: Live Gold Rate Bar (reads admin-managed /api/gold-rates, no-store)
+// Auto-refreshes every 30s while tab is visible + on focus/visibilitychange
 // ==========================================================================
 (function initGoldRateBar() {
+  const POLL_INTERVAL_MS = 30000;
+  let pollTimer = 0;
+
   const formatINR = (num) => {
     const n = Number(num);
     if (!Number.isFinite(n) || n <= 0) return "\u2014";
@@ -3575,7 +3578,11 @@
       el18.textContent = "\u2014";
     };
 
-    fetch("/api/gold-rate", { headers: { Accept: "application/json" } })
+    const apiBase = (window.HIDAYA_API_BASE || "").replace(/\/+$/, "");
+    fetch(`${apiBase}/api/gold-rates`, {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+    })
       .then((res) => res.json())
       .then((data) => {
         if (!data || !data.rates || data.status === "unavailable") {
@@ -3597,10 +3604,25 @@
       .catch(setUnavailable);
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadRate);
-  } else {
+  const startPolling = () => {
     loadRate();
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadRate();
+      }
+    }, POLL_INTERVAL_MS);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadRate();
+    });
+    window.addEventListener("focus", loadRate);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startPolling);
+  } else {
+    startPolling();
   }
 })();
 

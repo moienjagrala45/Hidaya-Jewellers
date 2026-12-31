@@ -1,0 +1,499 @@
+/* ==========================================================================
+   HIDAYA JEWELLERS — TWO-FONT LUXURY SYSTEM & PBR CHAPTER HEADINGS (?v=246)
+   EXACTLY TWO FONTS SITEWIDE:
+     1. Capital / Uppercase Display: "Cinzel" (400 normal for COLLECTIONS, 700 bold for all others)
+     2. Small Letters / Lowercase / Body: "Cormorant Garamond" Italic (500/600/700)
+   - Generously enlarged sizes across the entire site (no tiny text)
+   - Removed top eyebrow words (Necklaces / Earrings / Rings / Bracelets)
+   - Upgraded one-line heading ornaments with sculpted PBR gold / rose-gold bevels
+   ========================================================================== */
+
+:root {
+  --hx-font-caps: "Cinzel", Georgia, serif;
+  --hx-font-small: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+}
+
+/* 1. SMALL LETTERS / BODY / DESCRIPTIONS / DROPDOWNS -> Cormorant Garamond Italic */
+html,
+body,
+p,
+li,
+dd,
+dt,
+figcaption,
+label,
+input,
+select,
+textarea,
+.footer-brand__note,
+.footer-contact-line,
+.footer-links a,
+.footer-link-btn,
+.piece-modal__desc,
+.piece-modal__metal,
+.hx-about-copy > p,
+.hx-contact-lead,
+.hx-contact-info-item span,
+.hx-contact-info-item a,
+.hx-dd-preview__desc,
+.hxg-corner__label,
+.mini-fan-card span {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+}
+
+/* Enlarged upright sizing sitewide (?v=257) */
+body,
+p,
+.hx-about-copy > p,
+.footer-brand__note,
+.piece-modal__desc,
+.hx-contact-lead,
+.hx-contact-info-item span,
+.hx-contact-info-item a,
+.hx-dd-preview__desc {
+  font-size: max(26px, 1.58rem) !important;
+  line-height: 1.5 !important;
+}
+
+.footer-links a,
+.footer-link-btn {
+  font-size: 26px !important;
+  line-height: 1.48 !important;
+}
+
+.hxg-corner__label {
+  font-size: clamp(26px, 2.1vw, 31px) !important;
+  letter-spacing: 0.03em !important;
+}
+
+/* 2. CAPITAL / UPPERCASE DISPLAY -> Cinzel (Bold 700, bigger & crisp) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.footer-col__title,
+.piece-modal__title,
+.hx-cat-tab,
+.hx-col-page__back,
+.hx-col-page__appt,
+.hx-col-page__cta,
+.hx-contact-back,
+.hx-contact-appt,
+.hx-cbtn,
+.hx-dd-preview__title,
+.hx-dd-preview__cta,
+#site-header .hx-mega-dd--vertical .hx-mega-dd__link {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+
+.footer-col__title {
+  font-size: 20px !important;
+  letter-spacing: 0.07em !important;
+}
+
+/* 3. TOP NAV BAR:
+      - ABOUT US, NEW ARRIVALS, GOLD RATE -> Cinzel 700 BOLD UPPERCASE
+      - COLLECTIONS -> Cinzel 400 NORMAL UPPERCASE */
+#site-header .hx-topnav__trigger,
+#site-header .hx-topnav__trigger span {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: clamp(16.5px, 1.22vw, 18.5px) !important;
+  letter-spacing: 0.055em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  color: #4E221B !important;
+}
+
+#site-header .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger,
+#site-header .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger span {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: clamp(16.5px, 1.22vw, 18.5px) !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+/* Dropdown category items & preview CTA */
+#site-header .hx-mega-dd--vertical .hx-mega-dd__link {
+  font-size: 16.5px !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* Book an Appointment + Today's Gold Rate & Numbers (bigger Cinzel 700) */
+#site-header #hx-appt-open.hx-hdr-appt--wine,
+#site-header #hx-appt-open.hx-hdr-appt--wine span {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 17px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  white-space: nowrap !important;
+}
+
+#hx-gold-rate-bar .hx-gold-bar__title,
+#hx-gold-rate-bar .hx-gold-bar__karat,
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  font-size: 17px !important;
+  letter-spacing: 0.04em !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  white-space: nowrap !important;
+}
+
+/* KILL EVERY enlarged/bold ::first-letter highlight across the ENTIRE site (?v=248) */
+*::first-letter,
+#site-header .hx-topnav--ornate .hx-topnav__item[data-hx-dd] > .hx-topnav__trigger > span::first-letter,
+#site-header .hx-mega-dd--vertical .hx-mega-dd__link::first-letter,
+.hx-col-page__tabs .hx-cat-tab::first-letter,
+.strip-chapter .strip-chapter__title::first-letter,
+.strip-chapter .strip-chapter__heading::first-letter,
+#row-necklaces .strip-chapter__title::first-letter,
+#exp-earrings .strip-chapter__title::first-letter,
+#exp-rings .strip-chapter__title::first-letter,
+#exp-bracelets .strip-chapter__title::first-letter,
+#site-footer .footer-col__title::first-letter,
+#site-footer .footer-col .footer-link-btn::first-letter,
+#site-footer .footer-col a::first-letter,
+#site-footer .footer-col:nth-child(3) .footer-link-btn::first-letter,
+.hx-about-title::first-letter,
+.hx-contact-title::first-letter {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  font-style: inherit !important;
+  font-size: inherit !important;
+  text-transform: inherit !important;
+  letter-spacing: inherit !important;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+  margin-right: 0 !important;
+  color: inherit !important;
+}
+
+/* ==========================================================================
+   4. UPCOMING CHAPTER HEADINGS — NO TOP EYEBROW + SCULPTED PBR ORNAMENT
+      - Rose-gold pages (#row-necklaces, #exp-rings): PBR GOLDEN text & bevel
+      - Golden pages (#exp-earrings, #exp-bracelets): PBR ROSE-GOLD text & bevel
+   ========================================================================== */
+.strip-chapter {
+  text-align: center;
+}
+
+/* Remove the category eyebrow word from top of Necklaces / Earrings / Rings / Bracelets */
+.strip-chapter .split-eyebrow,
+#row-necklaces .split-eyebrow,
+#exp-earrings .split-eyebrow,
+#exp-rings .split-eyebrow,
+#exp-bracelets .split-eyebrow {
+  display: none !important;
+}
+
+.strip-chapter .strip-chapter__head {
+  position: relative !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.25rem !important;
+  width: auto !important;
+  max-width: 96% !important;
+  margin: 0 auto 2rem !important;
+  padding: 0.2rem 1.2rem 0.95rem !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  text-align: center !important;
+}
+
+/* Sculpted PBR Metallic Specular Beam beneath heading */
+.strip-chapter .strip-chapter__head::after {
+  content: "";
+  display: block;
+  width: min(460px, 84%);
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(216, 164, 78, 0.5) 18%,
+    #FFF4CE 42%,
+    #D8A44E 50%,
+    #FFF4CE 58%,
+    rgba(216, 164, 78, 0.5) 82%,
+    transparent 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 250, 232, 0.6),
+    0 6px 18px rgba(216, 164, 78, 0.42);
+}
+
+/* Sculpted PBR Beveled Diamond Gem centerpiece overlapping the beam */
+.strip-chapter .strip-chapter__head::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.56rem;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #FFFDF4 0%, #F7D890 48%, #B8802E 100%);
+  border: 1px solid rgba(255, 248, 224, 0.95);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(124, 78, 22, 0.45),
+    0 0 14px rgba(247, 216, 144, 0.72),
+    0 4px 10px rgba(42, 14, 10, 0.35);
+}
+
+/* ONE-LINE two-font headline */
+.hx-classic-slogan,
+#row-necklaces #exp-necklaces-title.hx-classic-slogan,
+#exp-earrings #exp-earrings-title.hx-classic-slogan,
+#hx-about-heading.hx-classic-slogan--dark,
+#hx-contact-heading.hx-classic-slogan--dark {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: baseline !important;
+  justify-content: center !important;
+  gap: 0.3em !important;
+  white-space: nowrap !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+/* Small-letter lead line -> Bigger, clean & UPRIGHT Playfair Display (?v=256) */
+.hx-classic-slogan .hx-slogan-lead {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  line-height: 1.08 !important;
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem) !important;
+  color: #FCEBC0 !important;
+}
+
+/* Back to crisp UPPERCASE Cinzel 700 for key slogans (FOREVER KEPT, THE ROOM, etc.) */
+.hx-classic-slogan .hx-slogan-key {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.08 !important;
+  font-size: clamp(1.85rem, 3.6vw, 3.15rem) !important;
+  background: linear-gradient(180deg, #FFFDF4 0%, #F7DAA0 46%, #D39A42 74%, #FBE6B4 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 6px rgba(42, 12, 10, 0.28));
+}
+
+/* Exact inline champagne-gold "ROOM" ligature artwork matching user reference (?v=249) */
+.hx-classic-slogan .hx-slogan-key.hx-slogan-key--room {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 0.22em !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: initial !important;
+  filter: none !important;
+}
+
+#row-necklaces #exp-necklaces-title .hx-room-the,
+.hx-classic-slogan .hx-room-the {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1 !important;
+  font-size: clamp(1.85rem, 3.6vw, 3.15rem) !important;
+  background: linear-gradient(180deg, #FFFDF4 0%, #F7DAA0 46%, #D39A42 74%, #FBE6B4 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 2px 6px rgba(42, 12, 10, 0.28));
+}
+
+.hx-room-inline-img {
+  display: inline-block !important;
+  height: 0.94em !important;
+  width: auto !important;
+  transform: translateY(0.18em) !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 2px 6px rgba(42, 12, 10, 0.28));
+}
+
+/* GOLDEN pages (#exp-earrings, #exp-bracelets, About, Contact) -> PBR ROSE GOLD */
+#exp-earrings .strip-chapter__head::after,
+#exp-bracelets .strip-chapter__head::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(143, 74, 62, 0.45) 18%,
+    #C98276 42%,
+    #6E332C 50%,
+    #C98276 58%,
+    rgba(143, 74, 62, 0.45) 82%,
+    transparent 100%
+  ) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 232, 224, 0.65),
+    0 5px 14px rgba(110, 51, 44, 0.28) !important;
+}
+
+#exp-earrings .strip-chapter__head::before,
+#exp-bracelets .strip-chapter__head::before {
+  background: linear-gradient(135deg, #F2CFC8 0%, #B86F63 48%, #5B241E 100%) !important;
+  border-color: rgba(255, 236, 230, 0.9) !important;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 240, 235, 0.85),
+    inset 0 -1px 2px rgba(58, 20, 16, 0.5),
+    0 0 12px rgba(143, 74, 62, 0.45),
+    0 3px 8px rgba(58, 20, 16, 0.28) !important;
+}
+
+#exp-earrings .hx-slogan-lead,
+#exp-bracelets .hx-slogan-lead,
+.hx-classic-slogan--dark .hx-slogan-lead {
+  color: #6B342C !important;
+}
+
+#exp-earrings .hx-slogan-key,
+#exp-bracelets .hx-slogan-key,
+.hx-classic-slogan--dark .hx-slogan-key {
+  background: linear-gradient(180deg, #B86F63 0%, #7B3A31 48%, #471C17 78%, #A2584D 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 1px 2px rgba(78, 34, 27, 0.16));
+}
+
+@media (max-width: 560px) {
+  .hx-classic-slogan,
+  #row-necklaces #exp-necklaces-title.hx-classic-slogan,
+  #exp-earrings #exp-earrings-title.hx-classic-slogan,
+  #hx-about-heading.hx-classic-slogan--dark,
+  #hx-contact-heading.hx-classic-slogan--dark {
+    flex-wrap: wrap !important;
+    white-space: normal !important;
+  }
+}
+
+/* Grounded PBR metallic underline + beveled diamond gem for ALL full-word CAPS headings (?v=250) */
+.hx-classic-slogan--dark {
+  position: relative !important;
+  padding-bottom: 1.35rem !important;
+}
+
+.hx-classic-slogan--dark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.45rem;
+  width: min(380px, 86%);
+  height: 2.5px;
+  border-radius: 99px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(143, 74, 62, 0.42) 18%,
+    #C98276 42%,
+    #6E332C 50%,
+    #C98276 58%,
+    rgba(143, 74, 62, 0.42) 82%,
+    transparent 100%
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 232, 224, 0.65),
+    0 4px 12px rgba(110, 51, 44, 0.24);
+}
+
+.hx-classic-slogan--dark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.14rem;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #F2CFC8 0%, #B86F63 48%, #5B241E 100%);
+  border: 1px solid rgba(255, 236, 230, 0.9);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 240, 235, 0.85),
+    0 2px 6px rgba(58, 20, 16, 0.28);
+}
+
+/* Clean, regal Playfair Display 700 (replaced flowing Cinzel Decorative!) (?v=255) */
+.hx-classic-slogan .hx-slogan-key,
+#exp-earrings .hx-slogan-key,
+#exp-rings .hx-slogan-key,
+#exp-bracelets .hx-slogan-key,
+.hx-classic-slogan--dark .hx-slogan-key,
+#row-necklaces #exp-necklaces-title .hx-room-the,
+.hx-classic-slogan .hx-room-the {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.05 !important;
+  font-size: clamp(2.05rem, 3.8vw, 3.35rem) !important;
+}
+
+/* Guarantee ZERO italic on all lowercase/small words sitewide (?v=256) */
+em,
+i,
+p,
+span,
+a,
+button,
+li,
+label,
+.hx-slogan-lead,
+.hx-faq-a,
+.hx-faq-lead,
+.hx-article__lead {
+  font-style: normal !important;
+}
+
+/* Underline only on hover / open / current page in nav */
+#site-header .hx-topnav__trigger::after {
+  transform: scaleX(0) !important;
+  opacity: 0 !important;
+}
+
+#site-header .hx-topnav__trigger:hover::after,
+#site-header .hx-topnav__trigger:focus-visible::after,
+#site-header .hx-topnav__item.is-open > .hx-topnav__trigger::after,
+#site-header .hx-topnav__trigger[aria-current="page"]::after {
+  transform: scaleX(1) !important;
+  opacity: 1 !important;
+}

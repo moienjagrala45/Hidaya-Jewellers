@@ -1,0 +1,412 @@
+/* ==========================================================================
+   HIDAYA JEWELLERS — PBR-ANIMATED FAQ PAGE (faq-page.css, ?v=1)
+   Palette: muted rose gold · brushed champagne gold · warm ivory
+   Features:
+     - Live cursor specular hotspot (--mx, --my) on brushed PBR accordion cards
+     - Smooth 0fr -> 1fr morphing height reveal + diagonal gold sheen sweep
+     - Rotating beveled jewel diamond indicator on expand
+     - Clean category filter pills + direct WhatsApp / Contact CTAs
+   ========================================================================== */
+
+.hx-faq-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 985;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(246, 218, 174, 0.52) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 50% at 88% 8%, rgba(212, 148, 134, 0.36) 0%, transparent 65%),
+    linear-gradient(165deg, #FCF6EB 0%, #F5E5DA 52%, #FAF0E6 100%);
+  color: #3D1C18;
+}
+
+.hx-faq-overlay[hidden] {
+  display: none !important;
+}
+
+.hx-faq-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px clamp(16px, 4vw, 42px);
+  background: rgba(252, 246, 235, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid rgba(186, 138, 64, 0.44);
+}
+
+.hx-faq-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(143, 74, 62, 0.38);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF2E6 100%);
+  color: #5C2822 !important;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.hx-faq-back:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(78, 34, 27, 0.14);
+}
+
+.hx-faq-brand-tag {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7B3E36;
+}
+
+.hx-faq-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 52px) clamp(16px, 4vw, 32px) 72px;
+}
+
+/* Sculpted Hero Header */
+.hx-faq-hero {
+  position: relative;
+  text-align: center;
+  margin-bottom: 28px;
+  padding: clamp(24px, 4vw, 38px) clamp(18px, 4vw, 36px) clamp(26px, 4vw, 40px);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(255, 240, 206, 0.24), transparent 72%),
+    repeating-linear-gradient(
+      95deg,
+      rgba(255, 242, 228, 0.035) 0px,
+      rgba(255, 242, 228, 0.035) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(148deg, #985248 0%, #6F322B 58%, #52201A 100%);
+  border: 1.5px solid rgba(238, 198, 132, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 212, 0.45),
+    0 20px 44px rgba(68, 26, 20, 0.26);
+}
+
+.hx-faq-eyebrow {
+  display: inline-block;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #F4D289;
+  margin-bottom: 8px;
+}
+
+.hx-faq-title {
+  margin: 0 0 10px;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.8rem, 4vw, 2.7rem) !important;
+  font-weight: 700 !important;
+  color: #FFF6DE !important;
+  line-height: 1.18;
+}
+
+.hx-faq-lead {
+  margin: 0 auto;
+  max-width: 600px;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(1.18rem, 2.2vw, 1.38rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.48;
+  color: rgba(255, 244, 224, 0.92) !important;
+}
+
+/* Category Filter Pills */
+.hx-faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.hx-faq-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1.25px solid rgba(164, 96, 84, 0.36);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9EEE6 100%);
+  color: #5C2822;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 180ms ease, background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+.hx-faq-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(164, 96, 84, 0.65);
+}
+
+.hx-faq-pill.is-active {
+  background: linear-gradient(145deg, #9C5348 0%, #6D3028 100%);
+  color: #FCEBC0;
+  border-color: rgba(232, 194, 122, 0.72);
+  box-shadow: 0 6px 16px rgba(78, 34, 27, 0.24);
+}
+
+/* PBR Accordion List */
+.hx-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hx-faq-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  /* Brushed Champagne-Ivory PBR surface with live cursor specular hotspot */
+  background:
+    radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 20%),
+      rgba(255, 240, 202, 0.55) 0%,
+      rgba(226, 178, 152, 0.14) 45%,
+      transparent 76%
+    ),
+    repeating-linear-gradient(
+      96deg,
+      rgba(164, 118, 62, 0.025) 0px,
+      rgba(164, 118, 62, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #FFFDFA 0%, #FBF0E6 100%);
+  border: 1.25px solid rgba(176, 118, 86, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 10px 26px rgba(78, 34, 27, 0.09);
+  transition: border-color 240ms ease, box-shadow 260ms ease, transform 220ms ease;
+}
+
+.hx-faq-item:hover {
+  border-color: rgba(186, 132, 68, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 14px 32px rgba(78, 34, 27, 0.14);
+}
+
+.hx-faq-item.is-open {
+  border-color: rgba(196, 144, 68, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 236, 0.95),
+    0 18px 36px rgba(78, 34, 27, 0.18);
+}
+
+/* Diagonal gold sheen sweep when a question opens */
+.hx-faq-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 236, 190, 0.38) 50%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.hx-faq-item.is-open::after {
+  animation: hxFaqSheen 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hxFaqSheen {
+  0% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+.hx-faq-q {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 19px 22px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #4E221B;
+}
+
+.hx-faq-q__text {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: clamp(1.18rem, 2.2vw, 1.38rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.35;
+  color: #4E221B !important;
+}
+
+/* Sculpted Beveled Diamond Jewel Toggle Icon */
+.hx-faq-gem {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hx-faq-gem::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  transform: rotate(45deg);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #FCEBC0 0%, #D9A44E 55%, #A57128 100%);
+  border: 1px solid rgba(255, 248, 224, 0.9);
+  box-shadow: 0 3px 10px rgba(124, 72, 24, 0.28);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), background 260ms ease;
+}
+
+.hx-faq-gem::after {
+  content: "+";
+  position: relative;
+  z-index: 1;
+  font-family: "Lato", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: #4A1F19;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-faq-item.is-open .hx-faq-gem::before {
+  transform: rotate(135deg);
+  background: linear-gradient(135deg, #B86F63 0%, #7B3A31 55%, #4A1E19 100%);
+}
+
+.hx-faq-item.is-open .hx-faq-gem::after {
+  transform: rotate(45deg);
+  color: #FCEBC0;
+}
+
+/* Smooth Morphing Height Reveal */
+.hx-faq-a-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-faq-item.is-open .hx-faq-a-wrap {
+  grid-template-rows: 1fr;
+}
+
+.hx-faq-a-inner {
+  overflow: hidden;
+}
+
+.hx-faq-a {
+  margin: 0;
+  padding: 0 22px 22px;
+  border-top: 1px solid rgba(186, 138, 64, 0.22);
+  padding-top: 14px;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: clamp(1.34rem, 2.1vw, 1.5rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.58;
+  color: #5C352E !important;
+}
+
+/* Bottom Still Have Questions Card */
+.hx-faq-cta {
+  margin-top: 32px;
+  padding: 26px 24px;
+  border-radius: 20px;
+  text-align: center;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F7E8D8 100%);
+  border: 1.25px solid rgba(186, 138, 64, 0.45);
+  box-shadow: 0 12px 30px rgba(78, 34, 27, 0.1);
+}
+
+.hx-faq-cta h2 {
+  margin: 0 0 6px;
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #5C2822 !important;
+}
+
+.hx-faq-cta p {
+  margin: 0 0 18px;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-size: 1.2rem !important;
+  color: #6B4740 !important;
+}
+
+.hx-faq-cta__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hx-faq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.hx-faq-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.hx-faq-btn--rose {
+  background: linear-gradient(145deg, #9B544A 0%, #6D3028 100%);
+  color: #FCEBC0 !important;
+  border: 1.5px solid rgba(232, 194, 122, 0.65);
+}
+
+.hx-faq-btn--gold {
+  background: linear-gradient(135deg, #F5DC9C 0%, #D4A14B 100%);
+  color: #4A1F19 !important;
+  border: 1px solid rgba(164, 114, 48, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hx-faq-a-wrap,
+  .hx-faq-gem::before,
+  .hx-faq-gem::after,
+  .hx-faq-item.is-open::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

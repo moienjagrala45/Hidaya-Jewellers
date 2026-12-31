@@ -1,0 +1,145 @@
+/* ==========================================================================
+   HIDAYA JEWELLERS — RECORDING AUDIT FIXES (audit-fixes.css, ?v=219)
+   Fixes ONLY the structural/UX bugs spotted in the screen recording.
+   Preserves ALL photos, videos, logo, colors, and animations.
+   ========================================================================== */
+
+/* 1. Equal, clean navigation links — underline ONLY on hover or current page */
+.hx-topnav--ornate .hx-topnav__trigger {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  font-style: normal !important;
+  border-bottom: 2px solid transparent !important;
+  padding-bottom: 5px !important;
+}
+
+.hx-topnav--ornate .hx-topnav__item.is-featured > .hx-topnav__trigger {
+  border-bottom-color: transparent !important;
+}
+
+.hx-topnav--ornate .hx-topnav__trigger:hover,
+.hx-topnav--ornate .hx-topnav__trigger.is-active,
+.hx-topnav--ornate .hx-topnav__trigger[aria-current="page"] {
+  border-bottom-color: currentColor !important;
+}
+
+/* Fix tall ungrouped dropdown wall -> clean compact 2-column grid */
+.hx-mega-dd.hx-mega-dd--vertical {
+  min-width: 310px !important;
+  padding: 16px 20px !important;
+  display: none !important;
+  grid-template-columns: repeat(2, minmax(120px, 1fr)) !important;
+  gap: 6px 20px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 18px 40px rgba(78, 34, 27, 0.22) !important;
+}
+
+.hx-topnav__item[data-hx-dd]:hover > .hx-mega-dd--vertical,
+.hx-topnav__item[data-hx-dd].is-open > .hx-mega-dd--vertical,
+.hx-topnav__item[data-hx-dd]:focus-within > .hx-mega-dd--vertical {
+  display: grid !important;
+}
+
+.hx-mega-dd--vertical .hx-mega-dd__link {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 0.94rem !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  padding: 8px 6px !important;
+  white-space: nowrap !important;
+}
+
+/* 2. Gold Rate Bar numerals — crisp aligned tabular Jost */
+#hx-gold-rate-bar .hx-gold-bar__val {
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* 3. About Us page — prevent heading clipping under sticky top bar */
+#hx-about-page .hx-about-body {
+  padding-top: clamp(2.8rem, 6vh, 4.5rem) !important;
+  padding-bottom: clamp(2rem, 5vh, 3.5rem) !important;
+}
+
+#hx-about-page .hx-col-page__topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+}
+
+/* 4. Collections grid (#hx-cat-modal) — fix blank maroon cards & fit photos cleanly */
+#hx-cat-modal .hx-col-card,
+#hx-cat-modal .hx-col-card__media {
+  background: #F6ECE6 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+#hx-cat-modal .hx-col-card__media img {
+  opacity: 1 !important;
+  visibility: visible !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+/* Clean uniform Collections tab pills (no giant decorative drop-caps) */
+#hx-cat-modal .hx-cat-tab {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* 5. Necklace Exhibition cards — remove giant empty white bars above/below photos */
+.nx-card__media,
+.hx-exh-card__media,
+.ne-card__media,
+.ne-card__img-wrap,
+.ne-track__card .ne-media {
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+.ne-card img,
+.nx-card img,
+.hx-exh-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* 6. Footer — equal clean font sizing across ALL columns (fix tiny vs huge mismatch!) */
+#site-footer .footer-col__title {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  letter-spacing: 0.04em !important;
+}
+
+#site-footer .footer-links a,
+#site-footer .footer-link-btn,
+#site-footer .footer-col:nth-child(3) .footer-link-btn {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-size: 0.96rem !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.65 !important;
+}
+
+#site-footer .footer-links {
+  gap: 0.35rem !important;
+}

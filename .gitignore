@@ -1,6 +1,9 @@
 .env
 .env.local
 .gold_rate_cache.json
+.hidaya_admin.db
+.hidaya_admin.db-wal
+.hidaya_admin.db-shm
 __pycache__/
 *.pyc
 _backup_hero_before/
