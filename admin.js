@@ -184,11 +184,40 @@
     });
   }
 
+  let savedRatesSnapshot = null; // { gold24k, gold22k, gold18k }
+
+  function updateSaveButtonState() {
+    const btn = $("ha-save-btn");
+    if (!btn) return;
+    if (!savedRatesSnapshot) {
+      const hasAny = Boolean(
+        parsePositiveNumber($("ha-rate-24k").value) ||
+        parsePositiveNumber($("ha-rate-22k").value) ||
+        parsePositiveNumber($("ha-rate-18k").value)
+      );
+      btn.classList.toggle("is-dirty", hasAny);
+      return;
+    }
+    const g24 = parsePositiveNumber($("ha-rate-24k").value);
+    const g22 = parsePositiveNumber($("ha-rate-22k").value);
+    const g18 = parsePositiveNumber($("ha-rate-18k").value);
+    const dirty =
+      g24 !== savedRatesSnapshot.gold24k ||
+      g22 !== savedRatesSnapshot.gold22k ||
+      g18 !== savedRatesSnapshot.gold18k;
+    btn.classList.toggle("is-dirty", dirty);
+  }
+
   function populateRates(data) {
     const rates = data && data.rates;
     const meta = $("ha-rate-meta");
     const homeMeta = $("ha-home-rate-meta");
     if (rates) {
+      savedRatesSnapshot = {
+        gold24k: Number(rates.gold24k),
+        gold22k: Number(rates.gold22k),
+        gold18k: Number(rates.gold18k),
+      };
       $("ha-rate-24k").value = rates.gold24k != null ? String(rates.gold24k) : "";
       $("ha-rate-22k").value = rates.gold22k != null ? String(rates.gold22k) : "";
       $("ha-rate-18k").value = rates.gold18k != null ? String(rates.gold18k) : "";
@@ -199,6 +228,7 @@
       if ($("ha-home-22k")) $("ha-home-22k").textContent = formatINR(rates.gold22k);
       if ($("ha-home-18k")) $("ha-home-18k").textContent = formatINR(rates.gold18k);
     }
+    updateSaveButtonState();
     const text = (data && data.source === "manual" && data.updated_at)
       ? `Last updated on ${formatTimestamp(data.updated_at)}`
       : "Enter your 24K, 22K, and 18K prices and tap Save.";
@@ -705,6 +735,7 @@
         const cleaned = cleanNumericInput(input.value);
         const parts = cleaned.split(".");
         input.value = parts.length > 2 ? `${parts[0]}.${parts.slice(1).join("")}` : cleaned;
+        updateSaveButtonState();
       });
     });
 

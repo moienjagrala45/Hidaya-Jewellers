@@ -1597,3 +1597,38 @@ textarea,
   font-weight: 700 !important;
   letter-spacing: 0.01em !important;
 }
+
+/* ==========================================================================
+   SMART "SAVE & UPDATE WEBSITE" BUTTON (?v=10)
+   - Soft / light when rates match saved values (nothing to save)
+   - Rich gleaming rose-gold + subtle glow when any rate is edited (.is-dirty)
+   ========================================================================== */
+#ha-save-btn.ha-save-smart {
+  background: linear-gradient(145deg, #EAD8D1 0%, #DEC3BA 100%) !important;
+  color: #7D534B !important;
+  border: 1.5px solid rgba(164, 108, 98, 0.34) !important;
+  box-shadow: none !important;
+  opacity: 0.78 !important;
+  transition:
+    background 260ms ease,
+    color 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease,
+    opacity 260ms ease,
+    transform 180ms ease !important;
+}
+
+#ha-save-btn.ha-save-smart.is-dirty {
+  background: linear-gradient(145deg, #A45C51 0%, #74352E 58%, #54211B 100%) !important;
+  color: #FCEBC0 !important;
+  border: 1.5px solid rgba(238, 200, 138, 0.9) !important;
+  opacity: 1 !important;
+  box-shadow:
+    0 10px 26px rgba(104, 42, 34, 0.34),
+    0 0 0 4px rgba(212, 166, 85, 0.24) !important;
+}
+
+#ha-save-btn.ha-save-smart.is-dirty:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
