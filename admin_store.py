@@ -758,6 +758,16 @@ class AdminStore:
                 finally:
                     conn.close()
 
+    def seed_initial_rates(self, rates: dict[str, float], updated_by: str = "system_seed") -> str:
+        """
+        Seeds initial showroom gold rates ONLY if no manual rates exist yet.
+        NEVER overwrites rates saved later by the owner in /admin.
+        """
+        if self.get_manual_rates() is not None:
+            return "already_exists"
+        self.save_manual_rates(rates, updated_by)
+        return "seeded"
+
     def save_manual_rates(self, rates: dict[str, float], updated_by: str) -> dict[str, Any]:
         ts = now_ist_iso()
         with self._lock:

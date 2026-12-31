@@ -150,6 +150,13 @@ def get_store() -> AdminStore:
                 "Note: Set ADMIN_USERNAME and ADMIN_PASSWORD environment variables to enable /admin login.",
                 flush=True,
             )
+        # Seed initial showroom rates ONLY when DB has no saved rates yet
+        rate_seed = _admin_store.seed_initial_rates(
+            {"gold24k": 12665.00, "gold22k": 11610.00, "gold18k": 9499.00},
+            updated_by="Initial Showroom Rate",
+        )
+        if rate_seed == "seeded":
+            print(f"Initial showroom gold rates seeded in {_admin_store.storage_mode} store.", flush=True)
     return _admin_store
 
 
