@@ -14,16 +14,11 @@
 </head>
 <body>
   <main class="ha-shell">
-    <!-- Top Brand Header (used on Login; moves to Left Sidebar on Desktop Dashboard) -->
+    <!-- Brand Header -->
     <header class="ha-brand" id="ha-top-brand">
       <img src="/assets/images/hidaya-logo-rosegold.png" alt="Hidaya Jewellers" class="ha-brand__logo" decoding="async">
       <span class="ha-brand__tag">Showroom Owner Panel</span>
     </header>
-
-    <!-- Persistent Storage Notice (shown only on Render without DATABASE_URL) -->
-    <div id="ha-storage-warn" class="ha-banner ha-banner--warn" role="alert" hidden>
-      <strong>Important Notice:</strong> Connect a PostgreSQL database (<code>DATABASE_URL</code>) so saved rates and posts stay permanent after redeployments.
-    </div>
 
     <!-- Loading View -->
     <section id="ha-view-loading" class="ha-card ha-card--center" aria-live="polite">
@@ -234,8 +229,8 @@
 
           <div id="ha-rates-alert" class="ha-banner" role="alert" hidden></div>
 
-          <!-- Reference Market Rate Card (Nebula Metals API — never overwrites saved rates) -->
-          <div class="ha-market-card" id="ha-market-card" hidden>
+          <!-- Reference Market Rate Card (Nebula Metals API — always visible, never overwrites saved rates) -->
+          <div class="ha-market-card" id="ha-market-card">
             <div class="ha-market-head">
               <div>
                 <div class="ha-market-label">Live Market Rate <span id="ha-market-city">(Greater Mumbai)</span></div>
@@ -463,6 +458,6 @@
     </section>
   </main>
 
-  <script src="/admin.js?v=6" defer></script>
+  <script src="/admin.js?v=8" defer></script>
 </body>
 </html>
