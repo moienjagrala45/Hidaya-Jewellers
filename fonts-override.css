@@ -468,6 +468,16 @@ h6,
   font-size: clamp(2.05rem, 3.8vw, 3.35rem) !important;
 }
 
+/* Crisp straight lining numerals everywhere on public website */
+body,
+p,
+span,
+div,
+#hx-gold-rate-bar,
+#hx-gold-rate-bar * {
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
 /* Guarantee ZERO italic on all lowercase/small words sitewide (?v=256) */
 em,
 i,

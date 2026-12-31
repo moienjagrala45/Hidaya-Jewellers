@@ -1558,3 +1558,42 @@ body {
   border-color: #9C5347 !important;
   box-shadow: 0 0 0 3px rgba(164, 96, 84, 0.18) !important;
 }
+
+/* ==========================================================================
+   CRISP STRAIGHT NUMBERS EVERYWHERE (?v=8 — ZERO bouncy old-style numerals!)
+   Uses Lato with lining-nums tabular-nums on all rates, inputs, stats, dates & text
+   ========================================================================== */
+html,
+body,
+input,
+select,
+textarea,
+.ha-subtitle,
+.ha-summary-meta,
+.ha-market-sub,
+.ha-market-label,
+.ha-market-grid span,
+.ha-market-grid strong,
+.ha-summary-rate strong,
+.ha-summary-karat,
+.ha-input--money,
+.ha-wbp-rates,
+.ha-stat-box strong,
+.ha-step-num,
+.ha-post-meta,
+.ha-badge,
+.ha-welcome-sub,
+.ha-guide-list,
+.ha-unit,
+.ha-suffix,
+.ha-rupee {
+  font-family: "Lato", "Segoe UI", Arial, sans-serif !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+.ha-summary-rate strong,
+.ha-market-grid strong,
+.ha-input--money {
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+}
