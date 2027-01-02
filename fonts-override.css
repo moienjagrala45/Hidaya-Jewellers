@@ -15,10 +15,17 @@
   --font-body: "Cormorant Garamond", Georgia, serif;
 }
 
-/* 1. SMALL LETTERS / BODY / DESCRIPTIONS / DROPDOWNS -> Cormorant Garamond Italic */
+/* 1. SMALL LETTERS / BODY / DESCRIPTIONS / DROPDOWNS / BLOG / FAQ -> Cormorant Garamond (upright, crisp) */
 html,
 body,
 p,
+a,
+button,
+span,
+small,
+strong,
+em,
+i,
 li,
 dd,
 dt,
@@ -39,7 +46,24 @@ textarea,
 .hx-contact-info-item a,
 .hx-dd-preview__desc,
 .hxg-corner__label,
-.mini-fan-card span {
+.mini-fan-card span,
+.scroll-card figcaption,
+.hx-faq-a,
+.hx-faq-lead,
+.hx-faq-q,
+.hx-blog-card__excerpt,
+.hx-blog-card__meta,
+.hx-blog-card__date,
+.hx-article__lead,
+.hx-article__body,
+.hx-article__body p,
+.hx-article__body li,
+.hx-gm-tag,
+.hx-gm-desc,
+.hx-slogan-lead,
+#hx-blog-view p,
+#hx-blog-view span,
+#hx-blog-view li {
   font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
   font-weight: 600 !important;
@@ -209,11 +233,11 @@ h6,
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 0.25rem !important;
+  gap: 0.35rem !important;
   width: auto !important;
   max-width: 96% !important;
   margin: 0 auto 2rem !important;
-  padding: 0.2rem 1.2rem 0.95rem !important;
+  padding: 0.55rem 1.8rem 0.65rem !important;
   background: transparent !important;
   border: 0 !important;
   outline: 0 !important;
@@ -221,46 +245,95 @@ h6,
   backdrop-filter: none !important;
   border-radius: 0 !important;
   text-align: center !important;
+  isolation: isolate;
 }
 
-/* Sculpted PBR Metallic Specular Beam beneath heading */
-.strip-chapter .strip-chapter__head::after {
-  content: "";
-  display: block;
-  width: min(460px, 84%);
-  height: 3px;
-  border-radius: 99px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(216, 164, 78, 0.5) 18%,
-    #FFF4CE 42%,
-    #D8A44E 50%,
-    #FFF4CE 58%,
-    rgba(216, 164, 78, 0.5) 82%,
-    transparent 100%
-  );
-  box-shadow:
-    0 1px 0 rgba(255, 250, 232, 0.6),
-    0 6px 18px rgba(216, 164, 78, 0.42);
-}
-
-/* Sculpted PBR Beveled Diamond Gem centerpiece overlapping the beam */
+/* Soft ambient metallic spotlight halo behind chapter headline (replaces straight divider line) */
 .strip-chapter .strip-chapter__head::before {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 0.56rem;
-  width: 12px;
-  height: 12px;
-  transform: translateX(-50%) rotate(45deg);
-  background: linear-gradient(135deg, #FFFDF4 0%, #F7D890 48%, #B8802E 100%);
-  border: 1px solid rgba(255, 248, 224, 0.95);
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 2px rgba(124, 78, 22, 0.45),
-    0 0 14px rgba(247, 216, 144, 0.72),
-    0 4px 10px rgba(42, 14, 10, 0.35);
+  top: 50%;
+  width: min(560px, 118%);
+  height: 165%;
+  transform: translate(-50%, -50%) scale(0.86);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 240, 198, 0.24) 0%,
+    rgba(216, 164, 78, 0.12) 42%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, transform 1100ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+.strip-chapter.is-open .strip-chapter__head::before {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: hxHaloBreathe 5.4s ease-in-out infinite 1s;
+}
+
+/* Delicate 3-point celestial sparkle flourish below heading (ZERO straight line!) */
+.strip-chapter .strip-chapter__head::after {
+  content: "·  ✦  ·";
+  display: block;
+  margin-top: 0.18rem;
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: clamp(0.85rem, 1.35vw, 1.08rem);
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  line-height: 1;
+  color: #F7DAA0;
+  text-shadow:
+    0 0 12px rgba(247, 218, 160, 0.85),
+    0 2px 8px rgba(42, 12, 10, 0.42);
+  opacity: 0;
+  transform: translateY(8px) scale(0.82);
+  transition:
+    opacity 760ms cubic-bezier(0.22, 1, 0.36, 1) 260ms,
+    transform 860ms cubic-bezier(0.22, 1, 0.36, 1) 260ms,
+    letter-spacing 960ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
+  pointer-events: none;
+}
+
+.strip-chapter.is-open .strip-chapter__head::after {
+  opacity: 0.96;
+  transform: translateY(0) scale(1);
+  letter-spacing: 0.72em;
+  text-indent: 0.72em;
+}
+
+/* Coordinated two-beat headline reveal on chapter arrival */
+.strip-chapter .hx-slogan-lead,
+.strip-chapter .hx-slogan-key {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.strip-chapter.is-open .hx-slogan-lead {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 80ms;
+}
+
+.strip-chapter.is-open .hx-slogan-key {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 190ms;
+}
+
+@keyframes hxHaloBreathe {
+  0%, 100% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.98); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
 }
 
 /* ONE-LINE two-font headline */
@@ -285,15 +358,15 @@ h6,
   text-align: center !important;
 }
 
-/* Small-letter lead line -> Bigger, clean & UPRIGHT Playfair Display (?v=256) */
+/* Small-letter lead line -> Upright Cormorant Garamond matching all small-letter typography */
 .hx-classic-slogan .hx-slogan-lead {
-  font-family: "Playfair Display", Georgia, serif !important;
+  font-family: "Cormorant Garamond", Georgia, serif !important;
   font-style: normal !important;
   font-weight: 600 !important;
   text-transform: none !important;
-  letter-spacing: 0.01em !important;
-  line-height: 1.08 !important;
-  font-size: clamp(2.35rem, 4.4vw, 3.85rem) !important;
+  letter-spacing: 0.015em !important;
+  line-height: 1.06 !important;
+  font-size: clamp(2.45rem, 4.6vw, 4.05rem) !important;
   color: #FCEBC0 !important;
 }
 
@@ -350,33 +423,29 @@ h6,
   filter: drop-shadow(0 2px 6px rgba(42, 12, 10, 0.28));
 }
 
-/* GOLDEN pages (#exp-earrings, #exp-bracelets, About, Contact) -> PBR ROSE GOLD */
-#exp-earrings .strip-chapter__head::after,
-#exp-bracelets .strip-chapter__head::after {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(143, 74, 62, 0.45) 18%,
-    #C98276 42%,
-    #6E332C 50%,
-    #C98276 58%,
-    rgba(143, 74, 62, 0.45) 82%,
-    transparent 100%
-  ) !important;
-  box-shadow:
-    0 1px 0 rgba(255, 232, 224, 0.65),
-    0 5px 14px rgba(110, 51, 44, 0.28) !important;
-}
-
+/* GOLDEN pages (#exp-earrings, #exp-bracelets, About, Contact) -> Rose-gold halo & sparkle flourish */
 #exp-earrings .strip-chapter__head::before,
 #exp-bracelets .strip-chapter__head::before {
-  background: linear-gradient(135deg, #F2CFC8 0%, #B86F63 48%, #5B241E 100%) !important;
-  border-color: rgba(255, 236, 230, 0.9) !important;
-  box-shadow:
-    inset 0 1px 2px rgba(255, 240, 235, 0.85),
-    inset 0 -1px 2px rgba(58, 20, 16, 0.5),
-    0 0 12px rgba(143, 74, 62, 0.45),
-    0 3px 8px rgba(58, 20, 16, 0.28) !important;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 122, 108, 0.22) 0%,
+    rgba(143, 74, 62, 0.09) 44%,
+    transparent 74%
+  ) !important;
+}
+
+#exp-earrings .strip-chapter__head::after,
+#exp-bracelets .strip-chapter__head::after {
+  content: "·  ✦  ·" !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #8E473D !important;
+  text-shadow:
+    0 0 10px rgba(184, 111, 99, 0.35),
+    0 1px 0 rgba(255, 240, 232, 0.72) !important;
 }
 
 #exp-earrings .hx-slogan-lead,

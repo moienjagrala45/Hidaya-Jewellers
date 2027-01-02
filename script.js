@@ -3068,7 +3068,7 @@
     const sheets = [
       { el: qs("#home"), next: qs("#exp-necklaces") },
       { el: qs("#exp-necklaces"), next: qs(".atelier-marquee") },
-    ].filter((pair) => pair.el && pair.next);
+    ].filter((pair) => pair.el && pair.next && !pair.el.classList.contains("hxg-section"));
 
     const videoCards = qsa(".spenta-video-card");
     let ticking = false;
