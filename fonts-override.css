@@ -498,7 +498,27 @@ h6,
     0 2px 6px rgba(58, 20, 16, 0.28);
 }
 
-/* Clean, regal Playfair Display 700 (replaced flowing Cinzel Decorative!) (?v=255) */
+/* Exact Nav Bar font (Cinzel 700, upright) for ALL capital/uppercase display words sitewide */
+.hx-classic-slogan .hx-slogan-key,
+#exp-earrings .hx-slogan-key,
+#exp-rings .hx-slogan-key,
+#exp-bracelets .hx-slogan-key,
+.hx-classic-slogan--dark .hx-slogan-key,
+#row-necklaces #exp-necklaces-title .hx-room-the,
+.hx-classic-slogan .hx-room-the,
+.hx-blog-title,
+.hx-blog-card__title,
+.hx-article__title,
+.hx-faq-title,
+.hx-faq-cat__title {
+  font-family: "Cinzel", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.055em !important;
+  line-height: 1.06 !important;
+}
+
 .hx-classic-slogan .hx-slogan-key,
 #exp-earrings .hx-slogan-key,
 #exp-rings .hx-slogan-key,
@@ -506,13 +526,7 @@ h6,
 .hx-classic-slogan--dark .hx-slogan-key,
 #row-necklaces #exp-necklaces-title .hx-room-the,
 .hx-classic-slogan .hx-room-the {
-  font-family: "Playfair Display", Georgia, serif !important;
-  font-style: normal !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.03em !important;
-  line-height: 1.05 !important;
-  font-size: clamp(2.05rem, 3.8vw, 3.35rem) !important;
+  font-size: clamp(1.9rem, 3.5vw, 3.1rem) !important;
 }
 
 /* Crisp straight lining numerals everywhere on public website */
