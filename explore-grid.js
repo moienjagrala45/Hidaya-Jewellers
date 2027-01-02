@@ -101,7 +101,8 @@
     const computeTargetProgress = () => {
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      const travel = Math.max(1, rect.height - vh);
+      const overlap = window.innerWidth > 960 ? vh : 0;
+      const travel = Math.max(1, rect.height - vh - overlap);
       targetP = clamp01(-rect.top / travel);
     };
 

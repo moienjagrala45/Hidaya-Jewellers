@@ -227,6 +227,18 @@
 }
 
 /* Layer stacking so Upcoming Chapters rise cleanly over the Exploring Grid */
+@media (min-width: 961px) {
+  .hxg-section {
+    height: 380vh;
+  }
+
+  #exp-necklaces.curtain-stack-shell {
+    margin-top: -100svh;
+    position: relative;
+    z-index: 3;
+  }
+}
+
 .strip-chapter.curtain-sheet--1 { z-index: 3 !important; }
 .strip-chapter.curtain-sheet--2 { z-index: 4 !important; }
 .strip-chapter.curtain-sheet--3 { z-index: 5 !important; }
